@@ -2434,11 +2434,26 @@
             <select class="vault-input-sm" id="pub-payer" style="flex:1; min-width:110px;"></select>
           </div>
           <div style="margin-bottom:8px;">
-            <div style="font-size:12px; font-weight:bold; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
-              <span>👥 分攤成員（點擊切換）：</span>
-              <button type="button" class="px-btn px-btn-sm" onclick="selectAllSplitMembers()" style="padding:1px 6px; font-size:11px;">全選 7 人</button>
+            <div style="display:flex; gap:6px; margin-bottom:6px;">
+              <button type="button" class="filter-chip active" id="pub-mode-equal" onclick="setPubSplitMode('equal')" style="flex:1; text-align:center;">⚖️ 平均分攤</button>
+              <button type="button" class="filter-chip" id="pub-mode-exact" onclick="setPubSplitMode('exact')" style="flex:1; text-align:center;">🧮 各付各的（自訂金額）</button>
             </div>
-            <div class="split-member-chips" id="pub-split-chips"></div>
+
+            <div id="pub-equal-box">
+              <div style="font-size:12px; font-weight:bold; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
+                <span>👥 分攤成員（點擊切換）：</span>
+                <button type="button" class="px-btn px-btn-sm" onclick="selectAllSplitMembers()" style="padding:1px 6px; font-size:11px;">全選 7 人</button>
+              </div>
+              <div class="split-member-chips" id="pub-split-chips"></div>
+            </div>
+
+            <div id="pub-exact-box" style="display:none; background:#fff; border:2px solid var(--border-dim); padding:8px;">
+              <div style="font-size:12px; font-weight:bold; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span>💰 輸入每人實際消費金額（未消費留空或 0）：</span>
+                <span id="pub-exact-sum-badge" style="color:var(--accent-gold);">合計：0</span>
+              </div>
+              <div id="pub-exact-inputs" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:6px;"></div>
+            </div>
           </div>
           <button class="px-btn px-btn-gold px-btn-sm" onclick="addPublicExpense()" style="width:100%;">💾 記錄這筆公帳</button>
         </div>
@@ -2537,11 +2552,26 @@
         <select class="vault-input-sm" id="edit-pub-payer" style="flex:1; min-width:110px;"></select>
       </div>
       <div style="margin-bottom:12px;">
-        <div style="font-size:12px; font-weight:bold; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
-          <span>👥 分攤成員（點擊切換）：</span>
-          <button type="button" class="px-btn px-btn-sm" onclick="selectAllEditSplitMembers()" style="padding:1px 6px; font-size:11px;">全選 7 人</button>
+        <div style="display:flex; gap:6px; margin-bottom:6px;">
+          <button type="button" class="filter-chip active" id="edit-pub-mode-equal" onclick="setEditPubSplitMode('equal')" style="flex:1; text-align:center;">⚖️ 平均分攤</button>
+          <button type="button" class="filter-chip" id="edit-pub-mode-exact" onclick="setEditPubSplitMode('exact')" style="flex:1; text-align:center;">🧮 各付各的（自訂金額）</button>
         </div>
-        <div class="split-member-chips" id="edit-pub-split-chips"></div>
+
+        <div id="edit-pub-equal-box">
+          <div style="font-size:12px; font-weight:bold; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
+            <span>👥 分攤成員（點擊切換）：</span>
+            <button type="button" class="px-btn px-btn-sm" onclick="selectAllEditSplitMembers()" style="padding:1px 6px; font-size:11px;">全選 7 人</button>
+          </div>
+          <div class="split-member-chips" id="edit-pub-split-chips"></div>
+        </div>
+
+        <div id="edit-pub-exact-box" style="display:none; background:#fff; border:2px solid var(--border-dim); padding:8px;">
+          <div style="font-size:12px; font-weight:bold; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span>💰 輸入每人實際消費金額：</span>
+            <span id="edit-pub-exact-sum-badge" style="color:var(--accent-gold);">合計：0</span>
+          </div>
+          <div id="edit-pub-exact-inputs" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:6px;"></div>
+        </div>
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="px-btn px-btn-sm" onclick="closeModal('edit-pub-modal')">取消</button>
@@ -3713,6 +3743,8 @@ var privateExpenses = [];
 var DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyQqpVmE3_ZqYh9mE6P-N0WJYK8K2vOMr6ENF0pxU6OGU0uqzSsqVF2aQ3-I7KqzIB8jw/exec';
 var gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
 var selectedSplitIds = ['junyan', 'bojie', 'yunzhu', 'pinhan', 'ruby', 'weiren', 'zijun'];
+var pubSplitMode = 'equal';
+var editPubSplitMode = 'equal';
 
 function loadVaultState() {
   try {
@@ -3782,6 +3814,22 @@ function initVaultFormMembers() {
       return '<option value="' + m.id + '"' + sel + '>' + m.name + ' 先墊付</option>';
     }).join('');
   }
+  var exactBox = document.getElementById('pub-exact-inputs');
+  if (exactBox) {
+    exactBox.innerHTML = PARTY_MEMBERS.map(function(m) {
+      return '<div style="display:flex; align-items:center; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:3px 6px;">' +
+        '<span style="font-size:13px; font-weight:bold; min-width:46px;">' + m.name + '</span>' +
+        '<input type="number" inputmode="decimal" id="pub-exact-' + m.id + '" placeholder="0" oninput="updatePubExactSum()" style="width:100%; border:1px solid var(--border-dark); padding:3px 5px; font-family:inherit; font-size:14px;">' +
+      '</div>';
+    }).join('');
+  }
+  var amtInp = document.getElementById('pub-amount');
+  if (amtInp && !amtInp.dataset.boundExact) {
+    amtInp.dataset.boundExact = '1';
+    amtInp.addEventListener('input', function() {
+      if (pubSplitMode === 'exact') updatePubExactSum();
+    });
+  }
   renderSplitChips();
 }
 
@@ -3821,8 +3869,66 @@ function getMemberName(id) {
 }
 
 function toTwdAmount(amount, currency) {
-  if (currency === 'TWD') return amount;
-  return amount * (currentRate || 0.205);
+  if (currency === 'TWD') function setPubSplitMode(mode) {
+  pubSplitMode = mode;
+  var isEqual = (mode === 'equal');
+  document.getElementById('pub-mode-equal').classList.toggle('active', isEqual);
+  document.getElementById('pub-mode-exact').classList.toggle('active', !isEqual);
+  document.getElementById('pub-equal-box').style.display = isEqual ? 'block' : 'none';
+  document.getElementById('pub-exact-box').style.display = isEqual ? 'none' : 'block';
+  if (!isEqual) updatePubExactSum();
+}
+
+function updatePubExactSum() {
+  var sum = 0;
+  PARTY_MEMBERS.forEach(function(m) {
+    var inp = document.getElementById('pub-exact-' + m.id);
+    if (inp) {
+      var v = parseFloat(inp.value);
+      if (!isNaN(v) && v > 0) sum += v;
+    }
+  });
+  var totalAmt = parseFloat(document.getElementById('pub-amount').value) || 0;
+  var badge = document.getElementById('pub-exact-sum-badge');
+  if (!badge) return;
+  if (totalAmt > 0 && Math.abs(sum - totalAmt) > 0.01) {
+    badge.textContent = '合計：' + sum + '（總額 ' + totalAmt + '，差 ' + Math.round((totalAmt - sum) * 100) / 100 + '）';
+    badge.style.color = 'var(--accent-red)';
+  } else {
+    badge.textContent = '合計：' + sum + (totalAmt > 0 ? ' ✓' : '');
+    badge.style.color = 'var(--accent-green)';
+  }
+}
+
+function setEditPubSplitMode(mode) {
+  editPubSplitMode = mode;
+  var isEqual = (mode === 'equal');
+  document.getElementById('edit-pub-mode-equal').classList.toggle('active', isEqual);
+  document.getElementById('edit-pub-mode-exact').classList.toggle('active', !isEqual);
+  document.getElementById('edit-pub-equal-box').style.display = isEqual ? 'block' : 'none';
+  document.getElementById('edit-pub-exact-box').style.display = isEqual ? 'none' : 'block';
+  if (!isEqual) updateEditPubExactSum();
+}
+
+function updateEditPubExactSum() {
+  var sum = 0;
+  PARTY_MEMBERS.forEach(function(m) {
+    var inp = document.getElementById('edit-pub-exact-' + m.id);
+    if (inp) {
+      var v = parseFloat(inp.value);
+      if (!isNaN(v) && v > 0) sum += v;
+    }
+  });
+  var totalAmt = parseFloat(document.getElementById('edit-pub-amount').value) || 0;
+  var badge = document.getElementById('edit-pub-exact-sum-badge');
+  if (!badge) return;
+  if (totalAmt > 0 && Math.abs(sum - totalAmt) > 0.01) {
+    badge.textContent = '合計：' + sum + '（總額 ' + totalAmt + '，差 ' + Math.round((totalAmt - sum) * 100) / 100 + '）';
+    badge.style.color = 'var(--accent-red)';
+  } else {
+    badge.textContent = '合計：' + sum + (totalAmt > 0 ? ' ✓' : '');
+    badge.style.color = 'var(--accent-green)';
+  }
 }
 
 function addPublicExpense() {
@@ -3832,7 +3938,37 @@ function addPublicExpense() {
   var payer = document.getElementById('pub-payer').value;
 
   if (!title) { showToast('請輸入公帳項目名稱！'); return; }
-  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+
+  var customShares = null;
+  var splitsToSave = selectedSplitIds.slice();
+
+  if (pubSplitMode === 'exact') {
+    customShares = {};
+    var sum = 0;
+    var activeIds = [];
+    PARTY_MEMBERS.forEach(function(m) {
+      var inp = document.getElementById('pub-exact-' + m.id);
+      var v = inp ? parseFloat(inp.value) : 0;
+      if (!isNaN(v) && v > 0) {
+        customShares[m.id] = v;
+        sum += v;
+        activeIds.push(m.id);
+      }
+    });
+    if (activeIds.length === 0 || sum <= 0) {
+      showToast('請至少輸入一位成員的消費金額！');
+      return;
+    }
+    if (isNaN(amount) || amount <= 0) {
+      amount = sum;
+    } else if (Math.abs(sum - amount) > 0.01) {
+      showToast('⚠️ 每人金額加總 (' + sum + ') 與總金額 (' + amount + ') 不符！');
+      return;
+    }
+    splitsToSave = activeIds;
+  } else {
+    if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+  }
 
   var item = {
     id: 'pub_' + Date.now(),
@@ -3840,8 +3976,11 @@ function addPublicExpense() {
     currency: currency,
     amount: amount,
     payer: payer,
-    splits: selectedSplitIds.slice(),
-    createdAt: new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' })
+    splits: splitsToSave,
+    splitMode: pubSplitMode,
+    customShares: customShares,
+    createdAt: new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' }),
+    updatedAt: Date.now()
   };
 
   publicExpenses.unshift(item);
@@ -3850,6 +3989,11 @@ function addPublicExpense() {
 
   document.getElementById('pub-title').value = '';
   document.getElementById('pub-amount').value = '';
+  PARTY_MEMBERS.forEach(function(m) {
+    var inp = document.getElementById('pub-exact-' + m.id);
+    if (inp) inp.value = '';
+  });
+  updatePubExactSum();
 
   if (gasWebAppUrl) {
     pushPublicExpenseToCloud('add', item);
@@ -3907,6 +4051,28 @@ function openEditPublicExpense(id) {
     ? exp.splits.slice()
     : PARTY_MEMBERS.map(function(m) { return m.id; });
   renderEditSplitChips();
+
+  var exactBox = document.getElementById('edit-pub-exact-inputs');
+  var shares = exp.customShares || {};
+  if (exactBox) {
+    exactBox.innerHTML = PARTY_MEMBERS.map(function(m) {
+      var val = (shares[m.id] !== undefined && shares[m.id] !== null && shares[m.id] > 0) ? shares[m.id] : '';
+      return '<div style="display:flex; align-items:center; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:3px 6px;">' +
+        '<span style="font-size:13px; font-weight:bold; min-width:46px;">' + m.name + '</span>' +
+        '<input type="number" inputmode="decimal" id="edit-pub-exact-' + m.id + '" value="' + val + '" placeholder="0" oninput="updateEditPubExactSum()" style="width:100%; border:1px solid var(--border-dark); padding:3px 5px; font-family:inherit; font-size:14px;">' +
+      '</div>';
+    }).join('');
+  }
+  var editAmtInp = document.getElementById('edit-pub-amount');
+  if (editAmtInp && !editAmtInp.dataset.boundExact) {
+    editAmtInp.dataset.boundExact = '1';
+    editAmtInp.addEventListener('input', function() {
+      if (editPubSplitMode === 'exact') updateEditPubExactSum();
+    });
+  }
+
+  var initialMode = (exp.splitMode === 'exact' && exp.customShares) ? 'exact' : 'equal';
+  setEditPubSplitMode(initialMode);
   openModal('edit-pub-modal');
 }
 
@@ -3915,7 +4081,7 @@ function renderEditSplitChips() {
   if (!container) return;
   container.innerHTML = PARTY_MEMBERS.map(function(m) {
     var isSel = editingSplitIds.indexOf(m.id) !== -1;
-    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleEditSplitMember(\' + m.id + \')">' +
+    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleEditSplitMember(\'' + m.id + '\')">' +
       (isSel ? '✓ ' : '') + m.name +
     '</span>';
   }).join('');
@@ -3948,7 +4114,37 @@ function saveEditedPublicExpense() {
   var payer = document.getElementById('edit-pub-payer').value;
 
   if (!title) { showToast('請輸入公帳項目名稱！'); return; }
-  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+
+  var customShares = null;
+  var splitsToSave = editingSplitIds.slice();
+
+  if (editPubSplitMode === 'exact') {
+    customShares = {};
+    var sum = 0;
+    var activeIds = [];
+    PARTY_MEMBERS.forEach(function(m) {
+      var inp = document.getElementById('edit-pub-exact-' + m.id);
+      var v = inp ? parseFloat(inp.value) : 0;
+      if (!isNaN(v) && v > 0) {
+        customShares[m.id] = v;
+        sum += v;
+        activeIds.push(m.id);
+      }
+    });
+    if (activeIds.length === 0 || sum <= 0) {
+      showToast('請至少輸入一位成員的消費金額！');
+      return;
+    }
+    if (isNaN(amount) || amount <= 0) {
+      amount = sum;
+    } else if (Math.abs(sum - amount) > 0.01) {
+      showToast('⚠️ 每人金額加總 (' + sum + ') 與總金額 (' + amount + ') 不符！');
+      return;
+    }
+    splitsToSave = activeIds;
+  } else {
+    if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+  }
 
   var updatedItem = null;
   publicExpenses = publicExpenses.map(function(item) {
@@ -3959,7 +4155,9 @@ function saveEditedPublicExpense() {
         currency: currency,
         amount: amount,
         payer: payer,
-        splits: editingSplitIds.slice(),
+        splits: splitsToSave,
+        splitMode: editPubSplitMode,
+        customShares: customShares,
         createdAt: item.createdAt || new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' }),
         updatedAt: Date.now()
       };
@@ -3985,12 +4183,22 @@ function saveEditedPublicExpense() {
 
 function deletePublicExpense(id) {
   var target = publicExpenses.filter(function(x) { return x.id === id; })[0];
-  publicExpenses = publicExpenses.filter(function(x) { return x.id !== id; });
+  var nowTs = Date.now();
+  var deletedPayload = Object.assign({}, target || { id: id }, {
+    id: id,
+    deleted: true,
+    updatedAt: nowTs
+  });
+
+  publicExpenses = publicExpenses.filter(function(x) {
+    return x.id !== id && !x.deleted;
+  });
   markTombstone(id);
   saveVaultState();
   renderPublicVault();
-  if (gasWebAppUrl && target) {
-    pushPublicExpenseToCloud('delete', target, function() {
+
+  if (gasWebAppUrl && id) {
+    pushPublicExpenseToCloud('delete', deletedPayload, function() {
       showToast('🗑️ 已從本機與雲端同步刪除該筆公帳');
     });
   } else {
@@ -4007,6 +4215,13 @@ function pushPublicExpenseToCloud(action, item, onDone) {
     pendingSyncAfterPushTimer = null;
   }
 
+  var safeItem = Object.assign({}, item, {
+    updatedAt: Number(item && item.updatedAt) || Date.now()
+  });
+  if (action === 'delete') {
+    safeItem.deleted = true;
+  }
+
   fetch(gasWebAppUrl, {
     method: 'POST',
     mode: 'no-cors',
@@ -4014,8 +4229,8 @@ function pushPublicExpenseToCloud(action, item, onDone) {
     body: JSON.stringify({
       token: 'KANSAI2027_GUILD',
       action: action,
-      id: item.id,
-      item: item
+      id: safeItem.id,
+      item: safeItem
     })
   }).then(function() {
     statusEl.textContent = '🟢 已送出雲端更新，正在確認最新資料...';
@@ -4059,23 +4274,45 @@ function syncPublicExpenses(manual) {
         var seenIds = {};
         data.items.forEach(function(cloudItem) {
           if (!cloudItem || !cloudItem.id) return;
-          if (activeTombstones[cloudItem.id]) return;
+          seenIds[cloudItem.id] = true;
+
           var localItem = localMap[cloudItem.id];
-          if (localItem && (localItem.updatedAt || 0) > (cloudItem.updatedAt || 0)) {
+          var cloudTs = Number(cloudItem.updatedAt) || 0;
+          var localTs = Number(localItem && localItem.updatedAt) || 0;
+
+          if (cloudItem.deleted) {
+            if (localItem && localTs > cloudTs && !localItem.deleted) {
+              merged.push(localItem);
+            } else {
+              activeTombstones[cloudItem.id] = cloudTs || now;
+            }
+            return;
+          }
+
+          if (activeTombstones[cloudItem.id]) {
+            var tombTs = Number(activeTombstones[cloudItem.id]) || 0;
+            if (cloudTs > tombTs) {
+              delete activeTombstones[cloudItem.id];
+              merged.push(cloudItem);
+            }
+            return;
+          }
+
+          if (localItem && localTs > cloudTs) {
             merged.push(localItem);
           } else {
             merged.push(cloudItem);
           }
-          seenIds[cloudItem.id] = true;
         });
 
         publicExpenses.forEach(function(localItem) {
-          if (localItem && localItem.id && !seenIds[localItem.id] && !activeTombstones[localItem.id]) {
+          if (localItem && localItem.id && !seenIds[localItem.id] && !localItem.deleted && !activeTombstones[localItem.id]) {
             merged.unshift(localItem);
           }
         });
 
-        publicExpenses = merged;
+        try { localStorage.setItem('kansai2027_pub_tombstones', JSON.stringify(activeTombstones)); } catch (e) {}
+        publicExpenses = merged.filter(function(x) { return x && !x.deleted; });
         saveVaultState();
         renderPublicVault();
         var nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
@@ -4090,23 +4327,33 @@ function syncPublicExpenses(manual) {
 }
 
 function renderPublicVault() {
+  var activeExpenses = publicExpenses.filter(function(exp) { return exp && !exp.deleted; });
   var totalTwd = 0;
   var netMap = {};
   PARTY_MEMBERS.forEach(function(m) { netMap[m.id] = 0; });
 
-  publicExpenses.forEach(function(exp) {
+  activeExpenses.forEach(function(exp) {
     var twdVal = toTwdAmount(exp.amount, exp.currency);
     totalTwd += twdVal;
     if (netMap.hasOwnProperty(exp.payer)) {
       netMap[exp.payer] += twdVal;
     }
-    var splits = (exp.splits && exp.splits.length > 0) ? exp.splits : PARTY_MEMBERS.map(function(m) { return m.id; });
-    var share = twdVal / splits.length;
-    splits.forEach(function(uid) {
-      if (netMap.hasOwnProperty(uid)) {
-        netMap[uid] -= share;
-      }
-    });
+    if (exp.splitMode === 'exact' && exp.customShares) {
+      Object.keys(exp.customShares).forEach(function(uid) {
+        var rawShare = Number(exp.customShares[uid]) || 0;
+        if (rawShare > 0 && netMap.hasOwnProperty(uid)) {
+          netMap[uid] -= toTwdAmount(rawShare, exp.currency);
+        }
+      });
+    } else {
+      var splits = (exp.splits && exp.splits.length > 0) ? exp.splits : PARTY_MEMBERS.map(function(m) { return m.id; });
+      var share = twdVal / splits.length;
+      splits.forEach(function(uid) {
+        if (netMap.hasOwnProperty(uid)) {
+          netMap[uid] -= share;
+        }
+      });
+    }
   });
 
   document.getElementById('pub-total-twd').textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
@@ -4127,7 +4374,7 @@ function renderPublicVault() {
   }
 
   var settleContainer = document.getElementById('pub-settlement-list');
-  if (publicExpenses.length === 0) {
+  if (activeExpenses.length === 0) {
     settleContainer.innerHTML = '<div style="font-size:13px; color:var(--text-muted);">尚無公帳紀錄，新增後將自動計算全員應收/應付金額。</div>';
   } else {
     settleContainer.innerHTML = PARTY_MEMBERS.map(function(m) {
@@ -4142,20 +4389,30 @@ function renderPublicVault() {
   }
 
   var listEl = document.getElementById('pub-expense-list');
-  if (publicExpenses.length === 0) {
+  if (activeExpenses.length === 0) {
     listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">目前還沒有任何公費紀錄喔！</div>';
     return;
   }
 
-  listEl.innerHTML = publicExpenses.map(function(exp) {
+  listEl.innerHTML = activeExpenses.map(function(exp) {
     var sym = exp.currency === 'JPY' ? '¥' : 'NT$';
     var twdEq = exp.currency === 'JPY' ? ' (≈ NT$ ' + Math.round(toTwdAmount(exp.amount, 'JPY')).toLocaleString() + ')' : '';
-    var splitNames = (exp.splits || []).map(getMemberName).join('、');
+    var splitDetailStr = '';
+    if (exp.splitMode === 'exact' && exp.customShares) {
+      var parts = [];
+      PARTY_MEMBERS.forEach(function(m) {
+        var v = Number(exp.customShares[m.id]) || 0;
+        if (v > 0) parts.push(m.name + ' ' + sym + v.toLocaleString());
+      });
+      splitDetailStr = '各付各的（' + parts.join('、') + '）';
+    } else {
+      splitDetailStr = '均分（' + (exp.splits || []).map(getMemberName).join('、') + '）';
+    }
     return '<div class="expense-card">' +
       '<div style="flex:1; min-width:0;">' +
         '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + exp.title + '</div>' +
         '<div style="font-size:14px; font-weight:bold; color:var(--accent-gold);">' + sym + ' ' + exp.amount.toLocaleString() + twdEq + '</div>' +
-        '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">💳 <strong>' + getMemberName(exp.payer) + '</strong> 先墊付｜分攤：' + splitNames + '</div>' +
+        '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">💳 <strong>' + getMemberName(exp.payer) + '</strong> 先墊付｜' + splitDetailStr + '</div>' +
       '</div>' +
       '<div style="display:flex; gap:4px; flex-shrink:0;">' +
         '<button class="px-btn px-btn-gold px-btn-sm" onclick="openEditPublicExpense(\'' + exp.id + '\')" style="padding:3px 7px; font-size:12px;">編輯</button>' +
@@ -4191,7 +4448,7 @@ function renderSmartSettlement() {
   var totalJpy = 0;
   var totalTwdDirect = 0;
 
-  publicExpenses.forEach(function(exp) {
+  publicExpenses.filter(function(exp) { return exp && !exp.deleted; }).forEach(function(exp) {
     var rawAmt = Number(exp.amount) || 0;
     if (rawAmt <= 0) return;
     var twdVal = rawAmt;
@@ -4205,13 +4462,22 @@ function renderSmartSettlement() {
     if (balances.hasOwnProperty(exp.payer)) {
       balances[exp.payer] += twdVal;
     }
-    var splits = (exp.splits && exp.splits.length > 0) ? exp.splits : PARTY_MEMBERS.map(function(m) { return m.id; });
-    var share = twdVal / splits.length;
-    splits.forEach(function(uid) {
-      if (balances.hasOwnProperty(uid)) {
-        balances[uid] -= share;
-      }
-    });
+    if (exp.splitMode === 'exact' && exp.customShares) {
+      Object.keys(exp.customShares).forEach(function(uid) {
+        var rawShare = Number(exp.customShares[uid]) || 0;
+        if (rawShare > 0 && balances.hasOwnProperty(uid)) {
+          balances[uid] -= (exp.currency === 'JPY' ? rawShare * rate : rawShare);
+        }
+      });
+    } else {
+      var splits = (exp.splits && exp.splits.length > 0) ? exp.splits : PARTY_MEMBERS.map(function(m) { return m.id; });
+      var share = twdVal / splits.length;
+      splits.forEach(function(uid) {
+        if (balances.hasOwnProperty(uid)) {
+          balances[uid] -= share;
+        }
+      });
+    }
   });
 
   var debtors = [];
@@ -4280,6 +4546,10 @@ function renderSmartSettlement() {
 function copySmartSettlement() {
   if (!lastSmartSettlementText) return;
   copyText(lastSmartSettlementText);
+  showToast('📋 台幣結算清單已複製，快去貼到 LINE 吧！');
+}
+
+ettlementText);
   showToast('📋 台幣結算清單已複製，快去貼到 LINE 吧！');
 }
 
