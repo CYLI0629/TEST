@@ -1,0 +1,3988 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="關西大冒險">
+<meta name="theme-color" content="#f5efe6">
+<title>關西大冒險 2027 - RPG 旅遊手冊（電腦版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-cream: #f5efe6;
+    --bg-cream-dot: #e6dccb;
+    --bg-panel: #fffdf9;
+    --bg-card: #faf4ea;
+    --bg-card-hover: #f3e8d6;
+    --bg-sub: #efe6d5;
+    --border-dark: #3d2c1e;
+    --border-gold: #c87d1c;
+    --border-dim: #b5a38d;
+    --accent-gold: #b45309;
+    --accent-gold-bg: #fef3c7;
+    --accent-red: #dc2626;
+    --accent-green: #15803d;
+    --accent-blue: #1d4ed8;
+    --text-main: #2b2118;
+    --text-muted: #6e5d4f;
+    --avatar-bg: #e7decb;
+    --pixel-shadow: 4px 4px 0px #3d2c1e;
+    --pixel-shadow-sm: 2px 2px 0px #3d2c1e;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    font-family: 'DotGothic16', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(var(--bg-cream-dot) 1.5px, transparent 1.5px),
+      radial-gradient(#ebe2d3 1.5px, var(--bg-cream) 1.5px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+
+  .app-wrapper {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    max-width: 1120px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rpg-box {
+    background: var(--bg-panel);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow), inset 0 0 0 2px #eadfce;
+    position: relative;
+  }
+
+  .rpg-box-gold {
+    background: var(--bg-panel);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow), inset 0 0 0 3px #f59e0b;
+  }
+
+  .en-pixel {
+    font-family: 'Press Start 2P', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .title-banner {
+    text-align: center;
+    padding: 16px 12px;
+    margin-bottom: 14px;
+    background: linear-gradient(180deg, #fffaf0 0%, #f3e7d3 100%);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow), inset 0 0 0 3px #f59e0b;
+  }
+
+  .title-banner .sub {
+    color: var(--accent-gold);
+    font-size: 11px;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: bold;
+  }
+
+  .title-banner h1 {
+    margin: 0;
+    font-size: clamp(22px, 5vw, 30px);
+    letter-spacing: 2px;
+    color: var(--text-main);
+    text-shadow: 2px 2px 0px #e6d5b8;
+  }
+
+  /* No-JS Warning Banner (Hidden automatically when JS runs!) */
+  #js-notice {
+    background: #fef2f2;
+    border: 3px solid #dc2626;
+    color: #7f1d1d;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    box-shadow: var(--pixel-shadow-sm);
+    line-height: 1.5;
+  }
+
+  .px-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow-sm);
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.08s, box-shadow 0.08s, background-color 0.12s;
+  }
+
+  .px-btn:hover {
+    background: var(--bg-card-hover);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--border-dark);
+  }
+
+  .px-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--border-dark);
+  }
+
+  .px-btn-gold { background: #f59e0b; border-color: var(--border-dark); color: #1f160d; }
+  .px-btn-gold:hover { background: #fbbf24; }
+  .px-btn-blue { background: #2563eb; border-color: var(--border-dark); color: #fff; }
+  .px-btn-blue:hover { background: #3b82f6; }
+  .px-btn-sm { padding: 6px 10px; font-size: 14px; border-width: 2px; }
+
+  svg.pixel-svg {
+    shape-rendering: crispEdges;
+    display: block;
+  }
+
+  @keyframes idleBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .avatar-bob {
+    animation: idleBob 1.4s steps(2, end) infinite;
+  }
+
+  /* ================= PLAYER SELECT SCREEN ================= */
+  .select-prompt {
+    text-align: center;
+    color: var(--accent-gold);
+    font-weight: bold;
+    margin-bottom: 14px;
+    font-size: 17px;
+  }
+
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (min-width: 660px) {
+    .char-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .char-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .char-card {
+    background: var(--bg-panel);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow);
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.12s, border-color 0.12s;
+  }
+
+  .char-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 8px 0px var(--border-dark);
+    border-color: #d97706;
+    background: var(--bg-card-hover);
+  }
+
+  .char-card:active {
+    border-color: #d97706;
+    background: var(--bg-card-hover);
+    transform: translate(1px, 1px);
+  }
+
+  .char-avatar-frame {
+    width: 84px;
+    height: 100px;
+    background: var(--avatar-bg);
+    border: 2px solid var(--border-dark);
+    box-shadow: inset 0 0 0 2px #f6efe2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .char-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .char-role {
+    font-size: 12px;
+    color: #92400e;
+    font-weight: bold;
+    background: var(--accent-gold-bg);
+    border: 1px solid #d97706;
+    padding: 2px 7px;
+    margin-bottom: 6px;
+  }
+
+  .char-route-tag {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ================= LOBBY SCREEN ================= */
+  #lobby-screen {
+    display: none;
+  }
+
+  .lobby-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  @media (min-width: 740px) {
+    .lobby-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      align-items: start;
+      gap: 20px;
+    }
+  }
+
+  .lobby-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: var(--bg-panel);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow-sm);
+  }
+
+  .lobby-location {
+    color: var(--accent-green);
+    font-weight: bold;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-panel {
+    padding: 14px;
+  }
+
+  .status-header {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    border-bottom: 2px dashed var(--border-dim);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .status-avatar-box {
+    width: 84px;
+    height: 100px;
+    background: var(--avatar-bg);
+    border: 3px solid var(--border-dark);
+    box-shadow: inset 0 0 0 2px #f6efe2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .status-info h2 {
+    margin: 0 0 4px 0;
+    font-size: 22px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lv-badge {
+    font-size: 11px;
+    background: #f59e0b;
+    color: #1f160d;
+    border: 1px solid var(--border-dark);
+    padding: 2px 6px;
+    font-weight: bold;
+  }
+
+  .hp-mp-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: #e5dccb;
+    border: 1px solid var(--border-dark);
+  }
+
+  .bar-fill-hp { width: 100%; height: 100%; background: #16a34a; }
+  .bar-fill-mp { width: 88%; height: 100%; background: #2563eb; }
+
+  .flight-ticket {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dim);
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .flight-row {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border-dim);
+  }
+
+  .flight-row:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .flight-label {
+    font-size: 12px;
+    color: var(--accent-gold);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .flight-val {
+    font-size: 15px;
+    color: var(--text-main);
+    word-break: break-word;
+  }
+
+  .quest-note {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-left: 5px solid #2563eb;
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #1e3a8a;
+  }
+
+  .menu-section-title {
+    font-size: 16px;
+    color: var(--accent-gold);
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 340px) {
+    .menu-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .menu-btn {
+    background: var(--bg-card);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow);
+    padding: 14px 10px;
+    text-align: left;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.1s, box-shadow 0.1s, background-color 0.12s;
+  }
+
+  .menu-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--border-dark);
+  }
+
+  .menu-btn.ready {
+    background: #fffcf5;
+    border-color: var(--border-dark);
+  }
+  .menu-btn.ready:hover {
+    background: var(--bg-card-hover);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--border-dark);
+    border-color: #d97706;
+  }
+
+  .menu-btn.wip {
+    background: #efe8dc;
+    border-color: #9c8c78;
+    opacity: 0.85;
+  }
+  .menu-btn.wip:hover {
+    opacity: 0.95;
+    border-color: var(--border-dark);
+  }
+
+  .menu-btn-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu-icon { font-size: 24px; line-height: 1; }
+  .tag-ready { font-size: 10px; font-weight: bold; background: #dcfce7; color: #15803d; padding: 2px 5px; border: 1px solid #16a34a; }
+  .tag-wip { font-size: 10px; font-weight: bold; background: #e5dccb; color: #5c4d3c; padding: 2px 5px; border: 1px solid #9c8c78; }
+  .menu-title { font-size: 18px; font-weight: bold; color: var(--text-main); }
+  .menu-desc { font-size: 12px; color: var(--text-muted); }
+
+  /* ================= MODAL SYSTEM ================= */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 33, 24, 0.72);
+    z-index: 1000;
+    padding: max(16px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom)) 12px;
+    overflow-y: auto;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-window {
+    width: 100%;
+    max-width: 600px;
+    background: var(--bg-panel);
+    border: 3px solid var(--border-dark);
+    box-shadow: 6px 6px 0 var(--border-dark);
+    margin: auto;
+    overflow: hidden;
+  }
+
+  .modal-header {
+    background: #f3e7d3;
+    border-bottom: 3px solid var(--border-dark);
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: 19px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .close-btn {
+    background: #dc2626;
+    color: #fff;
+    border: 2px solid var(--border-dark);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    padding: 6px 9px;
+    cursor: pointer;
+  }
+  .close-btn:hover { background: #b91c1c; }
+
+  .modal-body {
+    padding: 16px;
+    max-height: 76dvh;
+    overflow-y: auto;
+  }
+
+  .wip-dialog {
+    max-width: 340px;
+    text-align: center;
+    padding: 22px 16px;
+  }
+
+  /* Guild Cards */
+  .guild-filter {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .filter-chip {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dim);
+    color: var(--text-muted);
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .filter-chip:hover { border-color: var(--border-dark); background: var(--bg-card-hover); }
+
+  .filter-chip.active {
+    border-color: var(--border-dark);
+    color: #92400e;
+    background: var(--accent-gold-bg);
+  }
+
+  .guild-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dim);
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .guild-card.is-me {
+    border: 3px solid #d97706;
+    background: #fffbeb;
+  }
+
+  .guild-mini-avatar {
+    width: 64px;
+    height: 76px;
+    background: var(--avatar-bg);
+    border: 2px solid var(--border-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .guild-details { flex: 1; min-width: 0; }
+  .guild-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+  .guild-name { font-size: 18px; font-weight: bold; color: var(--text-main); }
+  .route-badge { font-size: 12px; font-weight: bold; padding: 2px 6px; border: 1px solid; }
+  .badge-osaka { background: #dcfce7; color: #15803d; border-color: #16a34a; }
+  .badge-tokyo { background: #fee2e2; color: #b91c1c; border-color: #dc2626; }
+  .badge-kobe  { background: #dbeafe; color: #1d4ed8; border-color: #2563eb; }
+  .guild-line { font-size: 13px; color: var(--text-main); margin-top: 3px; }
+  .guild-memo { font-size: 12px; color: var(--accent-gold); font-weight: bold; margin-top: 4px; }
+
+  /* Base Info */
+  .house-illustration { background: #efe6d5; border: 2px solid var(--border-dark); padding: 12px; text-align: center; margin-bottom: 14px; }
+  .addr-box { background: var(--bg-card); border: 2px solid var(--border-dark); padding: 12px; margin-bottom: 12px; }
+  .taxi-card { background: #fef3c7; color: #1f160d; border: 3px solid var(--border-dark); padding: 14px; margin-top: 12px; text-align: center; }
+  .taxi-card .jp-big { font-size: 21px; font-weight: bold; line-height: 1.4; margin: 6px 0; display: block; }
+  .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+  .spec-item { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 8px; font-size: 14px; }
+
+  /* Currency Converter */
+  .rate-status { font-size: 13px; font-weight: bold; color: var(--accent-green); background: #f0fdf4; border: 2px solid #86efac; padding: 8px 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .calc-group { margin-bottom: 12px; }
+  .calc-group label { display: block; font-size: 14px; font-weight: bold; color: var(--accent-gold); margin-bottom: 4px; }
+  .px-input { width: 100%; background: #fff; border: 3px solid var(--border-dark); color: var(--text-main); font-family: inherit; font-size: 22px; padding: 10px 12px; outline: none; }
+  .px-input:focus { border-color: #d97706; background: #fffbeb; }
+  .quick-jpy { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .quick-chip { background: var(--bg-card); border: 2px solid var(--border-dark); color: var(--text-main); padding: 5px 10px; font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .quick-chip:hover { background: var(--bg-card-hover); }
+
+  /* Items Modal (Packing List & Shopping Guide) */
+  .items-main-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .items-tab-btn {
+    background: var(--bg-card);
+    border: 3px solid var(--border-dim);
+    color: var(--text-muted);
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+  }
+  .items-tab-btn:hover { border-color: var(--border-dark); }
+  .items-tab-btn.active {
+    background: var(--accent-gold-bg);
+    border-color: var(--border-dark);
+    color: #92400e;
+    box-shadow: var(--pixel-shadow-sm);
+  }
+  .pack-progress-bar {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dark);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .pack-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .pack-track {
+    height: 12px;
+    background: #e5dccb;
+    border: 2px solid var(--border-dark);
+  }
+  .pack-fill {
+    height: 100%;
+    background: #16a34a;
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .pack-cat-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--accent-gold);
+    margin: 14px 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 2px dashed var(--border-dim);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pack-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-dim);
+    padding: 9px 10px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pack-item:hover { border-color: var(--border-dark); }
+  .pack-item.checked {
+    background: #f0fdf4;
+    border-color: #86efac;
+    opacity: 0.78;
+  }
+  .pack-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border-dark);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #15803d;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  .pack-item.checked .pack-checkbox {
+    background: #dcfce7;
+  }
+  .pack-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    color: var(--text-main);
+  }
+  .pack-item.checked .pack-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+  .pack-note {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none !important;
+  }
+  .bag-badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border: 1px solid;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .bag-carry {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #dc2626;
+  }
+  .bag-check {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-color: #2563eb;
+  }
+  .bag-both {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #d97706;
+  }
+
+  /* Shopping Guide Cards */
+  .shop-cat-filter {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .shop-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow-sm);
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    transition: opacity 0.2s, background 0.2s;
+  }
+  .shop-card.purchased {
+    background: #f0fdf4;
+    border-color: #16a34a;
+    opacity: 0.76;
+  }
+  .shop-card.purchased .shop-name {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+  .shop-img-box {
+    width: 72px;
+    height: 72px;
+    background: var(--avatar-bg);
+    border: 2px solid var(--border-dark);
+    box-shadow: inset 0 0 0 2px #f6efe2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .shop-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .shop-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .shop-name {
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--text-main);
+  }
+  .shop-cat-tag {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    background: var(--accent-gold-bg);
+    color: #92400e;
+    border: 1px solid #d97706;
+    white-space: nowrap;
+  }
+  .shop-desc {
+    font-size: 13px;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+  .shop-stores {
+    font-size: 12px;
+    color: #1e3a8a;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    padding: 4px 8px;
+    margin-bottom: 6px;
+  }
+  .shop-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .wish-btn {
+    background: #fff;
+    border: 2px solid var(--border-dark);
+    padding: 3px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-main);
+  }
+  .wish-btn.wished {
+    background: #fef2f2;
+    border-color: #dc2626;
+    color: #dc2626;
+  }
+  .bought-btn {
+    background: #fff;
+    border: 2px solid var(--border-dark);
+    padding: 3px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-main);
+  }
+  .bought-btn.bought {
+    background: #dcfce7;
+    border-color: #15803d;
+    color: #15803d;
+  }
+
+  /* Photo Lightbox Modal */
+  .photo-lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 18, 12, 0.88);
+    z-index: 3500;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    cursor: pointer;
+  }
+  .photo-lightbox-overlay.active {
+    display: flex;
+  }
+  .photo-lightbox-box {
+    max-width: 92vw;
+    max-height: 82dvh;
+    background: #fffdf9;
+    border: 4px solid var(--border-dark);
+    box-shadow: 0 0 0 3px #f59e0b, 6px 6px 0 #000;
+    padding: 10px;
+    text-align: center;
+  }
+  .photo-lightbox-box img {
+    max-width: 100%;
+    max-height: 66dvh;
+    display: block;
+    margin: 0 auto;
+    border: 2px solid var(--border-dark);
+    object-fit: contain;
+  }
+  .photo-lightbox-caption {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-main);
+  }
+  .photo-lightbox-hint {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--accent-gold);
+    font-weight: bold;
+  }
+
+  /* Translator */
+  .phrase-card { background: var(--bg-card); border: 2px solid var(--border-dim); padding: 10px 12px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .phrase-card:hover, .phrase-card:active { border-color: var(--border-dark); background: var(--bg-card-hover); }
+  .phrase-zh { font-size: 14px; font-weight: bold; color: var(--accent-gold); margin-bottom: 2px; }
+  .phrase-jp { font-size: 18px; color: var(--text-main); font-weight: bold; }
+  .phrase-romaji { font-size: 12px; color: var(--text-muted); }
+  .phrase-expand-tag { font-size: 12px; font-weight: bold; background: var(--accent-gold-bg); color: #92400e; border: 1px solid #d97706; padding: 3px 6px; white-space: nowrap; flex-shrink: 0; }
+
+  /* Fullscreen Flashcard Overlay (Upright on Desktop, Rotated on Portrait Mobile) */
+  .flashcard-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 18, 12, 0.85);
+    z-index: 3000;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .flashcard-overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .flashcard-rotator {
+    width: 100dvh;
+    height: 100dvw;
+    transform: rotate(90deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 36px;
+    text-align: center;
+    border: 6px solid var(--border-dark);
+    box-shadow: inset 0 0 0 4px #f59e0b;
+    background: #fffbeb;
+    position: relative;
+  }
+  @media (orientation: landscape), (min-width: 768px) {
+    .flashcard-rotator {
+      width: 88vw;
+      max-width: 900px;
+      height: 76vh;
+      max-height: 540px;
+      transform: none;
+      box-shadow: inset 0 0 0 4px #f59e0b, 8px 8px 0 #000;
+    }
+  }
+  .flashcard-hint-top {
+    position: absolute;
+    top: 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--accent-gold);
+    background: #fef3c7;
+    border: 1px solid #d97706;
+    padding: 3px 10px;
+  }
+  .flashcard-jp {
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: bold;
+    color: #111827;
+    line-height: 1.35;
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+  .flashcard-zh {
+    font-size: clamp(18px, 2.6vw, 24px);
+    font-weight: bold;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+  }
+  .flashcard-romaji {
+    font-size: clamp(13px, 1.8vw, 17px);
+    color: var(--text-muted);
+  }
+  .flashcard-hint-bottom {
+    position: absolute;
+    bottom: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  #toast {
+    position: fixed;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--border-dark);
+    border: 3px solid #f59e0b;
+    color: #fff;
+    padding: 10px 18px;
+    font-size: 15px;
+    box-shadow: var(--pixel-shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 2000;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ================= DRAGON QUEST OVERWORLD MAP MAIN QUEST ================= */
+  .dq-map-frame {
+    position: relative;
+    background: #0a1428;
+    border: 4px solid #ffffff;
+    outline: 3px solid #1e293b;
+    box-shadow:
+      inset 0 0 0 3px #1e3a8a,
+      var(--pixel-shadow);
+    padding: 8px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .dq-hud-header {
+    background: #070d19;
+    border: 3px solid #ffffff;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: #ffffff;
+  }
+  .dq-hud-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #facc15;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 #000000;
+  }
+  .dq-hud-sub {
+    font-size: 11px;
+    color: #cbd5e1;
+    width: 100%;
+  }
+  .world-map-stage {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    aspect-ratio: 360 / 470;
+    border: 3px solid #ffffff;
+    background: #1d63b8;
+    user-select: none;
+    overflow: hidden;
+  }
+  .world-map-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    shape-rendering: crispEdges;
+  }
+  /* Interactive DQ Overworld Landmark Pins */
+  .map-node-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 5;
+    transition: transform 0.12s steps(2, end);
+  }
+  .map-node-pin:hover .map-node-medallion {
+    transform: scale(1.12);
+    border-color: #facc15;
+  }
+  .map-node-pin:active {
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  .map-node-medallion {
+    width: 44px;
+    height: 44px;
+    background: #0a1428;
+    border: 3px solid #ffffff;
+    box-shadow: 0 3px 0 #000000, inset 0 0 0 2px #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.1s;
+  }
+  .map-node-pin.selected .map-node-medallion {
+    background: #1e3a8a;
+    border-color: #facc15;
+    box-shadow: 0 0 0 2px #000, 0 3px 0 #000000, inset 0 0 0 2px #fde047;
+    transform: scale(1.1);
+  }
+  .map-node-pin.cleared .map-node-medallion {
+    background: #064e3b;
+    border-color: #4ade80;
+    box-shadow: 0 3px 0 #000000;
+  }
+  .map-node-pin.active-node .map-node-medallion {
+    background: #451a03;
+    border-color: #facc15;
+    box-shadow: 0 0 0 2px #f59e0b, 0 3px 0 #000000;
+  }
+  .map-node-pin.boss-node .map-node-medallion {
+    background: #450a0a;
+    border-color: #f87171;
+    box-shadow: 0 3px 0 #000000, inset 0 0 0 2px #facc15;
+  }
+  .map-node-check {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #16a34a;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 1px 1px 0 #000;
+  }
+  /* Classic DQ Black Command Window Nameplate */
+  .map-node-label {
+    margin-top: 3px;
+    background: #070d19;
+    border: 2px solid #ffffff;
+    box-shadow: 2px 2px 0 #000000;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #ffffff;
+    white-space: nowrap;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .map-node-pin.selected .map-node-label {
+    background: #070d19;
+    color: #facc15;
+    border-color: #facc15;
+  }
+  .map-node-pin.cleared .map-node-label {
+    background: #052e16;
+    border-color: #4ade80;
+    color: #86efac;
+  }
+
+  /* Giant Pixel Fire Dragon BOSS on Day 7 */
+  .dq-boss-dragon {
+    position: absolute;
+    left: 83.5%;
+    top: 84.5%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 0 #000000);
+    animation: dragonHover 1.2s steps(2, end) infinite;
+  }
+  @keyframes dragonHover {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-4px); }
+  }
+  .dq-boss-tag {
+    background: #7f1d1d;
+    color: #fef08a;
+    border: 2px solid #facc15;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 0px 4px;
+    text-align: center;
+    box-shadow: 2px 2px 0 #000;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+
+  .dq-boss-dragon.defeated {
+    animation: none;
+    opacity: 0.55;
+    filter: grayscale(100%) drop-shadow(0 2px 0 #000);
+    transform: translate(-50%, -45%) rotate(18deg);
+  }
+  .dq-boss-dragon.defeated .dq-boss-tag {
+    background: #14532d;
+    color: #86efac;
+    border-color: #4ade80;
+  }
+
+  /* ================= PIXEL DRAGON BATTLE VICTORY ANIMATION OVERLAY ================= */
+  .boss-battle-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 13, 25, 0.92);
+    z-index: 4000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .boss-battle-overlay.active {
+    display: flex;
+  }
+  .battle-screen-box {
+    width: 100%;
+    max-width: 440px;
+    background: #070d19;
+    border: 4px solid #ffffff;
+    box-shadow: 0 0 0 4px #1e3a8a, 8px 8px 0 #000000;
+    padding: 14px;
+    color: #ffffff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .battle-arena {
+    position: relative;
+    height: 210px;
+    background: linear-gradient(180deg, #1e1b4b 0%, #450a0a 68%, #291509 68%, #1c1917 100%);
+    border: 3px solid #ffffff;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .battle-dragon-wrap {
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    transition: transform 0.2s, filter 0.2s, opacity 0.4s;
+  }
+  .battle-hero-wrap {
+    position: absolute;
+    left: 34px;
+    bottom: 22px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .battle-sword-slash {
+    position: absolute;
+    right: 42px;
+    top: 40px;
+    font-size: 46px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .battle-dmg-num {
+    position: absolute;
+    right: 48px;
+    top: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 16px;
+    color: #facc15;
+    text-shadow: 2px 2px 0 #dc2626, -1px -1px 0 #000;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .battle-hp-bar-wrap {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+    background: rgba(7, 13, 25, 0.85);
+    border: 2px solid #ffffff;
+    padding: 4px 8px;
+  }
+  .boss-hp-track {
+    width: 150px;
+    height: 10px;
+    background: #3f3f46;
+    border: 1px solid #ffffff;
+  }
+  .boss-hp-fill {
+    width: 100%;
+    height: 100%;
+    background: #ef4444;
+    transition: width 0.45s steps(6, end);
+  }
+  .battle-log-box {
+    background: #070d19;
+    border: 3px solid #ffffff;
+    padding: 10px 12px;
+    min-height: 76px;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #fef08a;
+    margin-bottom: 10px;
+  }
+
+  @keyframes heroLunge {
+    0% { transform: translateX(0); }
+    45% { transform: translateX(135px) translateY(-16px); }
+    70% { transform: translateX(125px) translateY(-10px); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes slashFlash {
+    0% { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+    35% { opacity: 1; transform: scale(1.3) rotate(10deg); }
+    100% { opacity: 0; transform: scale(1.6) rotate(25deg); }
+  }
+  @keyframes dragonHitShake {
+    0%, 100% { transform: translateX(0); filter: none; }
+    20% { transform: translateX(10px); filter: brightness(3) sepia(1) hue-rotate(-50deg); }
+    40% { transform: translateX(-10px); filter: invert(1); }
+    60% { transform: translateX(8px); filter: brightness(2.5); }
+    80% { transform: translateX(-6px); }
+  }
+  @keyframes dragonDie {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; filter: brightness(2); }
+    40% { transform: translateY(10px) rotate(15deg); opacity: 0.85; filter: grayscale(80%); }
+    100% { transform: translateY(65px) rotate(90deg) scale(0.7); opacity: 0; }
+  }
+  @keyframes dmgPop {
+    0% { opacity: 1; transform: translateY(0) scale(0.8); }
+    50% { opacity: 1; transform: translateY(-16px) scale(1.15); }
+    100% { opacity: 0; transform: translateY(-28px) scale(1); }
+  }
+  @keyframes screenShake {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-6px, 4px); }
+    50% { transform: translate(6px, -4px); }
+    75% { transform: translate(-4px, -3px); }
+  }
+
+  .anim-hero-lunge { animation: heroLunge 0.65s steps(6, end); }
+  .anim-slash { animation: slashFlash 0.5s steps(4, end); }
+  .anim-dragon-hit { animation: dragonHitShake 0.55s steps(5, end); }
+  .anim-dragon-die { animation: dragonDie 1.0s steps(8, end) forwards; }
+  .anim-dmg-pop { animation: dmgPop 0.85s steps(6, end) forwards; }
+  .anim-screen-shake { animation: screenShake 0.35s steps(4, end); }
+
+  /* Walking Hero Party Token on DQ Overworld */
+  .map-walker-token {
+    position: absolute;
+    transform: translate(-50%, -88%);
+    z-index: 12;
+    pointer-events: none;
+    transition: left 0.75s steps(8, end), top 0.75s steps(8, end);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .walker-speech {
+    background: #070d19;
+    color: #facc15;
+    border: 2px solid #ffffff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 6px;
+    white-space: nowrap;
+    margin-bottom: 2px;
+    box-shadow: 2px 2px 0 #000000;
+  }
+  .walker-sprite-wrap {
+    filter: drop-shadow(0 2px 0 #000000);
+  }
+  @keyframes walkerStep {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+  .walker-walking {
+    animation: walkerStep 0.4s steps(2, end) infinite;
+  }
+
+  /* Selected Day Detail Card below/beside Map (DQ Dialogue Window Accent) */
+  .map-detail-card {
+    background: #fffdf9;
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow-sm);
+    padding: 12px;
+  }
+  .map-detail-card.boss-detail {
+    border-color: #b91c1c;
+    background: linear-gradient(180deg, #fff1f2 0%, #fffbeb 100%);
+  }
+  .map-detail-card.cleared-detail {
+    border-color: #15803d;
+    background: #f7fee7;
+  }
+  .detail-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    border-bottom: 2px dashed var(--border-dim);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .floor-status-pill {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill-clear { background: #dcfce7; color: #15803d; border-color: #16a34a; }
+  .pill-here  { background: #fef3c7; color: #b45309; border-color: #d97706; }
+  .pill-boss  { background: #fee2e2; color: #b91c1c; border-color: #dc2626; }
+  .pill-lock  { background: #e5dccb; color: #5c4d3c; border-color: #9c8c78; }
+
+  .quest-node {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 10px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-dim);
+    margin-bottom: 8px;
+  }
+  .quest-node-step {
+    background: #070d19;
+    color: #facc15;
+    border: 2px solid #3d2c1e;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px 6px;
+    flex-shrink: 0;
+  }
+  .quest-node-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .quest-node-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-main);
+  }
+  .quest-node-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  /* ================= GUILD VAULT (EXPENSE TRACKER) ================= */
+  .vault-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .vault-stat-box {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dark);
+    padding: 10px;
+    text-align: center;
+  }
+  .vault-stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: bold;
+  }
+  .vault-stat-val {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--text-main);
+    margin-top: 2px;
+  }
+  .vault-form-box {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dark);
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .vault-form-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .vault-input-sm {
+    background: #fff;
+    border: 2px solid var(--border-dark);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 7px 9px;
+    outline: none;
+  }
+  .vault-input-sm:focus {
+    border-color: #d97706;
+    background: #fffbeb;
+  }
+  .split-member-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .split-chip {
+    background: #fff;
+    border: 2px solid var(--border-dim);
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+  }
+  .split-chip:hover { border-color: var(--border-dark); }
+  .split-chip.selected {
+    background: var(--accent-gold-bg);
+    border-color: var(--border-dark);
+    color: #92400e;
+  }
+  .expense-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dim);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .settlement-box {
+    background: #f0fdf4;
+    border: 2px solid #16a34a;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .settlement-line {
+    font-size: 14px;
+    padding: 4px 0;
+    border-bottom: 1px dashed #86efac;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .settlement-line:last-child {
+    border-bottom: none;
+  }
+  .sync-bar {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* ================= DESKTOP WIDESCREEN OPTIMIZATIONS ================= */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-sub);
+    border-left: 2px solid var(--border-dark);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-dim);
+    border: 2px solid var(--border-dark);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-gold);
+  }
+
+  @media (min-width: 900px) {
+    .app-wrapper {
+      max-width: 1240px;
+      padding-top: 24px;
+      padding-bottom: 36px;
+    }
+    .lobby-layout {
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+    }
+    .menu-grid {
+      gap: 16px;
+    }
+    .menu-btn {
+      padding: 18px 16px;
+    }
+    .modal-window {
+      max-width: 820px;
+    }
+    #quest-modal .modal-window {
+      max-width: 1040px;
+    }
+    #quest-modal .modal-body {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 18px;
+      align-items: start;
+      max-height: 82dvh;
+    }
+    #quest-modal .dq-map-frame {
+      margin-bottom: 0;
+    }
+    .modal-body {
+      max-height: 82dvh;
+      padding: 20px;
+    }
+    .spec-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+  <header class="title-banner">
+    <span class="sub en-pixel">KANSAI QUEST 2027 • 02.18 - 02.24 • DESKTOP EDITION</span>
+    <h1>⚔️ 關西大冒險</h1>
+  </header>
+
+  <!-- No-JS Warning Banner (Auto-removed when browser runs JS) -->
+  <div id="js-notice">
+    ⚠️ <strong>偵測到 JavaScript 尚未啟動</strong>：<br>
+    請確認你是使用 Chrome、Edge、Safari 等桌面瀏覽器直接開啟此 HTML 檔案，而非純文字或檔案預覽器。
+  </div>
+
+  <!-- ================= 1. PLAYER SELECT SCREEN ================= -->
+  <section id="select-screen">
+    <div class="select-prompt">▼ PLAYER SELECT：請選擇你的冒險者角色 ▼</div>
+    <div class="char-grid" id="char-grid">
+
+      <!-- 1. 俊諺 -->
+      <div class="char-card" onclick="selectPlayer('junyan')">
+        <div class="char-avatar-frame">
+          <svg class="pixel-svg avatar-bob" width="64" height="88" viewBox="0 0 16 22">
+            <rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="4" y="10" width="8" height="1" fill="#fdba74"/>
+            <rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/>
+            <rect x="4" y="8" width="1" height="1" fill="#fda4af"/><rect x="11" y="8" width="1" height="1" fill="#fda4af"/>
+            <rect x="4" y="2" width="8" height="2" fill="#1e1b18"/><rect x="3" y="3" width="10" height="2" fill="#1e1b18"/>
+            <rect x="4" y="11" width="8" height="5" fill="#262626"/>
+            <rect x="2" y="11" width="2" height="4" fill="#262626"/><rect x="12" y="11" width="2" height="4" fill="#262626"/>
+            <rect x="2" y="15" width="2" height="1" fill="#fed7aa"/><rect x="12" y="15" width="2" height="1" fill="#fed7aa"/>
+            <rect x="4" y="16" width="8" height="1" fill="#60a5fa"/><rect x="4" y="17" width="3" height="3" fill="#60a5fa"/><rect x="9" y="17" width="3" height="3" fill="#60a5fa"/>
+            <rect x="3" y="20" width="4" height="2" fill="#5c3a21"/><rect x="9" y="20" width="4" height="2" fill="#5c3a21"/>
+          </svg>
+        </div>
+        <div class="char-name">俊諺</div>
+        <div class="char-role">大阪首發騎士</div>
+        <div class="char-route-tag">🚩 直飛大阪團</div>
+      </div>
+
+      <!-- 2. 柏傑 -->
+      <div class="char-card" onclick="selectPlayer('bojie')">
+        <div class="char-avatar-frame">
+          <svg class="pixel-svg avatar-bob" width="64" height="88" viewBox="0 0 16 22">
+            <rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="4" y="10" width="8" height="1" fill="#fdba74"/>
+            <rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/>
+            <rect x="4" y="8" width="1" height="1" fill="#fda4af"/><rect x="11" y="8" width="1" height="1" fill="#fda4af"/>
+            <rect x="4" y="2" width="8" height="2" fill="#27201c"/><rect x="3" y="3" width="10" height="2" fill="#27201c"/>
+            <rect x="4" y="11" width="8" height="5" fill="#ffffff"/>
+            <rect x="2" y="11" width="2" height="4" fill="#ffffff"/><rect x="12" y="11" width="2" height="4" fill="#ffffff"/>
+            <rect x="2" y="15" width="2" height="1" fill="#fed7aa"/><rect x="12" y="15" width="2" height="1" fill="#fed7aa"/>
+            <rect x="4" y="16" width="8" height="1" fill="#c2a378"/><rect x="4" y="17" width="3" height="3" fill="#c2a378"/><rect x="9" y="17" width="3" height="3" fill="#c2a378"/>
+            <rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="char-name">柏傑</div>
+        <div class="char-role">東京遠征遊俠</div>
+        <div class="char-route-tag">🚩 東京先行團</div>
+      </div>
+
+      <!-- 3. 韻筑 -->
+      <div class="char-card" onclick="selectPlayer('yunzhu')">
+        <div class="char-avatar-frame">
+          <svg class="pixel-svg avatar-bob" width="64" height="88" viewBox="0 0 16 22">
+            <rect x="3" y="4" width="10" height="10" fill="#2b1e16"/>
+            <rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="4" y="10" width="8" height="1" fill="#fdba74"/>
+            <rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/>
+            <rect x="4" y="8" width="1" height="1" fill="#fda4af"/><rect x="11" y="8" width="1" height="1" fill="#fda4af"/>
+            <rect x="4" y="2" width="8" height="2" fill="#2b1e16"/><rect x="3" y="3" width="10" height="2" fill="#2b1e16"/>
+            <rect x="4" y="5" width="1" height="1" fill="#2b1e16"/><rect x="11" y="5" width="1" height="1" fill="#2b1e16"/>
+            <rect x="4" y="11" width="8" height="5" fill="#ffffff"/>
+            <rect x="2" y="11" width="2" height="4" fill="#ffffff"/><rect x="12" y="11" width="2" height="4" fill="#ffffff"/>
+            <rect x="2" y="15" width="2" height="1" fill="#fed7aa"/><rect x="12" y="15" width="2" height="1" fill="#fed7aa"/>
+            <rect x="5" y="16" width="6" height="1" fill="#1e293b"/><rect x="4" y="17" width="3" height="3" fill="#1e293b"/><rect x="9" y="17" width="3" height="3" fill="#1e293b"/>
+            <rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="char-name">韻筑</div>
+        <div class="char-role">東京駐地法師</div>
+        <div class="char-route-tag">🚩 東京先行團</div>
+      </div>
+
+      <!-- 4. 品翰 -->
+      <div class="char-card" onclick="selectPlayer('pinhan')">
+        <div class="char-avatar-frame">
+          <svg class="pixel-svg avatar-bob" width="64" height="88" viewBox="0 0 16 22">
+            <rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="4" y="10" width="8" height="1" fill="#fdba74"/>
+            <rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/>
+            <rect x="4" y="8" width="1" height="1" fill="#fda4af"/><rect x="11" y="8" width="1" height="1" fill="#fda4af"/>
+            <rect x="4" y="2" width="8" height="2" fill="#1f1a17"/><rect x="3" y="3" width="10" height="2" fill="#1f1a17"/>
+            <rect x="4" y="11" width="8" height="5" fill="#f472b6"/>
+            <rect x="2" y="11" width="2" height="4" fill="#f472b6"/><rect x="12" y="11" width="2" height="4" fill="#f472b6"/>
+            <rect x="2" y="15" width="2" height="1" fill="#fed7aa"/><rect x="12" y="15" width="2" height="1" fill="#fed7aa"/>
+            <rect x="4" y="16" width="8" height="2" fill="#ffffff"/><rect x="4" y="18" width="3" height="2" fill="#fed7aa"/><rect x="9" y="18" width="3" height="2" fill="#fed7aa"/>
+            <rect x="3" y="20" width="4" height="2" fill="#eab308"/><rect x="9" y="20" width="4" height="2" fill="#eab308"/>
+          </svg>
+        </div>
+        <div class="char-name">品翰</div>
+        <div class="char-role">神戶港灣領航員</div>
+        <div class="char-route-tag">🚩 神戶先行團</div>
+      </div>
+
+      <!-- 5. Ruby -->
+      <div class="char-card" onclick="selectPlayer('ruby')">
+        <div class="char-avatar-frame">
+          <svg class="pixel-svg avatar-bob" width="64" height="88" viewBox="0 0 16 22">
+            <rect x="3" y="5" width="10" height="13" fill="#2b1d14"/>
+            <rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="4" y="10" width="8" height="1" fill="#fdba74"/>
+            <rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/>
+            <rect x="4" y="8" width="1" height="1" fill="#fda4af"/><rect x="11" y="8" width="1" height="1" fill="#fda4af"/>
+            <rect x="4" y="2" width="8" height="2" fill="#2b1d14"/><rect x="3" y="3" width="10" height="2" fill="#2b1d14"/>
+            <rect x="4" y="11" width="8" height="5" fill="#dc2626"/>
+            <rect x="2" y="11" width="2" height="4" fill="#dc2626"/><rect x="12" y="11" width="2" height="4" fill="#dc2626"/>
+            <rect x="2" y="15" width="2" height="1" fill="#fed7aa"/><rect x="12" y="15" width="2" height="1" fill="#fed7aa"/>
+            <rect x="4" y="16" width="8" height="1" fill="#1e3a8a"/><rect x="4" y="17" width="3" height="3" fill="#1e3a8a"/><rect x="9" y="17" width="3" height="3" fill="#1e3a8a"/>
+            <rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="char-name">Ruby</div>
+        <div class="char-role">神戶星光吟遊詩人</div>
+        <div class="char-route-tag">🚩 神戶先行團</div>
+      </div>
+
+      <!-- 6. 韋任 -->
+      <div class="char-card" onclick="selectPlayer('weiren')">
+        <div class="char-avatar-frame">
+          <svg class="pixel-svg avatar-bob" width="64" height="88" viewBox="0 0 16 22">
+            <rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="4" y="10" width="8" height="1" fill="#fdba74"/>
+            <rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/>
+            <rect x="4" y="8" width="1" height="1" fill="#fda4af"/><rect x="11" y="8" width="1" height="1" fill="#fda4af"/>
+            <rect x="4" y="2" width="8" height="2" fill="#1c1917"/><rect x="3" y="3" width="10" height="2" fill="#1c1917"/>
+            <rect x="4" y="11" width="8" height="5" fill="#2563eb"/>
+            <rect x="2" y="11" width="2" height="4" fill="#2563eb"/><rect x="12" y="11" width="2" height="4" fill="#2563eb"/>
+            <rect x="2" y="15" width="2" height="1" fill="#fed7aa"/><rect x="12" y="15" width="2" height="1" fill="#fed7aa"/>
+            <rect x="4" y="16" width="8" height="1" fill="#18181b"/><rect x="4" y="17" width="3" height="3" fill="#18181b"/><rect x="9" y="17" width="3" height="3" fill="#18181b"/>
+            <rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="char-name">韋任</div>
+        <div class="char-role">大阪首發斥候</div>
+        <div class="char-route-tag">🚩 直飛大阪團</div>
+      </div>
+
+      <!-- 7. 子濬 -->
+      <div class="char-card" onclick="selectPlayer('zijun')">
+        <div class="char-avatar-frame">
+          <svg class="pixel-svg avatar-bob" width="64" height="88" viewBox="0 0 16 22">
+            <rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="4" y="10" width="8" height="1" fill="#fdba74"/>
+            <rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/>
+            <rect x="4" y="8" width="1" height="1" fill="#fda4af"/><rect x="11" y="8" width="1" height="1" fill="#fda4af"/>
+            <rect x="4" y="2" width="8" height="2" fill="#1c1917"/><rect x="3" y="3" width="10" height="2" fill="#1c1917"/>
+            <rect x="4" y="11" width="8" height="5" fill="#16a34a"/>
+            <rect x="2" y="11" width="2" height="4" fill="#16a34a"/><rect x="12" y="11" width="2" height="4" fill="#16a34a"/>
+            <rect x="2" y="15" width="2" height="1" fill="#fed7aa"/><rect x="12" y="15" width="2" height="1" fill="#fed7aa"/>
+            <rect x="4" y="16" width="8" height="1" fill="#1e3a8a"/><rect x="4" y="17" width="3" height="3" fill="#1e3a8a"/><rect x="9" y="17" width="3" height="3" fill="#1e3a8a"/>
+            <rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="char-name">子濬</div>
+        <div class="char-role">大阪首發戰士</div>
+        <div class="char-route-tag">🚩 直飛大阪團</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 2. GAME LOBBY SCREEN ================= -->
+  <section id="lobby-screen">
+    <div class="lobby-topbar">
+      <div class="lobby-location">
+        <span>📍</span>
+        <span>固定據點：大阪・天下茶屋基地（6晚不換宿）</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:12px; color:var(--text-muted);">💡 按 ESC 可關閉視窗</span>
+        <button class="px-btn px-btn-sm" onclick="switchCharacter()">🔄 切換角色</button>
+      </div>
+    </div>
+
+    <div class="lobby-layout">
+      <aside class="rpg-box-gold status-panel" id="player-status-panel"></aside>
+
+      <main>
+        <div class="rpg-box" style="padding: 16px;">
+          <h3 class="menu-section-title"><span>📜</span> 冒險指令選單（COMMAND）</h3>
+          <div class="menu-grid">
+            <!-- Row 1: Left = 主線任務 | Right = 冒險者公會 -->
+            <button class="menu-btn ready" onclick="openModal('quest-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">🗺️</span><span class="tag-ready">FULL VER.</span></div>
+              <span class="menu-title">主線任務</span>
+              <span class="menu-desc">關西勇者世界地圖・全7日主線攻略</span>
+            </button>
+
+            <button class="menu-btn ready" onclick="openModal('guild-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">🛡️</span><span class="tag-ready">OPEN</span></div>
+              <span class="menu-title">冒險者公會</span>
+              <span class="menu-desc">查看全員班機與集合動向 (7人)</span>
+            </button>
+
+            <!-- Row 2: Left = 地圖圖鑑 | Right = 基地情報 -->
+            <button class="menu-btn wip" onclick="openWip('地圖圖鑑（景點與美食介紹）')">
+              <div class="menu-btn-top"><span class="menu-icon">📖</span><span class="tag-wip">LOCKED</span></div>
+              <span class="menu-title">地圖圖鑑</span>
+              <span class="menu-desc">必吃美食、環球影城與景點攻略</span>
+            </button>
+
+            <button class="menu-btn ready" onclick="openModal('base-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">🏠</span><span class="tag-ready">OPEN</span></div>
+              <span class="menu-title">基地情報</span>
+              <span class="menu-desc">天下茶屋民宿地址、導航與入住指南</span>
+            </button>
+
+            <!-- Row 3: Left = 道具清單 | Right = 公會金庫 -->
+            <button class="menu-btn ready" onclick="openModal('items-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">🎒</span><span class="tag-ready">OPEN</span></div>
+              <span class="menu-title">道具清單</span>
+              <span class="menu-desc">行前行李檢查＆關西必買推薦圖鑑</span>
+            </button>
+
+            <button class="menu-btn ready" onclick="openModal('vault-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">⚖️</span><span class="tag-ready">OPEN</span></div>
+              <span class="menu-title">公會金庫</span>
+              <span class="menu-desc">公帳雲端分帳＆個人私帳記帳本</span>
+            </button>
+
+            <!-- Row 4: Left = 金幣兌換所 | Right = 翻譯蒟蒻 -->
+            <button class="menu-btn ready" onclick="openModal('currency-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">💰</span><span class="tag-ready">LIVE</span></div>
+              <span class="menu-title">金幣兌換所</span>
+              <span class="menu-desc">即時日圓 ⇄ 台幣匯率換算器</span>
+            </button>
+
+            <button class="menu-btn ready" onclick="openModal('translate-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">🔮</span><span class="tag-ready">TOOL</span></div>
+              <span class="menu-title">翻譯蒟蒻</span>
+              <span class="menu-desc">網頁圖片翻譯＆日文會話大字卡</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MODALS ================= -->
+<div class="modal-overlay" id="guild-modal" onclick="closeOnBackdrop(event, 'guild-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>🛡️</span> 冒險者公會名冊</h3>
+      <button class="close-btn" onclick="closeModal('guild-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="guild-filter" id="guild-filter">
+        <button class="filter-chip active" onclick="filterGuild('all', this)">全員 (7)</button>
+        <button class="filter-chip" onclick="filterGuild('osaka', this)">直飛大阪團 (3)</button>
+        <button class="filter-chip" onclick="filterGuild('tokyo', this)">東京先行團 (2)</button>
+        <button class="filter-chip" onclick="filterGuild('kobe', this)">神戶先行團 (2)</button>
+      </div>
+      <div id="guild-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="base-modal" onclick="closeOnBackdrop(event, 'base-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>🏠</span> 基地情報：大阪柚子·家</h3>
+      <button class="close-btn" onclick="closeModal('base-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="house-illustration">
+        <svg width="220" height="110" viewBox="0 0 220 110" style="max-width: 100%;">
+          <rect x="20" y="12" width="4" height="4" fill="#d97706"/>
+          <rect x="190" y="18" width="4" height="4" fill="#d97706"/>
+          <rect x="0" y="98" width="220" height="12" fill="#78716c"/>
+          <rect x="0" y="96" width="220" height="2" fill="#57534e"/>
+          <rect x="55" y="22" width="110" height="74" fill="#fffbeb"/>
+          <rect x="55" y="22" width="110" height="74" fill="none" stroke="#3d2c1e" stroke-width="2"/>
+          <polygon points="48,22 110,6 172,22" fill="#1e293b"/>
+          <polygon points="52,22 110,9 168,22" fill="#2563eb"/>
+          <rect x="68" y="34" width="18" height="14" fill="#3d2c1e"/><rect x="70" y="36" width="14" height="10" fill="#fde047"/>
+          <rect x="101" y="34" width="18" height="14" fill="#3d2c1e"/><rect x="103" y="36" width="14" height="10" fill="#fde047"/>
+          <rect x="134" y="34" width="18" height="14" fill="#3d2c1e"/><rect x="136" y="36" width="14" height="10" fill="#fde047"/>
+          <rect x="52" y="54" width="116" height="4" fill="#92400e"/>
+          <rect x="72" y="58" width="32" height="14" fill="#3d2c1e"/><rect x="74" y="60" width="28" height="10" fill="#fef08a"/>
+          <rect x="120" y="58" width="28" height="14" fill="#3d2c1e"/><rect x="122" y="60" width="24" height="10" fill="#93c5fd"/>
+          <rect x="66" y="76" width="16" height="20" fill="#92400e"/>
+          <rect x="96" y="76" width="58" height="20" fill="#57534e"/><rect x="100" y="80" width="50" height="16" fill="#292524"/>
+          <rect x="28" y="78" width="6" height="18" fill="#78350f"/>
+          <circle cx="31" cy="70" r="14" fill="#16a34a"/>
+          <circle cx="26" cy="67" r="2.5" fill="#facc15"/><circle cx="35" cy="72" r="2.5" fill="#facc15"/>
+        </svg>
+        <div style="font-size: 13px; color: var(--accent-gold); font-weight: bold; margin-top: 4px;">
+          整棟三層一戶建｜4臥室・2浴室・3廁所・免費大車庫
+        </div>
+      </div>
+
+      <div class="addr-box">
+        <div style="font-size: 12px; color: var(--accent-gold); font-weight: bold; margin-bottom: 4px;">📍 基地座標（點擊按鈕一鍵複製）</div>
+        <div style="font-size: 16px; color: var(--text-main); font-weight: bold; margin-bottom: 4px;">
+          〒557-0014 大阪府大阪市西成区天下茶屋3丁目19-4
+        </div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+          3-chōme-19-4 Tengachaya, Nishinari Ward, Osaka
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="px-btn px-btn-gold px-btn-sm" onclick="copyText('〒557-0014 大阪府大阪市西成区天下茶屋3丁目19-4')">📋 複製日文地址</button>
+          <a class="px-btn px-btn-blue px-btn-sm" href="https://www.google.com/maps/search/?api=1&query=3-chome-19-4+Tengachaya,+Nishinari+Ward,+Osaka+557-0014" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+          <a class="px-btn px-btn-sm" href="https://www.airbnb.com.tw/rooms/1452497248969667294" target="_blank" rel="noopener">🏡 Airbnb 房源</a>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">📅 <strong>入住</strong>：2027/02/18</div>
+        <div class="spec-item">📅 <strong>退房</strong>：2027/02/24 (6晚)</div>
+        <div class="spec-item">🚉 <strong>最近車站</strong>：天下茶屋站 步行3分</div>
+        <div class="spec-item">✈️ <strong>機場直達</strong>：南海電鐵直達關西機場</div>
+      </div>
+
+      <div style="background: var(--bg-card); border: 1px solid var(--border-dim); padding: 10px; font-size: 14px;">
+        <div style="color: var(--accent-gold); font-weight: bold; margin-bottom: 4px;">🏯 樓層配置速覽</div>
+        <div>• <strong>1F</strong>：和室榻榻米房 (3日式床墊)、獨立廁所、大車庫</div>
+        <div>• <strong>2F</strong>：大客廳 (沙發床)、廚房、2間浴室、獨立廁所</div>
+        <div>• <strong>3F</strong>：3間獨立臥室 (雙人床x2、單人床x2)、獨立廁所</div>
+        <div style="color: var(--accent-green); font-weight: bold; margin-top: 4px;">✓ 附設洗衣機、烘衣機、全屋Wi-Fi</div>
+      </div>
+
+      <div class="taxi-card">
+        <div style="font-size: 12px; font-weight: bold; color: #92400e;">🚕 搭計程車請直接出示此畫面給司機看</div>
+        <span class="jp-big">運転手さん、次の住所までお願いします：<br>大阪市西成区天下茶屋 3丁目19-4</span>
+        <div style="font-size: 12px; color: #57534e;">（天下茶屋駅の近くです）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="currency-modal" onclick="closeOnBackdrop(event, 'currency-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>💰</span> 金幣兌換所（即時匯率）</h3>
+      <button class="close-btn" onclick="closeModal('currency-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="rate-status">
+        <span id="rate-info-text">⏳ 正在連線讀取最新匯率...</span>
+        <button class="px-btn px-btn-sm" onclick="fetchLiveRate(true)" style="padding: 3px 8px; font-size: 12px;">🔄 更新</button>
+      </div>
+      <div class="calc-group">
+        <label>🇯🇵 日圓金額 (JPY ¥)</label>
+        <input type="number" inputmode="decimal" class="px-input" id="jpy-input" placeholder="輸入日幣金額..." oninput="convertFromJpy()">
+      </div>
+      <div class="quick-jpy">
+        <button class="quick-chip" onclick="setJpy(500)">¥500</button>
+        <button class="quick-chip" onclick="setJpy(1000)">¥1,000</button>
+        <button class="quick-chip" onclick="setJpy(3000)">¥3,000</button>
+        <button class="quick-chip" onclick="setJpy(5000)">¥5,000</button>
+        <button class="quick-chip" onclick="setJpy(10000)">¥10,000</button>
+        <button class="quick-chip" onclick="setJpy(50000)">¥50,000</button>
+      </div>
+      <div class="calc-group">
+        <label>🇹🇼 新台幣金額 (TWD $)</label>
+        <input type="number" inputmode="decimal" class="px-input" id="twd-input" placeholder="台幣換算結果..." oninput="convertFromTwd()">
+      </div>
+      <div class="calc-group" style="margin-top: 14px; padding-top: 12px; border-top: 2px dashed var(--border-dim);">
+        <label style="font-size: 13px; color: var(--text-muted);">⚙️ 計算匯率（1 JPY = ? TWD，可手動微調刷卡匯率）</label>
+        <input type="number" step="0.0001" inputmode="decimal" class="px-input" id="rate-input" style="font-size: 17px; padding: 7px 10px;" oninput="onRateManualChange()">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="translate-modal" onclick="closeOnBackdrop(event, 'translate-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>🔮</span> 翻譯蒟蒻</h3>
+      <button class="close-btn" onclick="closeModal('translate-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div style="background: #eff6ff; border: 2px solid #2563eb; padding: 12px; margin-bottom: 14px;">
+        <div style="font-size: 15px; color: #1d4ed8; font-weight: bold; margin-bottom: 6px;">🖼️ 菜單 / 藥妝包裝圖片翻譯</div>
+        <div style="font-size: 13px; color: #1e3a8a; margin-bottom: 10px;">
+          點擊下方按鈕開啟 Google 翻譯（電腦版可直接貼上截圖或上傳照片進行圖片翻譯）：
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a class="px-btn px-btn-blue px-btn-sm" href="https://translate.google.com/?sl=ja&tl=zh-TW&op=images" target="_blank" rel="noopener">🖼️ 開啟圖片翻譯網頁</a>
+          <a class="px-btn px-btn-sm" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" target="_blank" rel="noopener">🌐 開啟中日雙向翻譯</a>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <div style="font-size: 14px; color: var(--accent-gold); font-weight: bold; margin-bottom: 6px;">💬 輸入中文快速翻日文（按 Enter 送出）</div>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" class="px-input" id="custom-zh-input" placeholder="例如：請問這個有免稅嗎？" style="font-size: 16px; padding: 8px 10px;" onkeydown="if(event.key==='Enter') translateCustomText()">
+          <button class="px-btn px-btn-gold px-btn-sm" onclick="translateCustomText()" style="white-space: nowrap;">翻譯</button>
+        </div>
+      </div>
+
+      <div style="font-size: 14px; color: var(--accent-gold); font-weight: bold; margin-bottom: 8px;">🖱️ 離線日文會話大字卡（點擊全螢幕放大顯示）</div>
+      <div id="phrase-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="items-modal" onclick="closeOnBackdrop(event, 'items-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>🎒</span> 冒險者道具清單</h3>
+      <button class="close-btn" onclick="closeModal('items-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="items-main-tabs">
+        <button class="items-tab-btn active" id="tab-btn-pack" onclick="switchItemsTab('pack')">🧳 行前行李清單</button>
+        <button class="items-tab-btn" id="tab-btn-shop" onclick="switchItemsTab('shop')">🛍️ 必買推薦圖鑑</button>
+      </div>
+
+      <!-- TAB 1: PACKING CHECKLIST -->
+      <div id="items-panel-pack">
+        <div class="pack-progress-bar">
+          <div class="pack-progress-top">
+            <span id="pack-progress-text">✅ 整備進度：0 / 0 項</span>
+            <button class="px-btn px-btn-sm" onclick="resetPackingChecks()" style="padding: 2px 8px; font-size: 12px;">↺ 重置勾選</button>
+          </div>
+          <div class="pack-track"><div class="pack-fill" id="pack-fill"></div></div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <span><span class="bag-badge bag-carry">🎒 隨身手提</span> 嚴禁托運（鋰電池/證件）</span>
+            <span><span class="bag-badge bag-check">🧳 必須托運</span> 液體&gt;100ml/刀具</span>
+            <span><span class="bag-badge bag-both">🔄 隨身/托運皆可</span></span>
+          </div>
+        </div>
+
+        <!-- Custom item quick add -->
+        <div style="background: var(--bg-card); border: 2px solid var(--border-dim); padding: 10px; margin-bottom: 12px;">
+          <div style="font-size: 13px; font-weight: bold; color: var(--accent-gold); margin-bottom: 6px;">➕ 新增個人自訂行李項目</div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <input type="text" class="px-input" id="custom-pack-name" placeholder="輸入物品名稱（如：隱形眼鏡）" style="font-size: 15px; padding: 6px 8px; flex: 1; min-width: 150px;" onkeydown="if(event.key==='Enter') addCustomPackItem()">
+            <select id="custom-pack-bag" style="background:#fff; border:2px solid var(--border-dark); font-family:inherit; font-size:14px; padding:6px;">
+              <option value="carry">🎒 隨身手提</option>
+              <option value="check">🧳 必須托運</option>
+              <option value="both" selected>🔄 皆可</option>
+            </select>
+            <button class="px-btn px-btn-gold px-btn-sm" onclick="addCustomPackItem()">新增</button>
+          </div>
+        </div>
+
+        <div id="packing-list-container"></div>
+      </div>
+
+      <!-- TAB 2: SHOPPING RECOMMENDATIONS -->
+      <div id="items-panel-shop" style="display: none;">
+        <div class="shop-cat-filter" id="shop-cat-filter">
+          <button class="filter-chip active" onclick="filterShop('all', this)">全部推薦</button>
+          <button class="filter-chip" onclick="filterShop('snack', this)">🍘 零食伴手禮</button>
+          <button class="filter-chip" onclick="filterShop('drug', this)">💊 藥妝美妝</button>
+          <button class="filter-chip" onclick="filterShop('souvenir', this)">🎁 紀念品雜貨</button>
+          <button class="filter-chip" onclick="filterShop('food', this)">🍜 美食名產</button>
+          <button class="filter-chip" onclick="filterShop('other', this)">⚡ 其他好物</button>
+          <button class="filter-chip" onclick="filterShop('wishlist', this)">❤️ 我的必買清單</button>
+          <button class="filter-chip" onclick="filterShop('purchased', this)">✅ 已購入戰利品</button>
+        </div>
+        <div id="shop-list-container"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= MAIN QUEST DRAGON QUEST OVERWORLD MODAL ================= -->
+<div class="modal-overlay" id="quest-modal" onclick="closeOnBackdrop(event, 'quest-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>🗺️</span> 主線任務：關西冒險世界地圖</h3>
+      <button class="close-btn" onclick="closeModal('quest-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="dq-map-frame">
+        <div class="dq-hud-header">
+          <span class="dq-hud-title">▶ KANSAI WORLD MAP</span>
+          <span class="en-pixel" style="font-size:10px; color:#38bdf8;">DRAGON QUEST STYLE</span>
+          <div class="dq-hud-sub">點擊城鎮／神殿／魔王城查看每日任務，通關後勇者將沿世界地圖前進！</div>
+        </div>
+
+        <div class="world-map-stage" id="world-map-stage">
+          <!-- Classic 16-bit Dragon Quest Overworld Tile Map SVG -->
+          <svg class="world-map-svg" viewBox="0 0 360 470" preserveAspectRatio="none">
+            <defs>
+              <pattern id="dq-ocean" width="24" height="24" patternUnits="userSpaceOnUse">
+                <rect width="24" height="24" fill="#1d63b8"/>
+                <rect x="2" y="6" width="6" height="2" fill="#38bdf8"/>
+                <rect x="8" y="4" width="4" height="2" fill="#7dd3fc"/>
+                <rect x="14" y="16" width="6" height="2" fill="#38bdf8"/>
+                <rect x="20" y="14" width="4" height="2" fill="#7dd3fc"/>
+              </pattern>
+              <pattern id="dq-grass" width="16" height="16" patternUnits="userSpaceOnUse">
+                <rect width="16" height="16" fill="#46a336"/>
+                <rect x="2" y="3" width="2" height="2" fill="#65c748"/>
+                <rect x="5" y="2" width="2" height="2" fill="#65c748"/>
+                <rect x="10" y="10" width="2" height="2" fill="#2d7a22"/>
+                <rect x="12" y="11" width="2" height="2" fill="#65c748"/>
+              </pattern>
+              <pattern id="dq-forest" width="20" height="20" patternUnits="userSpaceOnUse">
+                <rect width="20" height="20" fill="#2d7a22"/>
+                <polygon points="10,2 3,14 17,14" fill="#165b14"/>
+                <polygon points="10,5 5,13 15,13" fill="#228b22"/>
+                <rect x="8" y="14" width="4" height="4" fill="#5c3a21"/>
+              </pattern>
+              <pattern id="dq-demonland" width="16" height="16" patternUnits="userSpaceOnUse">
+                <rect width="16" height="16" fill="#4c1d95"/>
+                <rect x="3" y="4" width="3" height="2" fill="#6d28d9"/>
+                <rect x="10" y="11" width="3" height="2" fill="#3b0764"/>
+                <rect x="12" y="3" width="2" height="2" fill="#ef4444"/>
+              </pattern>
+              <pattern id="dq-road" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#e5c17b"/>
+                <rect x="1" y="1" width="4" height="4" fill="#f3d99b"/>
+                <rect x="7" y="7" width="4" height="4" fill="#f3d99b"/>
+                <rect x="6" y="1" width="5" height="4" fill="#c99e52"/>
+                <rect x="1" y="7" width="4" height="4" fill="#c99e52"/>
+              </pattern>
+            </defs>
+
+            <rect x="0" y="0" width="360" height="470" fill="url(#dq-ocean)"/>
+
+            <polygon points="24,18 328,18 328,116 256,116 256,144 336,144 336,296 244,296 244,324 338,324 338,448 24,448 24,308 124,308 124,272 20,272 20,148 118,148 118,116 24,116"
+              fill="#38bdf8"/>
+            <polygon points="32,26 320,26 320,108 244,108 244,152 328,152 328,288 232,288 232,332 330,332 330,440 32,440 32,316 136,316 136,264 28,264 28,156 130,156 130,108 32,108"
+              fill="url(#dq-grass)" stroke="#14532d" stroke-width="3"/>
+
+            <polygon points="214,358 336,358 336,446 214,446" fill="#dc2626" opacity="0.5"/>
+            <polygon points="220,364 330,364 330,440 220,440" fill="url(#dq-demonland)" stroke="#1e1b4b" stroke-width="3"/>
+
+            <rect x="38" y="34" width="60" height="42" fill="url(#dq-forest)"/>
+            <rect x="164" y="32" width="56" height="36" fill="url(#dq-forest)"/>
+            <rect x="272" y="160" width="48" height="58" fill="url(#dq-forest)"/>
+            <rect x="40" y="176" width="52" height="54" fill="url(#dq-forest)"/>
+            <rect x="42" y="330" width="62" height="48" fill="url(#dq-forest)"/>
+
+            <g transform="translate(136, 98)">
+              <polygon points="14,0 0,24 28,24" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+              <polygon points="14,2 9,10 19,10" fill="#fde68a"/>
+              <polygon points="34,4 20,24 48,24" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+              <polygon points="34,6 29,12 39,12" fill="#fde68a"/>
+            </g>
+            <g transform="translate(142, 268)">
+              <polygon points="16,0 0,26 32,26" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+              <polygon points="16,2 10,11 22,11" fill="#ffffff"/>
+              <polygon points="38,2 22,26 54,26" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+              <polygon points="38,4 32,12 44,12" fill="#ffffff"/>
+            </g>
+            <g transform="translate(230, 370)">
+              <polygon points="16,0 2,22 30,22" fill="#7f1d1d" stroke="#1f2937" stroke-width="2"/>
+              <polygon points="16,2 11,9 21,9" fill="#f97316"/>
+              <ellipse cx="42" cy="18" rx="10" ry="4" fill="#ef4444" stroke="#facc15" stroke-width="1"/>
+            </g>
+
+            <polyline points="82,56 272,56 272,96 272,130 108,130 108,186 108,224 248,224 248,266 248,308 92,308 92,356 92,404 187,404 187,416 275,416"
+              fill="none" stroke="#5c3a21" stroke-width="22" stroke-linejoin="miter"/>
+            <polyline points="82,56 272,56 272,96 272,130 108,130 108,186 108,224 248,224 248,266 248,308 92,308 92,356 92,404 187,404 187,416 275,416"
+              fill="none" stroke="url(#dq-road)" stroke-width="16" stroke-linejoin="miter"/>
+
+            <g transform="translate(178, 118)">
+              <rect x="0" y="0" width="24" height="24" fill="#b45309" stroke="#291509" stroke-width="2"/>
+              <line x1="6" y1="0" x2="6" y2="24" stroke="#451a03" stroke-width="2"/>
+              <line x1="12" y1="0" x2="12" y2="24" stroke="#451a03" stroke-width="2"/>
+              <line x1="18" y1="0" x2="18" y2="24" stroke="#451a03" stroke-width="2"/>
+            </g>
+            <g transform="translate(204, 404)">
+              <rect x="0" y="0" width="24" height="24" fill="#b45309" stroke="#291509" stroke-width="2"/>
+              <line x1="6" y1="0" x2="6" y2="24" stroke="#451a03" stroke-width="2"/>
+              <line x1="12" y1="0" x2="12" y2="24" stroke="#451a03" stroke-width="2"/>
+              <line x1="18" y1="0" x2="18" y2="24" stroke="#451a03" stroke-width="2"/>
+            </g>
+
+            <!-- Rare Items & Props -->
+            <g transform="translate(132, 62) scale(1.75)">
+              <rect x="-2" y="-2" width="22" height="22" rx="3" fill="rgba(7,13,25,0.75)" stroke="#facc15" stroke-width="1.5"/>
+              <polygon points="14,2 16,2 16,4 8,12 6,10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+              <rect x="4" y="9" width="6" height="2" transform="rotate(45 7 10)" fill="#facc15"/>
+              <rect x="2" y="13" width="3" height="3" fill="#92400e"/>
+            </g>
+            <g transform="translate(202, 74) scale(1.7)">
+              <rect x="-2" y="-2" width="22" height="22" rx="3" fill="rgba(7,13,25,0.75)" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M 3,2 L 15,2 L 15,10 C 15,14 9,17 9,17 C 9,17 3,14 3,10 Z" fill="#2563eb" stroke="#facc15" stroke-width="1.5"/>
+              <rect x="8" y="4" width="2" height="9" fill="#facc15"/>
+              <rect x="5" y="7" width="8" height="2" fill="#facc15"/>
+            </g>
+            <g transform="translate(42, 224) scale(1.8)">
+              <rect x="-2" y="-2" width="20" height="20" rx="3" fill="rgba(7,13,25,0.75)" stroke="#f87171" stroke-width="1.5"/>
+              <rect x="6" y="1" width="4" height="2" fill="#d97706"/>
+              <rect x="5" y="3" width="6" height="2" fill="#e2e8f0"/>
+              <rect x="3" y="5" width="10" height="9" rx="2" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>
+              <rect x="5" y="7" width="2" height="3" fill="#fca5a5"/>
+            </g>
+            <g transform="translate(142, 326) scale(1.85)">
+              <rect x="-2" y="-2" width="20" height="20" rx="3" fill="rgba(7,13,25,0.75)" stroke="#facc15" stroke-width="1.5"/>
+              <circle cx="5" cy="8" r="3.5" fill="none" stroke="#facc15" stroke-width="2"/>
+              <rect x="8" y="7" width="8" height="2" fill="#facc15"/>
+              <rect x="12" y="9" width="2" height="3" fill="#facc15"/>
+              <rect x="15" y="9" width="2" height="3" fill="#facc15"/>
+            </g>
+            <g transform="translate(290, 28) scale(1.75)">
+              <rect x="1" y="4" width="18" height="12" fill="#b45309" stroke="#1c1917" stroke-width="1.5"/>
+              <rect x="1" y="4" width="18" height="4" fill="#d97706" stroke="#1c1917" stroke-width="1.5"/>
+              <rect x="8" y="6" width="4" height="4" fill="#facc15" stroke="#1c1917" stroke-width="1"/>
+            </g>
+            <g transform="translate(284, 218) scale(1.85)">
+              <polygon points="7,2 13,2 11,5 9,5" fill="#d97706" stroke="#1c1917" stroke-width="1"/>
+              <ellipse cx="10" cy="11" rx="7" ry="6" fill="#f59e0b" stroke="#1c1917" stroke-width="1.5"/>
+              <rect x="7" y="5" width="6" height="2" fill="#dc2626"/>
+              <text x="10" y="14" text-anchor="middle" font-size="8" font-weight="bold" fill="#78350f">G</text>
+            </g>
+            <g transform="translate(116, 408) scale(1.75)">
+              <rect x="1" y="4" width="18" height="12" fill="#b45309" stroke="#1c1917" stroke-width="1.5"/>
+              <rect x="1" y="4" width="18" height="4" fill="#facc15" stroke="#1c1917" stroke-width="1.5"/>
+              <rect x="8" y="6" width="4" height="4" fill="#ffffff" stroke="#1c1917" stroke-width="1"/>
+              <circle cx="23" cy="14" r="3.5" fill="#facc15" stroke="#78350f" stroke-width="1"/>
+              <circle cx="29" cy="15" r="3.5" fill="#facc15" stroke="#78350f" stroke-width="1"/>
+            </g>
+            <g transform="translate(36, 80) scale(1.95)">
+              <path d="M 8,1 L 10,1 L 10,3 L 14,3 L 14,7 L 16,7 L 16,13 L 2,13 L 2,7 L 4,7 L 4,3 L 8,3 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="5" y="7" width="2" height="2" fill="#ffffff"/><rect x="11" y="7" width="2" height="2" fill="#ffffff"/>
+              <rect x="6" y="8" width="1" height="1" fill="#000"/><rect x="12" y="8" width="1" height="1" fill="#000"/>
+              <rect x="6" y="11" width="6" height="1" fill="#dc2626"/>
+            </g>
+            <g transform="translate(204, 146) scale(1.95)">
+              <polygon points="0,4 5,7 5,11 1,10" fill="#7e22ce" stroke="#1e1b4b" stroke-width="1"/>
+              <polygon points="20,4 15,7 15,11 19,10" fill="#7e22ce" stroke="#1e1b4b" stroke-width="1"/>
+              <circle cx="10" cy="9" r="5" fill="#581c87" stroke="#1e1b4b" stroke-width="1.5"/>
+              <rect x="7" y="7" width="2" height="2" fill="#facc15"/>
+              <rect x="11" y="7" width="2" height="2" fill="#facc15"/>
+              <polygon points="8,11 9,13 10,11" fill="#ffffff"/>
+              <polygon points="10,11 11,13 12,11" fill="#ffffff"/>
+            </g>
+            <g transform="translate(154, 178) scale(1.95)">
+              <path d="M 8,1 L 10,1 L 10,3 L 14,3 L 14,7 L 16,7 L 16,13 L 2,13 L 2,7 L 4,7 L 4,3 L 8,3 Z" fill="#f97316" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="5" y="7" width="2" height="2" fill="#ffffff"/><rect x="11" y="7" width="2" height="2" fill="#ffffff"/>
+              <rect x="6" y="8" width="1" height="1" fill="#000"/><rect x="12" y="8" width="1" height="1" fill="#000"/>
+              <rect x="6" y="11" width="6" height="1" fill="#fef08a"/>
+            </g>
+            <g transform="translate(34, 274) scale(1.9)">
+              <path d="M 4,14 L 4,6 C 4,2 14,2 14,6 L 14,14 L 11,12 L 9,14 L 7,12 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+              <rect x="6" y="6" width="2" height="2" fill="#0f172a"/>
+              <rect x="10" y="6" width="2" height="2" fill="#0f172a"/>
+              <ellipse cx="9" cy="10" rx="1.5" ry="1" fill="#ef4444"/>
+            </g>
+            <g transform="translate(182, 326) scale(1.8)">
+              <rect x="3" y="2" width="12" height="14" fill="#d97706" stroke="#1c1917" stroke-width="1.5"/>
+              <line x1="3" y1="6" x2="15" y2="6" stroke="#78350f" stroke-width="1"/>
+              <line x1="3" y1="10" x2="15" y2="10" stroke="#78350f" stroke-width="1"/>
+              <rect x="5" y="4" width="2" height="2" fill="#ef4444"/>
+              <rect x="11" y="4" width="2" height="2" fill="#ef4444"/>
+              <rect x="1" y="6" width="2" height="7" fill="#b45309" stroke="#1c1917" stroke-width="1"/>
+              <rect x="15" y="6" width="2" height="7" fill="#b45309" stroke="#1c1917" stroke-width="1"/>
+            </g>
+            <g transform="translate(34, 114) scale(1.75)">
+              <polygon points="2,14 22,14 18,20 6,20" fill="#92400e" stroke="#1e293b" stroke-width="1.5"/>
+              <polygon points="12,2 12,13 20,13" fill="#ffffff"/>
+              <polygon points="10,4 10,13 4,13" fill="#fef08a"/>
+            </g>
+            <g transform="translate(278, 294) scale(1.9)">
+              <path d="M 8,2 L 10,2 L 10,4 L 14,4 L 14,8 L 16,8 L 16,14 L 2,14 L 2,8 L 4,8 L 4,4 L 8,4 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="5,3 7,1 9,3 11,1 13,3" fill="#facc15"/>
+              <rect x="5" y="8" width="2" height="2" fill="#ffffff"/>
+              <rect x="11" y="8" width="2" height="2" fill="#ffffff"/>
+              <rect x="6" y="9" width="1" height="1" fill="#000000"/>
+              <rect x="12" y="9" width="1" height="1" fill="#000000"/>
+              <rect x="6" y="12" width="6" height="1" fill="#dc2626"/>
+            </g>
+          </svg>
+
+          <!-- GIANT PIXEL FIRE DRAGON BOSS OVERLAY AT DAY 7 -->
+          <div class="dq-boss-dragon" id="dq-boss-dragon" title="最終BOSS：關西業火巨龍">
+            <div class="dq-boss-tag" id="dq-boss-tag">🔥 FINAL BOSS</div>
+            <svg class="pixel-svg" width="82" height="82" viewBox="0 0 24 24">
+              <polygon points="1,5 7,8 7,14 2,12" fill="#991b1b" stroke="#111827" stroke-width="1"/>
+              <polygon points="2,6 6,9 3,10" fill="#f97316"/>
+              <polygon points="23,5 17,8 17,14 22,12" fill="#991b1b" stroke="#111827" stroke-width="1"/>
+              <polygon points="22,6 18,9 21,10" fill="#f97316"/>
+              <polygon points="8,4 7,1 10,3" fill="#facc15" stroke="#111827" stroke-width="0.8"/>
+              <polygon points="16,4 17,1 14,3" fill="#facc15" stroke="#111827" stroke-width="0.8"/>
+              <rect x="8" y="3" width="8" height="6" fill="#dc2626" stroke="#111827" stroke-width="1"/>
+              <rect x="7" y="9" width="10" height="9" fill="#b91c1c" stroke="#111827" stroke-width="1"/>
+              <rect x="9" y="10" width="6" height="7" fill="#fde047"/>
+              <line x1="9" y1="12" x2="15" y2="12" stroke="#d97706" stroke-width="1"/>
+              <line x1="9" y1="14" x2="15" y2="14" stroke="#d97706" stroke-width="1"/>
+              <rect x="9" y="5" width="2" height="2" fill="#fef08a"/>
+              <rect x="13" y="5" width="2" height="2" fill="#fef08a"/>
+              <rect x="9" y="8" width="6" height="2" fill="#111827"/>
+              <rect x="10" y="8" width="1" height="1" fill="#ffffff"/>
+              <rect x="13" y="8" width="1" height="1" fill="#ffffff"/>
+              <polygon points="10,10 14,10 15,13 12,12 9,13" fill="#f97316"/>
+              <rect x="6" y="18" width="4" height="3" fill="#dc2626" stroke="#111827" stroke-width="0.8"/>
+              <rect x="14" y="18" width="4" height="3" fill="#dc2626" stroke="#111827" stroke-width="0.8"/>
+              <polygon points="17,16 22,17 21,20 17,18" fill="#dc2626" stroke="#111827" stroke-width="0.8"/>
+            </svg>
+          </div>
+
+          <div id="map-nodes-layer"></div>
+          <div class="map-walker-token" id="map-walker-token"></div>
+        </div>
+      </div>
+
+      <!-- Selected Stage Detail Panel -->
+      <div id="map-detail-panel"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GUILD VAULT (EXPENSE) MODAL ================= -->
+<div class="modal-overlay" id="vault-modal" onclick="closeOnBackdrop(event, 'vault-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>⚖️</span> 公會金庫（公費＆私帳）</h3>
+      <button class="close-btn" onclick="closeModal('vault-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="items-main-tabs">
+        <button class="items-tab-btn active" id="vtab-btn-public" onclick="switchVaultTab('public')">🏰 公會公帳 (雲端同步)</button>
+        <button class="items-tab-btn" id="vtab-btn-private" onclick="switchVaultTab('private')">👛 個人私帳 (僅本機)</button>
+      </div>
+
+      <!-- TAB 1: PUBLIC GUILD LEDGER -->
+      <div id="vault-panel-public">
+        <div class="sync-bar">
+          <span id="vault-sync-status">🟡 尚未設定雲端網址（目前暫存本機）</span>
+          <div style="display:flex; gap:6px;">
+            <button class="px-btn px-btn-sm" onclick="syncPublicExpenses(true)" style="padding:3px 8px; font-size:12px;">🔄 同步</button>
+            <button class="px-btn px-btn-sm" onclick="toggleGasConfig()" style="padding:3px 8px; font-size:12px;">⚙️ 雲端設定</button>
+          </div>
+        </div>
+
+        <div id="gas-config-box" style="display:none; background:#fffbeb; border:2px solid #d97706; padding:10px; margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:bold; color:#92400e; margin-bottom:4px;">🔗 Google Apps Script 同步網址</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">貼上部署完成的 `/exec` 網址後，全團電腦與手機瀏覽器即可同步更新公帳：</div>
+          <div style="display:flex; gap:6px;">
+            <input type="url" class="vault-input-sm" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1; font-size:13px;">
+            <button class="px-btn px-btn-gold px-btn-sm" onclick="saveGasUrl()">儲存</button>
+          </div>
+        </div>
+
+        <div class="vault-summary-grid">
+          <div class="vault-stat-box">
+            <div class="vault-stat-label">💰 公帳總支出 (折合台幣)</div>
+            <div class="vault-stat-val" id="pub-total-twd">NT$ 0</div>
+          </div>
+          <div class="vault-stat-box">
+            <div class="vault-stat-label">👤 你的淨收支狀態</div>
+            <div class="vault-stat-val" id="pub-my-net">NT$ 0</div>
+          </div>
+        </div>
+
+        <!-- Add Public Expense Form -->
+        <div class="vault-form-box">
+          <div style="font-size:14px; font-weight:bold; color:var(--accent-gold); margin-bottom:8px;">➕ 新增公會共同支出</div>
+          <div class="vault-form-row">
+            <input type="text" class="vault-input-sm" id="pub-title" placeholder="項目名稱（如：天下茶屋民宿、燒肉晚餐）" style="flex:1; min-width:160px;">
+          </div>
+          <div class="vault-form-row">
+            <select class="vault-input-sm" id="pub-currency">
+              <option value="JPY">🇯🇵 日圓 (JPY)</option>
+              <option value="TWD">🇹🇼 台幣 (TWD)</option>
+            </select>
+            <input type="number" inputmode="decimal" class="vault-input-sm" id="pub-amount" placeholder="金額" style="width:120px;">
+            <select class="vault-input-sm" id="pub-payer" style="flex:1; min-width:110px;"></select>
+          </div>
+          <div style="margin-bottom:8px;">
+            <div style="font-size:12px; font-weight:bold; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
+              <span>👥 分攤成員（點擊切換）：</span>
+              <button type="button" class="px-btn px-btn-sm" onclick="selectAllSplitMembers()" style="padding:1px 6px; font-size:11px;">全選 7 人</button>
+            </div>
+            <div class="split-member-chips" id="pub-split-chips"></div>
+          </div>
+          <button class="px-btn px-btn-gold px-btn-sm" onclick="addPublicExpense()" style="width:100%;">💾 記錄這筆公帳</button>
+        </div>
+
+        <!-- Settlement Calculation -->
+        <div class="settlement-box">
+          <div style="font-size:14px; font-weight:bold; color:var(--accent-green); margin-bottom:6px;">🧮 公會自動拆帳結算（依目前匯率換算台幣）</div>
+          <div id="pub-settlement-list"></div>
+        </div>
+
+        <div style="font-size:14px; font-weight:bold; color:var(--accent-gold); margin-bottom:8px;">📜 公帳支出明細</div>
+        <div id="pub-expense-list"></div>
+      </div>
+
+      <!-- TAB 2: PRIVATE PERSONAL LEDGER -->
+      <div id="vault-panel-private" style="display:none;">
+        <div style="background:#fef2f2; border:2px solid #fca5a5; color:#991b1b; padding:8px 10px; font-size:12px; margin-bottom:12px; font-weight:bold;">
+          🔒 隱私保護中：此區資料僅儲存在你目前這台裝置的瀏覽器本機中，不會上傳雲端，其他團員完全看不到！
+        </div>
+
+        <div class="vault-summary-grid">
+          <div class="vault-stat-box">
+            <div class="vault-stat-label">🇯🇵 個人日圓累計</div>
+            <div class="vault-stat-val" id="priv-total-jpy">¥ 0</div>
+          </div>
+          <div class="vault-stat-box">
+            <div class="vault-stat-label">🇹🇼 個人總花費 (折合台幣)</div>
+            <div class="vault-stat-val" id="priv-total-twd">NT$ 0</div>
+          </div>
+        </div>
+
+        <div class="vault-form-box">
+          <div style="font-size:14px; font-weight:bold; color:var(--accent-gold); margin-bottom:8px;">➕ 記錄我的個人花費</div>
+          <div class="vault-form-row">
+            <select class="vault-input-sm" id="priv-cat">
+              <option value="🛍️ 購物戰利品">🛍️ 購物戰利品</option>
+              <option value="🍜 個人飲食">🍜 個人飲食</option>
+              <option value="💊 藥妝美妝">💊 藥妝美妝</option>
+              <option value="🎮 扭蛋娛樂">🎮 扭蛋娛樂</option>
+              <option value="🚃 個人交通">🚃 個人交通</option>
+              <option value="📦 其他">📦 其他</option>
+            </select>
+            <input type="text" class="vault-input-sm" id="priv-title" placeholder="買了什麼？（如：藥妝、扭蛋）" style="flex:1; min-width:140px;">
+          </div>
+          <div class="vault-form-row">
+            <select class="vault-input-sm" id="priv-currency">
+              <option value="JPY">🇯🇵 日圓 (JPY)</option>
+              <option value="TWD">🇹🇼 台幣 (TWD)</option>
+            </select>
+            <input type="number" inputmode="decimal" class="vault-input-sm" id="priv-amount" placeholder="金額" style="flex:1;">
+            <button class="px-btn px-btn-gold px-btn-sm" onclick="addPrivateExpense()">記錄</button>
+          </div>
+        </div>
+
+        <div style="font-size:14px; font-weight:bold; color:var(--accent-gold); margin-bottom:8px;">📒 個人私帳明細</div>
+        <div id="priv-expense-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="wip-modal" onclick="closeOnBackdrop(event, 'wip-modal')">
+  <div class="modal-window wip-dialog">
+    <div style="font-size: 36px; margin-bottom: 8px;">🚧</div>
+    <h3 id="wip-title" style="margin: 0 0 8px 0; color: var(--accent-gold); font-size: 18px;">系統建置中</h3>
+    <p style="margin: 0 0 16px 0; font-size: 16px; color: var(--text-main);">開發中，敬請期待！</p>
+    <button class="px-btn px-btn-gold px-btn-sm" onclick="closeModal('wip-modal')">確定 (OK)</button>
+  </div>
+</div>
+
+<div class="flashcard-overlay" id="flashcard-overlay" onclick="closeFlashcard()">
+  <div class="flashcard-rotator">
+    <div class="flashcard-hint-top">🇯🇵 日文會話大字卡（點擊畫面或按 ESC 關閉）</div>
+    <div class="flashcard-jp" id="fc-jp"></div>
+    <div class="flashcard-zh" id="fc-zh"></div>
+    <div class="flashcard-romaji" id="fc-romaji"></div>
+    <div class="flashcard-hint-bottom">👆 點擊畫面任意處返回手冊</div>
+  </div>
+</div>
+
+<div class="photo-lightbox-overlay" id="photo-lightbox" onclick="closePhotoLightbox()">
+  <div class="photo-lightbox-box">
+    <img id="photo-lightbox-img" src="" alt="商品實拍圖">
+    <div class="photo-lightbox-caption" id="photo-lightbox-caption"></div>
+    <div class="photo-lightbox-hint">👆 點擊圖片或畫面任意處返回清單</div>
+  </div>
+</div>
+
+<!-- ================= PIXEL DRAGON BATTLE VICTORY MODAL ================= -->
+<div class="boss-battle-overlay" id="boss-battle-overlay">
+  <div class="battle-screen-box" id="battle-screen-box">
+    <div style="font-size:13px; font-weight:bold; color:#facc15; margin-bottom:8px; letter-spacing:1px;">
+      ⚔️ FINAL STAGE BOSS BATTLE ⚔️
+    </div>
+    <div class="battle-arena" id="battle-arena">
+      <div class="battle-hp-bar-wrap">
+        <span style="color:#f87171;">🐉 關西業火巨龍</span>
+        <div class="boss-hp-track"><div class="boss-hp-fill" id="boss-hp-fill"></div></div>
+        <span id="boss-hp-text" class="en-pixel" style="font-size:9px;">9999</span>
+      </div>
+
+      <!-- Hero + Glowing Pixel Sword -->
+      <div class="battle-hero-wrap" id="battle-hero-wrap">
+        <div id="battle-hero-sprite"></div>
+        <svg class="pixel-svg" width="34" height="34" viewBox="0 0 16 16" style="margin-bottom:14px; margin-left:-6px;">
+          <polygon points="12,1 15,1 15,4 7,12 4,9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+          <rect x="3" y="8" width="6" height="2" transform="rotate(45 6 9)" fill="#facc15"/>
+          <rect x="1" y="12" width="3" height="3" fill="#92400e"/>
+        </svg>
+      </div>
+
+      <!-- Giant Pixel Fire Dragon in Battle -->
+      <div class="battle-dragon-wrap" id="battle-dragon-wrap">
+        <svg class="pixel-svg" width="124" height="124" viewBox="0 0 24 24">
+          <polygon points="1,5 7,8 7,14 2,12" fill="#991b1b" stroke="#111827" stroke-width="1"/>
+          <polygon points="2,6 6,9 3,10" fill="#f97316"/>
+          <polygon points="23,5 17,8 17,14 22,12" fill="#991b1b" stroke="#111827" stroke-width="1"/>
+          <polygon points="22,6 18,9 21,10" fill="#f97316"/>
+          <polygon points="8,4 7,1 10,3" fill="#facc15" stroke="#111827" stroke-width="0.8"/>
+          <polygon points="16,4 17,1 14,3" fill="#facc15" stroke="#111827" stroke-width="0.8"/>
+          <rect x="8" y="3" width="8" height="6" fill="#dc2626" stroke="#111827" stroke-width="1"/>
+          <rect x="7" y="9" width="10" height="9" fill="#b91c1c" stroke="#111827" stroke-width="1"/>
+          <rect x="9" y="10" width="6" height="7" fill="#fde047"/>
+          <line x1="9" y1="12" x2="15" y2="12" stroke="#d97706" stroke-width="1"/>
+          <line x1="9" y1="14" x2="15" y2="14" stroke="#d97706" stroke-width="1"/>
+          <rect x="9" y="5" width="2" height="2" fill="#fef08a"/>
+          <rect x="13" y="5" width="2" height="2" fill="#fef08a"/>
+          <rect x="9" y="8" width="6" height="2" fill="#111827"/>
+          <rect x="10" y="8" width="1" height="1" fill="#ffffff"/>
+          <rect x="13" y="8" width="1" height="1" fill="#ffffff"/>
+          <polygon points="10,10 14,10 15,13 12,12 9,13" fill="#f97316"/>
+          <rect x="6" y="18" width="4" height="3" fill="#dc2626" stroke="#111827" stroke-width="0.8"/>
+          <rect x="14" y="18" width="4" height="3" fill="#dc2626" stroke="#111827" stroke-width="0.8"/>
+          <polygon points="17,16 22,17 21,20 17,18" fill="#dc2626" stroke="#111827" stroke-width="0.8"/>
+        </svg>
+      </div>
+
+      <div class="battle-sword-slash" id="battle-sword-slash">💥⚔️✨</div>
+      <div class="battle-dmg-num" id="battle-dmg-num">-9999!</div>
+    </div>
+
+    <div class="battle-log-box" id="battle-log-box">
+      ▶ 野生の「關西業火巨龍」現身了！
+    </div>
+
+    <button class="px-btn px-btn-gold px-btn-sm" id="battle-close-btn" style="display:none; width:100%;" onclick="closeBossBattle()">
+      🏆 收下戰利品並凱旋歸國！(OK)
+    </button>
+  </div>
+</div>
+
+<div id="toast">已複製！</div>
+
+<script>
+(function() {
+  var notice = document.getElementById('js-notice');
+  if (notice) notice.style.display = 'none';
+})();
+
+var PARTY_MEMBERS = [
+  {
+    id: 'junyan',
+    name: '俊諺',
+    lv: 30,
+    role: '大阪首發騎士',
+    group: 'osaka',
+    groupLabel: '直飛大阪團',
+    outbound: '2026/2/18 (四) 09:20 星宇 JX822 (TPE → KIX)',
+    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    memo: '與韋任、子濬 2/18 一起從桃園直飛關西機場前往大阪基地！'
+  },
+  {
+    id: 'bojie',
+    name: '柏傑',
+    lv: 30,
+    role: '東京遠征遊俠',
+    group: 'tokyo',
+    groupLabel: '東京先行團',
+    outbound: '2026/2/17 (三) 10:10 星宇 JX802 (TPE → NRT)',
+    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    memo: '2/17 先飛東京，2/18 與韻筑從東京會合一起移動前往大阪！'
+  },
+  {
+    id: 'yunzhu',
+    name: '韻筑',
+    lv: 30,
+    role: '東京駐地法師',
+    group: 'tokyo',
+    groupLabel: '東京先行團',
+    outbound: '已在東京當地待機（2/18 與柏傑一同前往大阪）',
+    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    memo: '本來就在東京，2/18 會跟柏傑一起搭乘新幹線/交通工具前往大阪基地！'
+  },
+  {
+    id: 'pinhan',
+    name: '品翰',
+    lv: 27,
+    role: '神戶港灣領航員',
+    group: 'kobe',
+    groupLabel: '神戶先行團',
+    outbound: '2026/2/17 (三) 13:00 星宇 JX1834 (TPE → UKB 神戶)',
+    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    memo: '2/17 先與 Ruby 飛抵神戶，2/18 下午再一起從神戶前往大阪會合！'
+  },
+  {
+    id: 'ruby',
+    name: 'Ruby',
+    lv: 27,
+    role: '神戶星光吟遊詩人',
+    group: 'kobe',
+    groupLabel: '神戶先行團',
+    outbound: '2026/2/17 (三) 13:00 星宇 JX1834 (TPE → UKB 神戶)',
+    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    memo: '2/17 先與品翰飛抵神戶，2/18 下午再一起從神戶前往大阪會合！'
+  },
+  {
+    id: 'weiren',
+    name: '韋任',
+    lv: 27,
+    role: '大阪首發斥候',
+    group: 'osaka',
+    groupLabel: '直飛大阪團',
+    outbound: '2026/2/18 (四) 09:20 星宇 JX822 (TPE → KIX)',
+    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    memo: '與俊諺、子濬 2/18 一起從桃園直飛關西機場前往大阪基地！'
+  },
+  {
+    id: 'zijun',
+    name: '子濬',
+    lv: 27,
+    role: '大阪首發戰士',
+    group: 'osaka',
+    groupLabel: '直飛大阪團',
+    outbound: '2026/2/18 (四) 09:20 星宇 JX822 (TPE → KIX)',
+    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    memo: '與俊諺、韋任 2/18 一起從桃園直飛關西機場前往大阪基地！'
+  }
+];
+
+var AVATAR_SVG_MAP = {
+  junyan: '<svg class="pixel-svg avatar-bob" width="56" height="77" viewBox="0 0 16 22"><rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="4" y="10" width="8" height="1" fill="#fdba74"/><rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/><rect x="4" y="2" width="8" height="2" fill="#1e1b18"/><rect x="3" y="3" width="10" height="2" fill="#1e1b18"/><rect x="4" y="11" width="8" height="5" fill="#262626"/><rect x="2" y="11" width="2" height="4" fill="#262626"/><rect x="12" y="11" width="2" height="4" fill="#262626"/><rect x="4" y="16" width="8" height="1" fill="#60a5fa"/><rect x="4" y="17" width="3" height="3" fill="#60a5fa"/><rect x="9" y="17" width="3" height="3" fill="#60a5fa"/><rect x="3" y="20" width="4" height="2" fill="#5c3a21"/><rect x="9" y="20" width="4" height="2" fill="#5c3a21"/></svg>',
+  bojie: '<svg class="pixel-svg avatar-bob" width="56" height="77" viewBox="0 0 16 22"><rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/><rect x="4" y="2" width="8" height="2" fill="#27201c"/><rect x="3" y="3" width="10" height="2" fill="#27201c"/><rect x="4" y="11" width="8" height="5" fill="#ffffff"/><rect x="2" y="11" width="2" height="4" fill="#ffffff"/><rect x="12" y="11" width="2" height="4" fill="#ffffff"/><rect x="4" y="16" width="8" height="1" fill="#c2a378"/><rect x="4" y="17" width="3" height="3" fill="#c2a378"/><rect x="9" y="17" width="3" height="3" fill="#c2a378"/><rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/></svg>',
+  yunzhu: '<svg class="pixel-svg avatar-bob" width="56" height="77" viewBox="0 0 16 22"><rect x="3" y="4" width="10" height="10" fill="#2b1e16"/><rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/><rect x="4" y="2" width="8" height="2" fill="#2b1e16"/><rect x="3" y="3" width="10" height="2" fill="#2b1e16"/><rect x="4" y="5" width="1" height="1" fill="#2b1e16"/><rect x="11" y="5" width="1" height="1" fill="#2b1e16"/><rect x="4" y="11" width="8" height="5" fill="#ffffff"/><rect x="2" y="11" width="2" height="4" fill="#ffffff"/><rect x="12" y="11" width="2" height="4" fill="#ffffff"/><rect x="4" y="17" width="3" height="3" fill="#1e293b"/><rect x="9" y="17" width="3" height="3" fill="#1e293b"/><rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/></svg>',
+  pinhan: '<svg class="pixel-svg avatar-bob" width="56" height="77" viewBox="0 0 16 22"><rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/><rect x="4" y="2" width="8" height="2" fill="#1f1a17"/><rect x="3" y="3" width="10" height="2" fill="#1f1a17"/><rect x="4" y="11" width="8" height="5" fill="#f472b6"/><rect x="2" y="11" width="2" height="4" fill="#f472b6"/><rect x="12" y="11" width="2" height="4" fill="#f472b6"/><rect x="4" y="16" width="8" height="2" fill="#ffffff"/><rect x="4" y="18" width="3" height="2" fill="#fed7aa"/><rect x="9" y="18" width="3" height="2" fill="#fed7aa"/><rect x="3" y="20" width="4" height="2" fill="#eab308"/><rect x="9" y="20" width="4" height="2" fill="#eab308"/></svg>',
+  ruby: '<svg class="pixel-svg avatar-bob" width="56" height="77" viewBox="0 0 16 22"><rect x="3" y="5" width="10" height="13" fill="#2b1d14"/><rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/><rect x="4" y="2" width="8" height="2" fill="#2b1d14"/><rect x="3" y="3" width="10" height="2" fill="#2b1d14"/><rect x="4" y="11" width="8" height="5" fill="#dc2626"/><rect x="2" y="11" width="2" height="4" fill="#dc2626"/><rect x="12" y="11" width="2" height="4" fill="#dc2626"/><rect x="4" y="16" width="8" height="1" fill="#1e3a8a"/><rect x="4" y="17" width="3" height="3" fill="#1e3a8a"/><rect x="9" y="17" width="3" height="3" fill="#1e3a8a"/><rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/></svg>',
+  weiren: '<svg class="pixel-svg avatar-bob" width="56" height="77" viewBox="0 0 16 22"><rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/><rect x="4" y="2" width="8" height="2" fill="#1c1917"/><rect x="3" y="3" width="10" height="2" fill="#1c1917"/><rect x="4" y="11" width="8" height="5" fill="#2563eb"/><rect x="2" y="11" width="2" height="4" fill="#2563eb"/><rect x="12" y="11" width="2" height="4" fill="#2563eb"/><rect x="4" y="16" width="8" height="1" fill="#18181b"/><rect x="4" y="17" width="3" height="3" fill="#18181b"/><rect x="9" y="17" width="3" height="3" fill="#18181b"/><rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/></svg>',
+  zijun: '<svg class="pixel-svg avatar-bob" width="56" height="77" viewBox="0 0 16 22"><rect x="4" y="4" width="8" height="7" fill="#fed7aa"/><rect x="5" y="7" width="1" height="1" fill="#111827"/><rect x="10" y="7" width="1" height="1" fill="#111827"/><rect x="4" y="2" width="8" height="2" fill="#1c1917"/><rect x="3" y="3" width="10" height="2" fill="#1c1917"/><rect x="4" y="11" width="8" height="5" fill="#16a34a"/><rect x="2" y="11" width="2" height="4" fill="#16a34a"/><rect x="12" y="11" width="2" height="4" fill="#16a34a"/><rect x="4" y="16" width="8" height="1" fill="#1e3a8a"/><rect x="4" y="17" width="3" height="3" fill="#1e3a8a"/><rect x="9" y="17" width="3" height="3" fill="#1e3a8a"/><rect x="3" y="20" width="4" height="2" fill="#ffffff"/><rect x="9" y="20" width="4" height="2" fill="#ffffff"/></svg>'
+};
+
+var JP_PHRASES = [
+  { zh: '請問可以刷卡 / 感應支付嗎？', jp: 'クレジットカードやタッチ決済は使えますか？', romaji: 'Kurejittokādo ya tacchi kessai wa tsukaemasu ka?' },
+  { zh: '請問有提供免稅（Tax-Free）嗎？', jp: '免税（タックスフリー）はできますか？', romaji: 'Menzei wa dekimasu ka?' },
+  { zh: '請給我這個（點餐/購物指物）', jp: 'これをください。', romaji: 'Kore o kudasai.' },
+  { zh: '不好意思，我們總共有 7 位', jp: 'すみません、7名です。', romaji: 'Sumimasen, nana-mei desu.' },
+  { zh: '請問洗手間在哪裡？', jp: 'お手洗いはどこですか？', romaji: 'Otearai wa doko desu ka?' },
+  { zh: '麻煩請結帳（分開結帳）', jp: 'お会計をお願いします。（別々でお願いします）', romaji: 'Okaikei o onegaishimasu. (Betsubetsu de)' },
+  { zh: '請不要加蔥 / 香菜', jp: 'ネギ・パクチー抜きでお願いします。', romaji: 'Negi / Pakuchī nuki de onegaishimasu.' }
+];
+
+
+var DEFAULT_PACKING_CATEGORIES = [
+  {
+    id: 'docs',
+    title: '🛂 重要證件與金錢（務必隨身）',
+    items: [
+      { id: 'p_passport', name: '護照正本（效期需6個月以上）', note: '出發前再次確認有帶出門！', bag: 'carry' },
+      { id: 'p_vjw', name: 'Visit Japan Web QR Code 截圖', note: '入境審查＆海關申報畫面先存相簿', bag: 'carry' },
+      { id: 'p_cash_card', name: '日幣現金、台灣身分證、高回饋信用卡', note: '海外回饋信用卡建議帶2張不同發卡組織', bag: 'carry' },
+      { id: 'p_esim', name: '日本網卡 / eSIM 設定確認（漫遊開通）', note: '需收台灣簡訊驗證碼可開原號漫遊或雙卡', bag: 'carry' },
+      { id: 'p_pen', name: '隨身原子筆 1 支', note: '機上填寫入境卡或退稅單超方便', bag: 'carry' }
+    ]
+  },
+  {
+    id: 'elec',
+    title: '🔋 3C 電子產品與電池（嚴格航空規定）',
+    items: [
+      { id: 'p_powerbank', name: '行動電源 / 備用鋰電池（必須手提！）', note: '⚠️ 嚴禁托運！需清楚標示 Wh/mAh 容量', bag: 'carry' },
+      { id: 'p_chargers', name: '手機充電線、多孔快充頭（日本100V雙孔）', note: '日本為雙扁腳插座，台灣兩孔插頭免轉接', bag: 'both' },
+      { id: 'p_earphones', name: '藍牙耳機 / 充電盒（含鋰電池建議手提）', note: '搭機抗噪必備', bag: 'carry' },
+      { id: 'p_camera', name: '相機 / 拍立得 / 記憶卡', note: '鋰電池一樣放隨身包包', bag: 'carry' }
+    ]
+  },
+  {
+    id: 'clothes',
+    title: '🧥 2月關西冬季衣物（2/18-2/24 約 3°C~11°C）',
+    items: [
+      { id: 'p_coat', name: '防風保暖厚外套 / 羽絨外套', note: '2月大阪京都早晚冷，洋蔥式穿法最實用', bag: 'both' },
+      { id: 'p_inner', name: '發熱衣、毛衣 / 大學T（約3~4套）', note: '天下茶屋民宿有洗衣機與烘衣機可洗衣服！', bag: 'check' },
+      { id: 'p_pants', name: '長褲 / 襪子 / 貼身衣物', note: '建議帶厚襪子，神社寺廟脫鞋地板很冰', bag: 'check' },
+      { id: 'p_shoes', name: '好走的運動鞋 / 休閒鞋', note: '日均步數 15,000~20,000 步，千萬別穿新鞋磨腳', bag: 'both' },
+      { id: 'p_warmgear', name: '圍巾、毛帽、手套、暖暖包', note: '環球影城排隊＆京都嵐山/清水寺吹風必備', bag: 'both' }
+    ]
+  },
+  {
+    id: 'toiletries',
+    title: '🧴 盥洗保養與液體限制',
+    items: [
+      { id: 'p_liquids', name: '超過 100ml 之保養品 / 髮蠟 / 噴霧', note: '⚠️ 單瓶超過100ml必須托運；手提液體需裝1L夾鏈袋', bag: 'check' },
+      { id: 'p_skincare', name: '護唇膏、護手霜、保濕乳液', note: '日本冬天室內暖氣非常乾燥，容易脫皮靜電', bag: 'both' },
+      { id: 'p_razor', name: '刮鬍刀 / 指甲剪 / 修眉刀 / 剪刀', note: '⚠️ 刀片類與尖銳物品一律必須托運', bag: 'check' },
+      { id: 'p_toothbrush', name: '個人牙刷牙膏、洗面乳（視民宿備品）', note: '日本響應環保部分住宿不主動提供', bag: 'check' }
+    ]
+  },
+  {
+    id: 'meds',
+    title: '💊 個人藥品與戰利品擴充裝備',
+    items: [
+      { id: 'p_meds', name: '常備藥（感冒藥、止痛藥、腸胃藥、暈車藥）', note: '日本藥妝店買藥有時需藥師駐店，自備最安心', bag: 'carry' },
+      { id: 'p_foldbag', name: '摺疊大型購物袋 / 壓縮袋 / 行李秤', note: '回程裝藥妝零食伴手禮、避免星宇超重神器！', bag: 'check' },
+      { id: 'p_umbrella', name: '折疊晴雨傘', note: '隨身備用防突發陣雨', bag: 'both' }
+    ]
+  }
+];
+
+var SHOP_ITEMS = [
+  {
+    id: 's_bato',
+    cat: 'snack',
+    catLabel: '🍘 零食伴手禮',
+    name: 'Bâton d\'or 貴婦版 Pocky',
+    desc: '大阪梅田阪急百貨限定排隊名產，澄化奶油香氣超濃郁，送禮體面。',
+    stores: '阪急百貨 梅田本店 B1F / 高島屋大阪店',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" fill="#d97706"/><rect x="4" y="3" width="8" height="4" fill="#fef3c7"/><rect x="5" y="8" width="1" height="5" fill="#78350f"/><rect x="8" y="8" width="1" height="5" fill="#78350f"/><rect x="10" y="8" width="1" height="5" fill="#78350f"/></svg>'
+  },
+  {
+    id: 's_551',
+    cat: 'food',
+    catLabel: '🍜 美食名產',
+    name: '551 HORAI 蓬萊豬肉包＆燒賣',
+    desc: '大阪靈魂美食！現蒸熱騰騰當宵夜超讚（注意：肉包不可帶回台灣，務必在日本吃完！）。',
+    stores: '難波本店 / 新大阪站 / 關西機場航廈',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" fill="#dc2626"/><circle cx="6" cy="8" r="2.5" fill="#fffbeb"/><circle cx="10" cy="8" r="2.5" fill="#fffbeb"/><rect x="5" y="6" width="2" height="1" fill="#f59e0b"/><rect x="9" y="6" width="2" height="1" fill="#f59e0b"/></svg>'
+  },
+  {
+    id: 's_rikuro',
+    cat: 'snack',
+    catLabel: '🍘 零食伴手禮',
+    name: 'Rikuro 老爺爺起司蛋糕',
+    desc: '剛出爐會搖晃的空氣感起司蛋糕，底部有葡萄乾，冷熱都好吃。',
+    stores: '難波本店 / 大丸心齋橋店 / JR新大阪站',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><ellipse cx="8" cy="10" rx="6" ry="3" fill="#eab308"/><rect x="2" y="7" width="12" height="3" fill="#fde047"/><ellipse cx="8" cy="7" rx="6" ry="3" fill="#facc15"/><rect x="6" y="6" width="4" height="2" fill="#92400e"/></svg>'
+  },
+  {
+    id: 's_kyoto_matcha',
+    cat: 'snack',
+    catLabel: '🍘 零食伴手禮',
+    name: '京都北山 MALEBRANCHE 茶之菓',
+    desc: '濃厚宇治抹茶餅乾夾白巧克力，京都必買第一名伴手禮。',
+    stores: '京都車站伊勢丹 / 清水坂店 / 嵐山店',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="3" y="4" width="10" height="8" fill="#15803d"/><rect x="4" y="7" width="8" height="2" fill="#fffdf9"/><rect x="5" y="5" width="6" height="1" fill="#86efac"/></svg>'
+  },
+  {
+    id: 's_eve',
+    cat: 'drug',
+    catLabel: '💊 藥妝美妝',
+    name: 'EVE 止痛藥 / 大正百保能感冒微粒',
+    desc: '台灣人赴日藥妝必補常備藥（注意海關每人每種藥品攜帶上限規定）。',
+    stores: '松本清 / 大國藥妝 / OS Drug（心齋橋・難波）',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="8" fill="#2563eb"/><rect x="3" y="5" width="10" height="6" fill="#ffffff"/><rect x="7" y="6" width="2" height="4" fill="#dc2626"/><rect x="6" y="7" width="4" height="2" fill="#dc2626"/></svg>'
+  },
+  {
+    id: 's_eyemask',
+    cat: 'drug',
+    catLabel: '💊 藥妝美妝',
+    name: '休足時間＆花王蒸氣眼罩',
+    desc: '每天暴走兩萬步後貼小腿的救星，建議第一天晚上就先買來回民宿貼！',
+    stores: '各大藥妝店 / 唐吉訶德（天下茶屋站周邊超市藥妝）',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="2" y="5" width="12" height="6" rx="2" fill="#f472b6"/><rect x="4" y="7" width="3" height="2" fill="#fff"/><rect x="9" y="7" width="3" height="2" fill="#fff"/></svg>'
+  },
+  {
+    id: 's_usj',
+    cat: 'souvenir',
+    catLabel: '🎁 紀念品雜貨',
+    name: 'USJ 環球影城能量手環＆限定爆米花桶',
+    desc: '瑪利歐園區互動手環、星星爆米花桶、哈利波特魔杖與限定頭箍。',
+    stores: '日本環球影城園區內各主題商店',
+    photoUrl: 'star.jpg',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6" fill="#facc15"/><rect x="6" y="6" width="1" height="2" fill="#111827"/><rect x="9" y="6" width="1" height="2" fill="#111827"/></svg>'
+  },
+  {
+    id: 's_omamori',
+    cat: 'souvenir',
+    catLabel: '🎁 紀念品雜貨',
+    name: '勝尾寺達摩不倒翁 / 京都神社御守',
+    desc: '勝尾寺滿山遍野的迷你勝利達摩（抽籤詩達摩），帶回家擺桌上超可愛！',
+    stores: '箕面勝尾寺 / 清水寺 / 伏見稻荷大社',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#dc2626"/><rect x="5" y="4" width="6" height="4" fill="#fed7aa"/><rect x="5" y="5" width="2" height="2" fill="#111827"/><rect x="9" y="5" width="2" height="2" fill="#111827"/><rect x="6" y="10" width="4" height="2" fill="#facc15"/></svg>'
+  },
+  {
+    id: 's_ichiran',
+    cat: 'food',
+    catLabel: '🍜 美食名產',
+    name: '一蘭拉麵博多細麵禮盒（含秘傳辣粉）',
+    desc: '5入盒裝方便塞行李箱，回台灣半夜想吃拉麵自己煮還原度超高。',
+    stores: '一蘭拉麵道頓堀店 / 唐吉訶德 / 關西機場免稅店',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><path d="M2,7 H14 L12,13 H4 Z" fill="#18181b"/><rect x="3" y="6" width="10" height="2" fill="#fde047"/><circle cx="8" cy="6" r="1.5" fill="#dc2626"/></svg>'
+  },
+  {
+    id: 's_other_bag',
+    cat: 'other',
+    catLabel: '⚡ 其他好物',
+    name: '日本限定潮牌 / Montbell 機能服飾 / 扭蛋',
+    desc: '日本買 Montbell 羽絨衣與風衣價差超大！心齋橋與日本橋扭蛋機也必轉。',
+    stores: 'Montbell 難波店 / 梅田 LUCUA / 日本橋電電街',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="4" y="3" width="8" height="10" fill="#2563eb"/><rect x="2" y="4" width="2" height="6" fill="#1d4ed8"/><rect x="12" y="4" width="2" height="6" fill="#1d4ed8"/><rect x="7" y="4" width="2" height="9" fill="#93c5fd"/></svg>'
+  }
+];
+
+var packingCheckedMap = {};
+var customPackItems = [];
+var wishlistMap = {};
+var purchasedMap = {};
+
+function loadItemsState() {
+  try {
+    var c = localStorage.getItem('kansai2027_pack_checked');
+    if (c) packingCheckedMap = JSON.parse(c) || {};
+  } catch (e) {}
+  try {
+    var cust = localStorage.getItem('kansai2027_pack_custom');
+    if (cust) customPackItems = JSON.parse(cust) || [];
+  } catch (e) {}
+  try {
+    var w = localStorage.getItem('kansai2027_wishlist');
+    if (w) wishlistMap = JSON.parse(w) || {};
+  } catch (e) {}
+  try {
+    var p = localStorage.getItem('kansai2027_purchased');
+    if (p) purchasedMap = JSON.parse(p) || {};
+  } catch (e) {}
+}
+
+function saveItemsState() {
+  try { localStorage.setItem('kansai2027_pack_checked', JSON.stringify(packingCheckedMap)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_pack_custom', JSON.stringify(customPackItems)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_wishlist', JSON.stringify(wishlistMap)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_purchased', JSON.stringify(purchasedMap)); } catch (e) {}
+}
+
+function switchItemsTab(tab) {
+  var isPack = (tab === 'pack');
+  document.getElementById('tab-btn-pack').classList.toggle('active', isPack);
+  document.getElementById('tab-btn-shop').classList.toggle('active', !isPack);
+  document.getElementById('items-panel-pack').style.display = isPack ? 'block' : 'none';
+  document.getElementById('items-panel-shop').style.display = isPack ? 'none' : 'block';
+}
+
+function getBagBadgeHtml(bag) {
+  if (bag === 'carry') return '<span class="bag-badge bag-carry">🎒 隨身手提</span>';
+  if (bag === 'check') return '<span class="bag-badge bag-check">🧳 必須托運</span>';
+  return '<span class="bag-badge bag-both">🔄 皆可</span>';
+}
+
+function renderPackingList() {
+  var container = document.getElementById('packing-list-container');
+  container.innerHTML = '';
+
+  var allCategories = DEFAULT_PACKING_CATEGORIES.slice();
+  if (customPackItems.length > 0) {
+    allCategories.unshift({
+      id: 'custom',
+      title: '⭐ 個人自訂新增清單',
+      items: customPackItems
+    });
+  }
+
+  var totalCount = 0;
+  var checkedCount = 0;
+
+  allCategories.forEach(function(cat) {
+    var catHeader = document.createElement('div');
+    catHeader.className = 'pack-cat-title';
+    catHeader.innerHTML = '<span>' + cat.title + '</span>';
+    container.appendChild(catHeader);
+
+    cat.items.forEach(function(item) {
+      totalCount++;
+      var isChecked = !!packingCheckedMap[item.id];
+      if (isChecked) checkedCount++;
+
+      var row = document.createElement('div');
+      row.className = 'pack-item' + (isChecked ? ' checked' : '');
+      row.onclick = function() { togglePackItem(item.id); };
+
+      var delBtnHtml = item.isCustom
+        ? '<button class="px-btn px-btn-sm" style="padding:2px 6px; font-size:11px; margin-left:4px;" onclick="event.stopPropagation(); deleteCustomPackItem(\'' + item.id + '\')">刪</button>'
+        : '';
+
+      row.innerHTML =
+        '<div class="pack-checkbox">' + (isChecked ? '✓' : '') + '</div>' +
+        '<div class="pack-text">' +
+          '<strong>' + item.name + '</strong>' +
+          (item.note ? '<span class="pack-note">' + item.note + '</span>' : '') +
+        '</div>' +
+        getBagBadgeHtml(item.bag) +
+        delBtnHtml;
+
+      container.appendChild(row);
+    });
+  });
+
+  var pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+  document.getElementById('pack-progress-text').textContent = '✅ 整備進度：' + checkedCount + ' / ' + totalCount + ' 項 (' + pct + '%)';
+  document.getElementById('pack-fill').style.width = pct + '%';
+}
+
+function togglePackItem(id) {
+  packingCheckedMap[id] = !packingCheckedMap[id];
+  saveItemsState();
+  renderPackingList();
+}
+
+function addCustomPackItem() {
+  var nameInput = document.getElementById('custom-pack-name');
+  var bagSelect = document.getElementById('custom-pack-bag');
+  var name = nameInput.value.trim();
+  if (!name) {
+    showToast('請先輸入物品名稱！');
+    return;
+  }
+  customPackItems.push({
+    id: 'cust_' + Date.now(),
+    name: name,
+    note: '個人自訂備忘項目',
+    bag: bagSelect.value,
+    isCustom: true
+  });
+  nameInput.value = '';
+  saveItemsState();
+  renderPackingList();
+  showToast('已加入行李清單！');
+}
+
+function deleteCustomPackItem(id) {
+  customPackItems = customPackItems.filter(function(i) { return i.id !== id; });
+  delete packingCheckedMap[id];
+  saveItemsState();
+  renderPackingList();
+}
+
+function resetPackingChecks() {
+  packingCheckedMap = {};
+  saveItemsState();
+  renderPackingList();
+  showToast('已重置所有勾選狀態！');
+}
+
+var currentShopFilter = 'all';
+
+function filterShop(cat, btnEl) {
+  currentShopFilter = cat;
+  var chips = document.querySelectorAll('#shop-cat-filter .filter-chip');
+  for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+  btnEl.classList.add('active');
+  renderShopList(cat);
+}
+
+function renderShopList(filterCat) {
+  var container = document.getElementById('shop-list-container');
+  container.innerHTML = '';
+
+  var list = SHOP_ITEMS.filter(function(item) {
+    if (filterCat === 'all') return true;
+    if (filterCat === 'wishlist') return !!wishlistMap[item.id];
+    if (filterCat === 'purchased') return !!purchasedMap[item.id];
+    return item.cat === filterCat;
+  });
+
+  if (list.length === 0) {
+    var emptyMsg = filterCat === 'purchased'
+      ? '目前還沒有標記「✅ 已購入」的戰利品喔！買到後點擊按鈕即可記錄。'
+      : '目前此分類還沒有收藏項目喔！點擊「❤️ 加入必買」即可加入清單。';
+    container.innerHTML = '<div style="text-align:center; padding: 24px 12px; color: var(--text-muted); background: var(--bg-card); border: 2px dashed var(--border-dim);">' + emptyMsg + '</div>';
+    return;
+  }
+
+  list.forEach(function(item) {
+    var isWished = !!wishlistMap[item.id];
+    var isBought = !!purchasedMap[item.id];
+    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.stores.split('/')[0].trim() + ' 大阪');
+
+    var card = document.createElement('div');
+    card.className = 'shop-card' + (isBought ? ' purchased' : '');
+    card.innerHTML =
+      '<div class="shop-img-box">' + item.iconSvg + '</div>' +
+      '<div class="shop-info">' +
+        '<div class="shop-header-row">' +
+          '<span class="shop-name">' + (isBought ? '【已購入】' : '') + item.name + '</span>' +
+          '<span class="shop-cat-tag">' + item.catLabel + '</span>' +
+        '</div>' +
+        '<div class="shop-desc">' + item.desc + '</div>' +
+        '<div class="shop-stores">🏪 <strong>購買地點：</strong>' + item.stores + '</div>' +
+        '<div class="shop-actions">' +
+          '<button class="bought-btn' + (isBought ? ' bought' : '') + '" onclick="toggleBought(\'' + item.id + '\')">' + (isBought ? '✅ 已購入 (GET!)' : '⬜ 標記已購入') + '</button>' +
+          '<button class="wish-btn' + (isWished ? ' wished' : '') + '" onclick="toggleWish(\'' + item.id + '\')">' + (isWished ? '❤️ 已加入必買' : '🤍 加入必買') + '</button>' +
+          (item.photoUrl ? '<button class="px-btn px-btn-gold px-btn-sm" onclick="openPhotoLightbox(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px;">🖼️ 看圖片</button>' : '') +
+          '<a class="px-btn px-btn-blue px-btn-sm" href="' + mapUrl + '" target="_blank" rel="noopener" style="padding: 3px 8px; font-size: 12px;">📍 搜店家</a>' +
+        '</div>' +
+      '</div>';
+    container.appendChild(card);
+  });
+}
+
+
+function openPhotoLightbox(itemId) {
+  var item = SHOP_ITEMS.filter(function(i) { return i.id === itemId; })[0];
+  if (!item || !item.photoUrl) return;
+  document.getElementById('photo-lightbox-img').src = item.photoUrl;
+  document.getElementById('photo-lightbox-caption').textContent = item.name;
+  document.getElementById('photo-lightbox').classList.add('active');
+}
+
+function closePhotoLightbox() {
+  document.getElementById('photo-lightbox').classList.remove('active');
+  document.getElementById('photo-lightbox-img').src = '';
+}
+
+function toggleWish(id) {
+  wishlistMap[id] = !wishlistMap[id];
+  saveItemsState();
+  renderShopList(currentShopFilter);
+  showToast(wishlistMap[id] ? '❤️ 已加入我的必買清單！' : '已從必買清單移除');
+}
+
+function toggleBought(id) {
+  purchasedMap[id] = !purchasedMap[id];
+  saveItemsState();
+  renderShopList(currentShopFilter);
+  showToast(purchasedMap[id] ? '✅ 戰利品 GET！已標記為已購入' : '已取消「已購入」標記');
+}
+
+
+var currentPlayerId = null;
+
+function savePlayerId(id) {
+  currentPlayerId = id;
+  try { localStorage.setItem('osaka2027_player', id); } catch (e) {}
+  try {
+    var url = new URL(window.location);
+    url.searchParams.set('p', id);
+    window.history.replaceState({}, '', url);
+  } catch (e) {}
+}
+
+function loadSavedPlayerId() {
+  try {
+    var urlParams = new URLSearchParams(window.location.search);
+    var pParam = urlParams.get('p');
+    if (pParam && AVATAR_SVG_MAP[pParam]) return pParam;
+  } catch (e) {}
+  try {
+    var stored = localStorage.getItem('osaka2027_player');
+    if (stored && AVATAR_SVG_MAP[stored]) return stored;
+  } catch (e) {}
+  return null;
+}
+
+function selectPlayer(id) {
+  savePlayerId(id);
+  renderLobby(id);
+  renderDungeonTower();
+  initVaultFormMembers();
+  renderPublicVault();
+  document.getElementById('select-screen').style.display = 'none';
+  document.getElementById('lobby-screen').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchCharacter() {
+  currentPlayerId = null;
+  try { localStorage.removeItem('osaka2027_player'); } catch (e) {}
+  try {
+    var url = new URL(window.location);
+    url.searchParams.delete('p');
+    window.history.replaceState({}, '', url);
+  } catch (e) {}
+  document.getElementById('lobby-screen').style.display = 'none';
+  document.getElementById('select-screen').style.display = 'block';
+}
+
+function renderLobby(id) {
+  var member = PARTY_MEMBERS.filter(function(m) { return m.id === id; })[0] || PARTY_MEMBERS[0];
+  var panel = document.getElementById('player-status-panel');
+
+  panel.innerHTML =
+    '<div class="status-header">' +
+      '<div class="status-avatar-box">' + AVATAR_SVG_MAP[member.id] + '</div>' +
+      '<div class="status-info">' +
+        '<h2>' + member.name + ' <span class="lv-badge en-pixel">LV.' + (member.lv || 27) + '</span></h2>' +
+        '<div style="color: var(--accent-gold); font-weight: bold; font-size: 14px;">' + member.role + '（' + member.groupLabel + '）</div>' +
+        '<div class="hp-mp-bars">' +
+          '<div class="bar-row"><span style="color: var(--accent-green); width: 24px;">HP</span><div class="bar-track"><div class="bar-fill-hp"></div></div><span>100%</span></div>' +
+          '<div class="bar-row"><span style="color: var(--accent-blue); width: 24px;">MP</span><div class="bar-track"><div class="bar-fill-mp"></div></div><span>滿載</span></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="flight-ticket">' +
+      '<div class="flight-row"><span class="flight-label">🛫 個人去程任務</span><div class="flight-val">' + member.outbound + '</div></div>' +
+      '<div class="flight-row"><span class="flight-label">🛬 個人回程班機</span><div class="flight-val">' + member.inbound + '</div></div>' +
+    '</div>' +
+    '<div class="quest-note"><strong>🧭 集合指引：</strong>' + member.memo + '</div>';
+
+  renderGuildList('all');
+}
+
+function renderGuildList(filterGroup) {
+  var container = document.getElementById('guild-list');
+  container.innerHTML = '';
+
+  var filtered = filterGroup === 'all'
+    ? PARTY_MEMBERS
+    : PARTY_MEMBERS.filter(function(m) { return m.group === filterGroup; });
+
+  filtered.forEach(function(member) {
+    var isMe = member.id === currentPlayerId;
+    var badgeClass = 'badge-osaka';
+    if (member.group === 'tokyo') badgeClass = 'badge-tokyo';
+    if (member.group === 'kobe') badgeClass = 'badge-kobe';
+
+    var card = document.createElement('div');
+    card.className = 'guild-card' + (isMe ? ' is-me' : '');
+    card.innerHTML =
+      '<div class="guild-mini-avatar">' + AVATAR_SVG_MAP[member.id] + '</div>' +
+      '<div class="guild-details">' +
+        '<div class="guild-top">' +
+          '<span class="guild-name">' + member.name + (isMe ? ' <span style="font-size:12px; color:#d97706;">(你)</span>' : '') + '</span>' +
+          '<span class="route-badge ' + badgeClass + '">' + member.groupLabel + '</span>' +
+        '</div>' +
+        '<div class="guild-line">🛫 <strong>去程：</strong>' + member.outbound + '</div>' +
+        '<div class="guild-line">🛬 <strong>回程：</strong>' + member.inbound + '</div>' +
+        '<div class="guild-memo">💡 ' + member.memo + '</div>' +
+      '</div>';
+    container.appendChild(card);
+  });
+}
+
+function filterGuild(group, btnEl) {
+  var chips = document.querySelectorAll('.filter-chip');
+  for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+  btnEl.classList.add('active');
+  renderGuildList(group);
+}
+
+var currentRate = 0.205;
+
+function loadCachedRate() {
+  try {
+    var cached = localStorage.getItem('osaka2027_jpy_rate');
+    var cachedTime = localStorage.getItem('osaka2027_jpy_rate_time');
+    if (cached) {
+      currentRate = parseFloat(cached);
+      document.getElementById('rate-input').value = currentRate.toFixed(4);
+      document.getElementById('rate-info-text').textContent = '📦 離線快取匯率：1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD (' + (cachedTime || '') + ')';
+      return;
+    }
+  } catch (e) {}
+  document.getElementById('rate-input').value = currentRate.toFixed(4);
+}
+
+function fetchLiveRate(manualTrigger) {
+  var statusEl = document.getElementById('rate-info-text');
+  if (manualTrigger) statusEl.textContent = '⏳ 同步最新匯率中...';
+
+  fetch('https://open.er-api.com/v6/latest/JPY')
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data && data.rates && data.rates.TWD) {
+        currentRate = data.rates.TWD;
+        document.getElementById('rate-input').value = currentRate.toFixed(4);
+        var nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+        statusEl.textContent = '🟢 即時匯率：1 JPY = ' + currentRate.toFixed(4) + ' TWD (' + nowStr + ' 更新)';
+        try {
+          localStorage.setItem('osaka2027_jpy_rate', currentRate.toString());
+          localStorage.setItem('osaka2027_jpy_rate_time', nowStr);
+        } catch (e) {}
+        convertFromJpy();
+        if (manualTrigger) showToast('已更新最新即時匯率！');
+      }
+    })
+    .catch(function() {
+      statusEl.textContent = '🟡 離線備援匯率：1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD';
+    });
+}
+
+function setJpy(amount) {
+  document.getElementById('jpy-input').value = amount;
+  convertFromJpy();
+}
+
+function convertFromJpy() {
+  var jpy = parseFloat(document.getElementById('jpy-input').value);
+  var rate = parseFloat(document.getElementById('rate-input').value) || currentRate;
+  document.getElementById('twd-input').value = !isNaN(jpy) ? Math.round(jpy * rate) : '';
+}
+
+function convertFromTwd() {
+  var twd = parseFloat(document.getElementById('twd-input').value);
+  var rate = parseFloat(document.getElementById('rate-input').value) || currentRate;
+  document.getElementById('jpy-input').value = (!isNaN(twd) && rate > 0) ? Math.round(twd / rate) : '';
+}
+
+function onRateManualChange() {
+  var rate = parseFloat(document.getElementById('rate-input').value);
+  if (!isNaN(rate) && rate > 0) {
+    currentRate = rate;
+    convertFromJpy();
+  }
+}
+
+function renderPhrases() {
+  var list = document.getElementById('phrase-list');
+  list.innerHTML = '';
+  JP_PHRASES.forEach(function(item) {
+    var card = document.createElement('div');
+    card.className = 'phrase-card';
+    card.onclick = function() { openFlashcard(item); };
+    card.innerHTML =
+      '<div style="flex:1; min-width:0;">' +
+        '<div class="phrase-zh">' + item.zh + '</div>' +
+        '<div class="phrase-jp">' + item.jp + '</div>' +
+        '<div class="phrase-romaji">' + item.romaji + '</div>' +
+      '</div>' +
+      '<span class="phrase-expand-tag">🔍 全螢幕放大</span>';
+    list.appendChild(card);
+  });
+}
+
+function openFlashcard(item) {
+  document.getElementById('fc-jp').textContent = item.jp;
+  document.getElementById('fc-zh').textContent = item.zh;
+  document.getElementById('fc-romaji').textContent = item.romaji;
+  document.getElementById('flashcard-overlay').classList.add('active');
+}
+
+function closeFlashcard() {
+  document.getElementById('flashcard-overlay').classList.remove('active');
+}
+
+function translateCustomText() {
+  var text = document.getElementById('custom-zh-input').value.trim();
+  var encoded = encodeURIComponent(text || '');
+  window.open('https://translate.google.com/?sl=zh-TW&tl=ja&text=' + encoded + '&op=translate', '_blank', 'noopener');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+function openWip(featureName) {
+  document.getElementById('wip-title').textContent = '🚧 ' + featureName;
+  openModal('wip-modal');
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { showToast('已複製到剪貼簿！'); }).catch(function() { fallbackCopy(text); });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast('已複製到剪貼簿！');
+}
+
+function showToast(msg) {
+  var toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(function() { toast.classList.remove('show'); }, 2000);
+}
+
+
+// ================= MAIN QUEST: DRAGON QUEST WORLD MAP DATA =================
+var DUNGEON_FLOORS = [
+  {
+    floor: '1F',
+    shortLabel: 'DAY 1 集結',
+    x: 22.8,
+    y: 12.0,
+    isBoss: false,
+    dayLabel: 'DAY 1 • 02/18 (四) • 起點',
+    title: '🛡️ 基地大廳：三路勇者大集結',
+    theme: '大阪直飛團 / 東京先行團 / 神戶先行團 基地會合！',
+    iconSvg: '<svg class="pixel-svg" width="28" height="28" viewBox="0 0 16 16"><rect x="2" y="6" width="12" height="9" fill="#cbd5e1"/><rect x="2" y="4" width="2" height="2" fill="#cbd5e1"/><rect x="7" y="2" width="2" height="4" fill="#cbd5e1"/><rect x="12" y="4" width="2" height="2" fill="#cbd5e1"/><polygon points="1,4 3,1 5,4" fill="#2563eb"/><polygon points="6,2 8,0 10,2" fill="#dc2626"/><polygon points="11,4 13,1 15,4" fill="#2563eb"/><rect x="6" y="10" width="4" height="5" fill="#78350f"/></svg>',
+    events: [
+      { step: '01', name: '抵達關西機場 (KIX)', note: '關西冒險團集結!前往天下茶屋!!!', mapQuery: '關西國際機場' },
+      { step: '02', name: 'Airbnb 基地集合', note: '全員 7 人於「大阪柚子·家（天下茶屋3丁目19-4）」會合放行李', mapQuery: '3-chome-19-4 Tengachaya, Nishinari Ward, Osaka' },
+      { step: '03', name: '心齋橋（集結吃晚餐）', note: '慶祝全團成功會合！道頓堀 / 心齋橋首頓大阪晚餐', mapQuery: '心齋橋 大阪' }
+    ]
+  },
+  {
+    floor: '2F',
+    shortLabel: 'DAY 2 環球',
+    x: 75.5,
+    y: 20.5,
+    isBoss: false,
+    dayLabel: 'DAY 2 • 02/19 (五)',
+    title: '⭐ 奇幻遊樂競技場：環球影城全天戰',
+    theme: '超級任天堂世界・哈利波特魔法世界全天制霸',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6" fill="#facc15"/><rect x="6" y="6" width="1" height="2" fill="#111827"/><rect x="9" y="6" width="1" height="2" fill="#111827"/></svg>',
+    events: [
+      { step: '01', name: '日本環球影城 (USJ)', note: '全天挑戰！記得提前抽瑪利歐園區整理券、買星星爆米花桶', mapQuery: '日本環球影城' }
+    ]
+  },
+  {
+    floor: '3F',
+    shortLabel: 'DAY 3 勝尾寺',
+    x: 30.0,
+    y: 39.5,
+    isBoss: false,
+    dayLabel: 'DAY 3 • 02/20 (六)',
+    title: '🎎 勝運達摩神殿與星夜歌舞廳',
+    theme: '勝尾寺祈求必勝達摩 → 梅田百貨掃貨 → 夜晚華麗歌舞秀',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#dc2626"/><rect x="5" y="4" width="6" height="4" fill="#fed7aa"/><rect x="5" y="5" width="2" height="2" fill="#111827"/><rect x="9" y="5" width="2" height="2" fill="#111827"/><rect x="6" y="10" width="4" height="2" fill="#facc15"/></svg>',
+    events: [
+      { step: '01', name: '勝尾寺', note: '滿山遍野超萌勝利達摩不倒翁，求達摩籤詩與御守', mapQuery: '勝尾寺 箕面' },
+      { step: '02', name: '梅田 Shopping', note: '阪急百貨、LUCUA、GRAND FRONT OSAKA 精品與伴手禮', mapQuery: '梅田 大阪' },
+      { step: '03', name: '大阪 Burlesque Osaka', note: '夜晚華麗歌舞表演秀體驗（記得提前確認預約場次！）', mapQuery: 'Burlesque Osaka' }
+    ]
+  },
+  {
+    floor: '4F',
+    shortLabel: 'DAY 4 心齋橋',
+    x: 68.8,
+    y: 56.5,
+    isBoss: false,
+    dayLabel: 'DAY 4 • 02/21 (日)',
+    title: '🛍️ 黃金商業街與海鮮寶庫',
+    theme: '黑門＆木津市場大啖海鮮 → 難波、心齋橋、橘子街掃貨',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><rect x="3" y="5" width="10" height="8" fill="#f59e0b"/><rect x="5" y="3" width="6" height="2" fill="#78350f"/><rect x="6" y="7" width="4" height="3" fill="#fef08a"/></svg>',
+    events: [
+      { step: '01', name: '黑門市場', note: '大阪人的廚房：現烤和牛、干貝、海膽與生魚片', mapQuery: '黑門市場 大阪' },
+      { step: '02', name: '木津市場', note: '在地批發市場挖寶、新鮮水產與超值食堂', mapQuery: '大阪木津卸売市場' },
+      { step: '03', name: '難波', note: '難波商圈、高島屋與千日前道具屋筋逛街', mapQuery: '難波 大阪' },
+      { step: '04', name: '心齋橋', note: '藥妝店大採購、固力果跑跑人看板合照', mapQuery: '心齋橋 大阪' },
+      { step: '05', name: '橘子街 (Orange Street)', note: '堀江潮牌服飾、選物店與質感咖啡廳巡禮', mapQuery: '南堀江 オレンジストリート' }
+    ]
+  },
+  {
+    floor: '5F',
+    shortLabel: 'DAY 5 京都',
+    x: 25.5,
+    y: 75.5,
+    isBoss: false,
+    dayLabel: 'DAY 5 • 02/22 (一)',
+    title: '⛩️ 朱紅千鳥居古都：京都巡禮',
+    theme: '錦市場美食補給 → 伏見稻荷大社 → 清水寺二三年坂',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="2" fill="#dc2626"/><rect x="3" y="6" width="10" height="1" fill="#dc2626"/><rect x="4" y="5" width="2" height="9" fill="#b91c1c"/><rect x="10" y="5" width="2" height="9" fill="#b91c1c"/></svg>',
+    events: [
+      { step: '01', name: '京都錦市場', note: '「京都的廚房」邊走邊吃玉子燒、海鮮串與抹茶甜點', mapQuery: '錦市場 京都' },
+      { step: '02', name: '伏見稻荷大社', note: '震撼千本鳥居長廊打卡、狐狸繪馬祈福', mapQuery: '伏見稻荷大社' },
+      { step: '03', name: '清水寺', note: '懸空清水舞台遠眺京都市景、音羽之瀧祈願', mapQuery: '清水寺 京都' },
+      { step: '04', name: '二年坂', note: '古色古香石板坡道、特色町家伴手禮小店', mapQuery: '二年坂 京都' },
+      { step: '05', name: '三年坂（產寧坂）', note: '京都最具代表性傳統建築街道散步', mapQuery: '三年坂 京都' }
+    ]
+  },
+  {
+    floor: '6F',
+    shortLabel: 'DAY 6 通天閣',
+    x: 52.0,
+    y: 86.0,
+    isBoss: false,
+    dayLabel: 'DAY 6 • 02/23 (二)',
+    title: '🗼 雲端瞭望塔：通天閣與四天王寺',
+    theme: '天王寺歷史古剎巡禮・新世界炸串補充體力',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="3" fill="#dc2626"/><rect x="5" y="4" width="6" height="4" fill="#2563eb"/><rect x="4" y="8" width="8" height="6" fill="#94a3b8"/><rect x="6" y="10" width="4" height="4" fill="#fef08a"/></svg>',
+    events: [
+      { step: '01', name: '通天閣', note: '新世界地標展望台、體驗巨大溜滑梯與比利肯福神', mapQuery: '通天閣 大阪' },
+      { step: '02', name: '四天王寺', note: '日本最古老官寺之一，漫步中心伽藍與庭園', mapQuery: '四天王寺 大阪' }
+    ]
+  },
+  {
+    floor: '7F',
+    shortLabel: 'DAY 7 火龍BOSS',
+    x: 66.5,
+    y: 89.5,
+    isBoss: true,
+    dayLabel: 'DAY 7 • 02/24 (三) • BOSS 關卡',
+    title: '🐉 終點龍王巢穴：決戰火龍＆凱旋歸國',
+    theme: '討伐最終火龍 BOSS → 南海電鐵直達關西機場滿載歸國！',
+    iconSvg: '<svg class="pixel-svg" width="28" height="28" viewBox="0 0 16 16"><rect x="2" y="6" width="12" height="9" fill="#4c1d95"/><polygon points="1,6 3,1 5,6" fill="#dc2626"/><polygon points="6,5 8,0 10,5" fill="#dc2626"/><polygon points="11,6 13,1 15,6" fill="#dc2626"/><rect x="5" y="7" width="2" height="2" fill="#facc15"/><rect x="9" y="7" width="2" height="2" fill="#facc15"/><rect x="6" y="11" width="4" height="4" fill="#ef4444"/></svg>',
+    events: [
+      { step: 'BOSS', name: '回家 - 關西國際機場 (KIX)', note: '成功打敗關西火龍！整理戰利品、檢查護照與免稅品，搭乘星宇 JX823 (14:00) 凱旋返回台灣！', mapQuery: '關西國際機場' }
+    ]
+  }
+];
+
+var dungeonClearedMap = {};
+var selectedMapFloorId = '1F';
+
+function loadDungeonState() {
+  try {
+    var saved = localStorage.getItem('kansai2027_castle_cleared');
+    if (saved) dungeonClearedMap = JSON.parse(saved) || {};
+  } catch (e) {}
+  selectedMapFloorId = getActiveQuestFloorId();
+}
+
+function saveDungeonState() {
+  try {
+    localStorage.setItem('kansai2027_castle_cleared', JSON.stringify(dungeonClearedMap));
+  } catch (e) {}
+}
+
+function getActiveQuestFloorId() {
+  for (var i = 0; i < DUNGEON_FLOORS.length; i++) {
+    if (!dungeonClearedMap[DUNGEON_FLOORS[i].floor]) {
+      return DUNGEON_FLOORS[i].floor;
+    }
+  }
+  return '7F';
+}
+
+function selectMapNode(floorId) {
+  selectedMapFloorId = floorId;
+  renderDungeonTower();
+}
+
+function toggleFloorCleared(floorId) {
+  var wasCleared = !!dungeonClearedMap[floorId];
+  dungeonClearedMap[floorId] = !wasCleared;
+  saveDungeonState();
+
+  var nextActive = getActiveQuestFloorId();
+  if (!wasCleared) {
+    selectedMapFloorId = nextActive;
+  } else {
+    selectedMapFloorId = floorId;
+  }
+
+  renderDungeonTower();
+
+  if (floorId === '7F' && dungeonClearedMap[floorId]) {
+    playBossVictoryAnimation();
+  } else if (!wasCleared) {
+    showToast('🚶 完成 ' + floorId + '！勇者小人已前進至 ' + nextActive + '！');
+  } else {
+    showToast('已取消 ' + floorId + ' 通關標記');
+  }
+}
+
+function renderDungeonTower() {
+  var nodesLayer = document.getElementById('map-nodes-layer');
+  var walkerEl = document.getElementById('map-walker-token');
+  var detailPanel = document.getElementById('map-detail-panel');
+  if (!nodesLayer || !walkerEl || !detailPanel) return;
+
+  var activeFloorId = getActiveQuestFloorId();
+  var activeFloorObj = DUNGEON_FLOORS.filter(function(f) { return f.floor === activeFloorId; })[0] || DUNGEON_FLOORS[0];
+  var selectedObj = DUNGEON_FLOORS.filter(function(f) { return f.floor === selectedMapFloorId; })[0] || activeFloorObj;
+
+  nodesLayer.innerHTML = DUNGEON_FLOORS.map(function(f) {
+    var isCleared = !!dungeonClearedMap[f.floor];
+    var isActive = (!isCleared && f.floor === activeFloorId);
+    var isSelected = (f.floor === selectedObj.floor);
+
+    var cls = 'map-node-pin' +
+      (isCleared ? ' cleared' : '') +
+      (isActive ? ' active-node' : '') +
+      (f.isBoss ? ' boss-node' : '') +
+      (isSelected ? ' selected' : '');
+
+    return '<div class="' + cls + '" style="left:' + f.x + '%; top:' + f.y + '%;" onclick="selectMapNode(\'' + f.floor + '\')">' +
+      '<div class="map-node-medallion">' +
+        f.iconSvg +
+        (isCleared ? '<span class="map-node-check">✓</span>' : '') +
+      '</div>' +
+      '<div class="map-node-label">' + f.shortLabel + '</div>' +
+    '</div>';
+  }).join('');
+
+  var pid = currentPlayerId || 'junyan';
+  var memberObj = PARTY_MEMBERS.filter(function(m) { return m.id === pid; })[0] || PARTY_MEMBERS[0];
+  var allCleared = !!dungeonClearedMap['7F'];
+  var walkerLabel = allCleared ? '👑 ' + memberObj.name + ' 全破!' : '🚩 ' + memberObj.name + ' 在這';
+
+  walkerEl.style.left = activeFloorObj.x + '%';
+  walkerEl.style.top = (activeFloorObj.y - 3.5) + '%';
+  walkerEl.innerHTML =
+    '<div class="walker-speech">' + walkerLabel + '</div>' +
+    '<div class="walker-sprite-wrap walker-walking">' + AVATAR_SVG_MAP[pid] + '</div>';
+
+  var mapDragonEl = document.getElementById('dq-boss-dragon');
+  var mapDragonTag = document.getElementById('dq-boss-tag');
+  if (mapDragonEl && mapDragonTag) {
+    if (allCleared) {
+      mapDragonEl.classList.add('defeated');
+      mapDragonTag.textContent = '💀 DEFEATED';
+    } else {
+      mapDragonEl.classList.remove('defeated');
+      mapDragonTag.textContent = '🔥 FINAL BOSS';
+    }
+  }
+
+  var selCleared = !!dungeonClearedMap[selectedObj.floor];
+  var selActive = (!selCleared && selectedObj.floor === activeFloorId);
+
+  var pillHtml = '';
+  if (selCleared) {
+    pillHtml = '<span class="floor-status-pill pill-clear">✓ 已完成</span>';
+  } else if (selectedObj.isBoss) {
+    pillHtml = '<span class="floor-status-pill pill-boss">🔥 BOSS 決戰</span>';
+  } else if (selActive) {
+    pillHtml = '<span class="floor-status-pill pill-here">⚔️ 目前進度</span>';
+  } else {
+    pillHtml = '<span class="floor-status-pill pill-lock">尚未抵達</span>';
+  }
+
+  var eventsHtml = selectedObj.events.map(function(ev) {
+    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.mapQuery || ev.name);
+    return '<div class="quest-node">' +
+      '<span class="quest-node-step">' + (ev.step === 'BOSS' ? '🐉 BOSS' : 'STAGE ' + ev.step) + '</span>' +
+      '<div class="quest-node-info">' +
+        '<div class="quest-node-title">' + ev.name + '</div>' +
+        '<div class="quest-node-note">' + ev.note + '</div>' +
+      '</div>' +
+      '<a class="px-btn px-btn-blue px-btn-sm" href="' + mapUrl + '" target="_blank" rel="noopener" style="padding:3px 7px; font-size:12px; flex-shrink:0;">📍 導航</a>' +
+    '</div>';
+  }).join('');
+
+  detailPanel.innerHTML =
+    '<div class="map-detail-card' + (selectedObj.isBoss ? ' boss-detail' : '') + (selCleared ? ' cleared-detail' : '') + '">' +
+      '<div class="detail-top-bar">' +
+        '<div>' +
+          '<div style="font-size:12px; font-weight:bold; color:var(--accent-gold); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+            '<span>' + selectedObj.dayLabel + '</span>' + pillHtml +
+          '</div>' +
+          '<div style="font-size:17px; font-weight:bold; color:var(--text-main); margin-top:2px;">' + selectedObj.title + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold; margin-bottom:10px;">🧭 本日攻略：' + selectedObj.theme + '</div>' +
+      eventsHtml +
+      '<div style="text-align:right; margin-top:8px;">' +
+        '<button class="px-btn ' + (selCleared ? '' : 'px-btn-gold') + ' px-btn-sm" onclick="toggleFloorCleared(\'' + selectedObj.floor + '\')">' +
+          (selCleared ? '↺ 取消完成標記' : (selectedObj.isBoss ? '⚔️ 討伐火龍完成 (CLEAR!)' : '🏆 完成本日任務（小人前進下一站）')) +
+        '</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function playBossVictoryAnimation() {
+  var overlay = document.getElementById('boss-battle-overlay');
+  var box = document.getElementById('battle-screen-box');
+  var heroWrap = document.getElementById('battle-hero-wrap');
+  var heroSprite = document.getElementById('battle-hero-sprite');
+  var dragonWrap = document.getElementById('battle-dragon-wrap');
+  var slashEl = document.getElementById('battle-sword-slash');
+  var dmgEl = document.getElementById('battle-dmg-num');
+  var hpFill = document.getElementById('boss-hp-fill');
+  var hpText = document.getElementById('boss-hp-text');
+  var logBox = document.getElementById('battle-log-box');
+  var closeBtn = document.getElementById('battle-close-btn');
+
+  var pid = currentPlayerId || 'junyan';
+  var memberObj = PARTY_MEMBERS.filter(function(m) { return m.id === pid; })[0] || PARTY_MEMBERS[0];
+
+  heroSprite.innerHTML = AVATAR_SVG_MAP[pid];
+  heroWrap.className = 'battle-hero-wrap';
+  dragonWrap.className = 'battle-dragon-wrap';
+  slashEl.className = 'battle-sword-slash';
+  dmgEl.className = 'battle-dmg-num';
+  box.className = 'battle-screen-box';
+  hpFill.style.width = '100%';
+  hpText.textContent = '9999';
+  closeBtn.style.display = 'none';
+  logBox.innerHTML = '▶ <strong>' + memberObj.name + '</strong> 拔出了傳說之劍！<br>▶ 決戰最終 BOSS「關西業火巨龍」！';
+
+  overlay.classList.add('active');
+
+  setTimeout(function() {
+    heroWrap.classList.add('anim-hero-lunge');
+    logBox.innerHTML = '▶ <strong>' + memberObj.name + '</strong> 發動奧義「關西制霸・勇者必殺斬」！';
+  }, 550);
+
+  setTimeout(function() {
+    slashEl.classList.add('anim-slash');
+    dragonWrap.classList.add('anim-dragon-hit');
+    box.classList.add('anim-screen-shake');
+    dmgEl.textContent = '-9999!';
+    dmgEl.classList.add('anim-dmg-pop');
+    hpFill.style.width = '0%';
+    hpText.textContent = '0';
+  }, 900);
+
+  setTimeout(function() {
+    dragonWrap.classList.remove('anim-dragon-hit');
+    dragonWrap.classList.add('anim-dragon-die');
+    logBox.innerHTML = '💥 會心一擊！造成 <strong>9999</strong> 點超高傷害！<br>🎉 成功打倒了「關西業火巨龍」！';
+  }, 1550);
+
+  setTimeout(function() {
+    logBox.innerHTML = '👑 <strong>CONGRATULATIONS! 關西大冒險全破關！</strong><br>獲得稱號：【關西制霸勇者】＆滿載戰利品！';
+    closeBtn.style.display = 'block';
+  }, 2450);
+}
+
+function closeBossBattle() {
+  document.getElementById('boss-battle-overlay').classList.remove('active');
+  showToast('🎉 恭喜全破關！準備滿載戰利品凱旋歸國！');
+}
+
+// ================= GUILD VAULT (PUBLIC & PRIVATE EXPENSE) =================
+var publicExpenses = [];
+var privateExpenses = [];
+var gasWebAppUrl = '';
+var selectedSplitIds = ['junyan', 'bojie', 'yunzhu', 'pinhan', 'ruby', 'weiren', 'zijun'];
+
+function loadVaultState() {
+  try {
+    var url = localStorage.getItem('kansai2027_gas_url');
+    if (url) gasWebAppUrl = url;
+  } catch (e) {}
+  try {
+    var pub = localStorage.getItem('kansai2027_pub_expenses');
+    if (pub) publicExpenses = JSON.parse(pub) || [];
+  } catch (e) {}
+  try {
+    var priv = localStorage.getItem('kansai2027_priv_expenses');
+    if (priv) privateExpenses = JSON.parse(priv) || [];
+  } catch (e) {}
+}
+
+function saveVaultState() {
+  try { localStorage.setItem('kansai2027_pub_expenses', JSON.stringify(publicExpenses)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_priv_expenses', JSON.stringify(privateExpenses)); } catch (e) {}
+}
+
+function switchVaultTab(tab) {
+  var isPub = (tab === 'public');
+  document.getElementById('vtab-btn-public').classList.toggle('active', isPub);
+  document.getElementById('vtab-btn-private').classList.toggle('active', !isPub);
+  document.getElementById('vault-panel-public').style.display = isPub ? 'block' : 'none';
+  document.getElementById('vault-panel-private').style.display = isPub ? 'none' : 'block';
+}
+
+function toggleGasConfig() {
+  var box = document.getElementById('gas-config-box');
+  box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+  document.getElementById('gas-url-input').value = gasWebAppUrl;
+}
+
+function saveGasUrl() {
+  var val = document.getElementById('gas-url-input').value.trim();
+  gasWebAppUrl = val;
+  try { localStorage.setItem('kansai2027_gas_url', val); } catch (e) {}
+  document.getElementById('gas-config-box').style.display = 'none';
+  updateSyncStatusText();
+  if (val) {
+    syncPublicExpenses(true);
+  } else {
+    showToast('已清除雲端網址，改為純本機模式');
+  }
+}
+
+function updateSyncStatusText() {
+  var el = document.getElementById('vault-sync-status');
+  if (!el) return;
+  if (gasWebAppUrl) {
+    el.textContent = '🟢 已綁定 Google 雲端試算表同步';
+  } else {
+    el.textContent = '🟡 尚未設定雲端網址（目前暫存本機）';
+  }
+}
+
+function initVaultFormMembers() {
+  var payerSel = document.getElementById('pub-payer');
+  if (payerSel) {
+    payerSel.innerHTML = PARTY_MEMBERS.map(function(m) {
+      var sel = (m.id === currentPlayerId) ? ' selected' : '';
+      return '<option value="' + m.id + '"' + sel + '>' + m.name + ' 先墊付</option>';
+    }).join('');
+  }
+  renderSplitChips();
+}
+
+function renderSplitChips() {
+  var container = document.getElementById('pub-split-chips');
+  if (!container) return;
+  container.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var isSel = selectedSplitIds.indexOf(m.id) !== -1;
+    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleSplitMember(\'' + m.id + '\')">' +
+      (isSel ? '✓ ' : '') + m.name +
+    '</span>';
+  }).join('');
+}
+
+function toggleSplitMember(id) {
+  var idx = selectedSplitIds.indexOf(id);
+  if (idx !== -1) {
+    if (selectedSplitIds.length <= 1) {
+      showToast('至少需要 1 位分攤成員！');
+      return;
+    }
+    selectedSplitIds.splice(idx, 1);
+  } else {
+    selectedSplitIds.push(id);
+  }
+  renderSplitChips();
+}
+
+function selectAllSplitMembers() {
+  selectedSplitIds = PARTY_MEMBERS.map(function(m) { return m.id; });
+  renderSplitChips();
+}
+
+function getMemberName(id) {
+  var m = PARTY_MEMBERS.filter(function(x) { return x.id === id; })[0];
+  return m ? m.name : id;
+}
+
+function toTwdAmount(amount, currency) {
+  if (currency === 'TWD') return amount;
+  return amount * (currentRate || 0.205);
+}
+
+function addPublicExpense() {
+  var title = document.getElementById('pub-title').value.trim();
+  var currency = document.getElementById('pub-currency').value;
+  var amount = parseFloat(document.getElementById('pub-amount').value);
+  var payer = document.getElementById('pub-payer').value;
+
+  if (!title) { showToast('請輸入公帳項目名稱！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+
+  var item = {
+    id: 'pub_' + Date.now(),
+    title: title,
+    currency: currency,
+    amount: amount,
+    payer: payer,
+    splits: selectedSplitIds.slice(),
+    createdAt: new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' })
+  };
+
+  publicExpenses.unshift(item);
+  saveVaultState();
+  renderPublicVault();
+
+  document.getElementById('pub-title').value = '';
+  document.getElementById('pub-amount').value = '';
+
+  if (gasWebAppUrl) {
+    pushPublicExpenseToCloud('add', item);
+  } else {
+    showToast('✅ 已新增公帳明細！');
+  }
+}
+
+function deletePublicExpense(id) {
+  var target = publicExpenses.filter(function(x) { return x.id === id; })[0];
+  publicExpenses = publicExpenses.filter(function(x) { return x.id !== id; });
+  saveVaultState();
+  renderPublicVault();
+  if (gasWebAppUrl && target) {
+    pushPublicExpenseToCloud('delete', target);
+  } else {
+    showToast('已刪除該筆公帳');
+  }
+}
+
+function pushPublicExpenseToCloud(action, item) {
+  var statusEl = document.getElementById('vault-sync-status');
+  statusEl.textContent = '⏳ 正在同步至 Google 雲端...';
+  fetch(gasWebAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ token: 'KANSAI2027_GUILD', action: action, item: item })
+  }).then(function() {
+    statusEl.textContent = '🟢 已同步寫入 Google 雲端試算表';
+    showToast('✅ 已同步至雲端公帳！');
+  }).catch(function() {
+    statusEl.textContent = '🟡 離線暫存本機（連線後點同步）';
+    showToast('目前無網路，已先暫存本機');
+  });
+}
+
+function syncPublicExpenses(manual) {
+  if (!gasWebAppUrl) {
+    if (manual) showToast('請先點「⚙️ 雲端設定」貼上 Apps Script 網址');
+    return;
+  }
+  var statusEl = document.getElementById('vault-sync-status');
+  statusEl.textContent = '⏳ 正在從 Google 雲端讀取最新公帳...';
+  fetch(gasWebAppUrl + '?token=KANSAI2027_GUILD')
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data && Array.isArray(data.items)) {
+        publicExpenses = data.items;
+        saveVaultState();
+        renderPublicVault();
+        var nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+        statusEl.textContent = '🟢 雲端同步完成 (' + nowStr + ')';
+        if (manual) showToast('🔄 公帳已與雲端同步！');
+      }
+    })
+    .catch(function() {
+      statusEl.textContent = '🟡 同步失敗（目前顯示本機快取）';
+      if (manual) showToast('無法連線雲端，請檢查網路或網址');
+    });
+}
+
+function renderPublicVault() {
+  var totalTwd = 0;
+  var netMap = {};
+  PARTY_MEMBERS.forEach(function(m) { netMap[m.id] = 0; });
+
+  publicExpenses.forEach(function(exp) {
+    var twdVal = toTwdAmount(exp.amount, exp.currency);
+    totalTwd += twdVal;
+    if (netMap.hasOwnProperty(exp.payer)) {
+      netMap[exp.payer] += twdVal;
+    }
+    var splits = (exp.splits && exp.splits.length > 0) ? exp.splits : PARTY_MEMBERS.map(function(m) { return m.id; });
+    var share = twdVal / splits.length;
+    splits.forEach(function(uid) {
+      if (netMap.hasOwnProperty(uid)) {
+        netMap[uid] -= share;
+      }
+    });
+  });
+
+  document.getElementById('pub-total-twd').textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
+
+  var myId = currentPlayerId || 'junyan';
+  var myNet = Math.round(netMap[myId] || 0);
+  var myNetEl = document.getElementById('pub-my-net');
+  if (myNet > 0) {
+    myNetEl.textContent = '+NT$ ' + myNet.toLocaleString() + ' (應收)';
+    myNetEl.style.color = 'var(--accent-green)';
+  } else if (myNet < 0) {
+    myNetEl.textContent = '-NT$ ' + Math.abs(myNet).toLocaleString() + ' (應付)';
+    myNetEl.style.color = 'var(--accent-red)';
+  } else {
+    myNetEl.textContent = 'NT$ 0 (已結清)';
+    myNetEl.style.color = 'var(--text-main)';
+  }
+
+  var settleContainer = document.getElementById('pub-settlement-list');
+  if (publicExpenses.length === 0) {
+    settleContainer.innerHTML = '<div style="font-size:13px; color:var(--text-muted);">尚無公帳紀錄，新增後將自動計算全員應收/應付金額。</div>';
+  } else {
+    settleContainer.innerHTML = PARTY_MEMBERS.map(function(m) {
+      var val = Math.round(netMap[m.id] || 0);
+      var statusStr = val > 0
+        ? '<span style="color:var(--accent-green); font-weight:bold;">應收回 +NT$ ' + val.toLocaleString() + '</span>'
+        : (val < 0
+          ? '<span style="color:var(--accent-red); font-weight:bold;">應支付 -NT$ ' + Math.abs(val).toLocaleString() + '</span>'
+          : '<span style="color:var(--text-muted);">NT$ 0</span>');
+      return '<div class="settlement-line"><span><strong>' + m.name + '</strong></span>' + statusStr + '</div>';
+    }).join('');
+  }
+
+  var listEl = document.getElementById('pub-expense-list');
+  if (publicExpenses.length === 0) {
+    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">目前還沒有任何公費紀錄喔！</div>';
+    return;
+  }
+
+  listEl.innerHTML = publicExpenses.map(function(exp) {
+    var sym = exp.currency === 'JPY' ? '¥' : 'NT$';
+    var twdEq = exp.currency === 'JPY' ? ' (≈ NT$ ' + Math.round(toTwdAmount(exp.amount, 'JPY')).toLocaleString() + ')' : '';
+    var splitNames = (exp.splits || []).map(getMemberName).join('、');
+    return '<div class="expense-card">' +
+      '<div style="flex:1; min-width:0;">' +
+        '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + exp.title + '</div>' +
+        '<div style="font-size:14px; font-weight:bold; color:var(--accent-gold);">' + sym + ' ' + exp.amount.toLocaleString() + twdEq + '</div>' +
+        '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">💳 <strong>' + getMemberName(exp.payer) + '</strong> 先墊付｜分攤：' + splitNames + '</div>' +
+      '</div>' +
+      '<button class="px-btn px-btn-sm" onclick="deletePublicExpense(\'' + exp.id + '\')" style="padding:3px 7px; font-size:12px;">刪</button>' +
+    '</div>';
+  }).join('');
+}
+
+function addPrivateExpense() {
+  var cat = document.getElementById('priv-cat').value;
+  var title = document.getElementById('priv-title').value.trim();
+  var currency = document.getElementById('priv-currency').value;
+  var amount = parseFloat(document.getElementById('priv-amount').value);
+
+  if (!title) { showToast('請輸入個人消費項目！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+
+  privateExpenses.unshift({
+    id: 'priv_' + Date.now(),
+    cat: cat,
+    title: title,
+    currency: currency,
+    amount: amount,
+    date: new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' })
+  });
+
+  saveVaultState();
+  renderPrivateVault();
+  document.getElementById('priv-title').value = '';
+  document.getElementById('priv-amount').value = '';
+  showToast('🔒 已記錄至本機個人私帳！');
+}
+
+function deletePrivateExpense(id) {
+  privateExpenses = privateExpenses.filter(function(x) { return x.id !== id; });
+  saveVaultState();
+  renderPrivateVault();
+  showToast('已刪除該筆私帳');
+}
+
+function renderPrivateVault() {
+  var totalJpy = 0;
+  var totalTwd = 0;
+  privateExpenses.forEach(function(exp) {
+    if (exp.currency === 'JPY') totalJpy += exp.amount;
+    totalTwd += toTwdAmount(exp.amount, exp.currency);
+  });
+
+  document.getElementById('priv-total-jpy').textContent = '¥ ' + Math.round(totalJpy).toLocaleString();
+  document.getElementById('priv-total-twd').textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
+
+  var listEl = document.getElementById('priv-expense-list');
+  if (privateExpenses.length === 0) {
+    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">尚無個人私帳紀錄（伴手禮、藥妝、扭蛋花費可記在這裡）</div>';
+    return;
+  }
+
+  listEl.innerHTML = privateExpenses.map(function(exp) {
+    var sym = exp.currency === 'JPY' ? '¥' : 'NT$';
+    var twdEq = exp.currency === 'JPY' ? ' (≈ NT$ ' + Math.round(toTwdAmount(exp.amount, 'JPY')).toLocaleString() + ')' : '';
+    return '<div class="expense-card">' +
+      '<div style="flex:1; min-width:0;">' +
+        '<div style="font-size:12px; color:var(--accent-gold); font-weight:bold;">' + exp.cat + ' • ' + (exp.date || '') + '</div>' +
+        '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + exp.title + '</div>' +
+        '<div style="font-size:14px; font-weight:bold; color:var(--accent-blue);">' + sym + ' ' + exp.amount.toLocaleString() + twdEq + '</div>' +
+      '</div>' +
+      '<button class="px-btn px-btn-sm" onclick="deletePrivateExpense(\'' + exp.id + '\')" style="padding:3px 7px; font-size:12px;">刪</button>' +
+    '</div>';
+  }).join('');
+}
+
+// Desktop ESC key support to close active modals/overlays
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (document.getElementById('flashcard-overlay').classList.contains('active')) {
+      closeFlashcard();
+      return;
+    }
+    if (document.getElementById('photo-lightbox').classList.contains('active')) {
+      closePhotoLightbox();
+      return;
+    }
+    if (document.getElementById('boss-battle-overlay').classList.contains('active')) {
+      closeBossBattle();
+      return;
+    }
+    var modals = document.querySelectorAll('.modal-overlay.active');
+    for (var i = 0; i < modals.length; i++) {
+      modals[i].classList.remove('active');
+    }
+  }
+});
+
+(function init() {
+  loadItemsState();
+  renderPackingList();
+  renderShopList('all');
+  renderPhrases();
+  loadCachedRate();
+  fetchLiveRate(false);
+  loadDungeonState();
+  renderDungeonTower();
+  loadVaultState();
+  updateSyncStatusText();
+  initVaultFormMembers();
+  renderPublicVault();
+  renderPrivateVault();
+  var savedId = loadSavedPlayerId();
+  if (savedId) {
+    selectPlayer(savedId);
+  }
+})();
+</script>
+</body>
+</html>
