@@ -1816,7 +1816,7 @@
           <div class="menu-grid">
             <!-- Row 1: Left = 主線任務 | Right = 冒險者公會 -->
             <button class="menu-btn ready" onclick="openModal('quest-modal')">
-              <div class="menu-btn-top"><span class="menu-icon">🗺️</span><span class="tag-ready">FULL VER.</span></div>
+              <div class="menu-btn-top"><span class="menu-icon">🗺️</span><span class="tag-ready" style="background:#fef3c7; color:#b45309; border-color:#d97706;">BETA</span></div>
               <span class="menu-title">主線任務</span>
               <span class="menu-desc">關西勇者世界地圖・全7日主線攻略</span>
             </button>
@@ -3261,7 +3261,12 @@ function translateCustomText() {
   window.open('https://translate.google.com/?sl=zh-TW&tl=ja&text=' + encoded + '&op=translate', '_blank', 'noopener');
 }
 
-function openModal(id) { document.getElementById(id).classList.add('active'); }
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+  if (id === 'vault-modal') {
+    syncPublicExpenses(false);
+  }
+}
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
@@ -3628,14 +3633,17 @@ function closeBossBattle() {
 // ================= GUILD VAULT (PUBLIC & PRIVATE EXPENSE) =================
 var publicExpenses = [];
 var privateExpenses = [];
-var gasWebAppUrl = '';
+var DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyQqpVmE3_ZqYh9mE6P-N0WJYK8K2vOMr6ENF0pxU6OGU0uqzSsqVF2aQ3-I7KqzIB8jw/exec';
+var gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
 var selectedSplitIds = ['junyan', 'bojie', 'yunzhu', 'pinhan', 'ruby', 'weiren', 'zijun'];
 
 function loadVaultState() {
   try {
     var url = localStorage.getItem('kansai2027_gas_url');
-    if (url) gasWebAppUrl = url;
-  } catch (e) {}
+    gasWebAppUrl = url ? url : DEFAULT_GAS_WEBAPP_URL;
+  } catch (e) {
+    gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
+  }
   try {
     var pub = localStorage.getItem('kansai2027_pub_expenses');
     if (pub) publicExpenses = JSON.parse(pub) || [];
@@ -3671,11 +3679,12 @@ function saveGasUrl() {
   try { localStorage.setItem('kansai2027_gas_url', val); } catch (e) {}
   document.getElementById('gas-config-box').style.display = 'none';
   updateSyncStatusText();
-  if (val) {
-    syncPublicExpenses(true);
-  } else {
-    showToast('已清除雲端網址，改為純本機模式');
+  if (!val) {
+    gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
+    updateSyncStatusText();
+    showToast('已恢復內建預設公會雲端網址');
   }
+  syncPublicExpenses(true);
 }
 
 function updateSyncStatusText() {
@@ -4116,6 +4125,7 @@ document.addEventListener('keydown', function(e) {
   initVaultFormMembers();
   renderPublicVault();
   renderPrivateVault();
+  syncPublicExpenses(false);
   var savedId = loadSavedPlayerId();
   if (savedId) {
     selectPlayer(savedId);
