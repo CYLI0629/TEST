@@ -1396,13 +1396,17 @@
   /* Walking Hero Party Token on DQ Overworld */
   .map-walker-token {
     position: absolute;
-    transform: translate(-50%, -88%);
+    transform: translate(-50%, -62%);
     z-index: 12;
     pointer-events: none;
     transition: left 0.75s steps(8, end), top 0.75s steps(8, end);
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+  .walker-sprite-wrap svg {
+    width: 40px !important;
+    height: 55px !important;
   }
   .walker-speech {
     background: #070d19;
@@ -3378,7 +3382,7 @@ var DUNGEON_FLOORS = [
     floor: '1F',
     shortLabel: 'DAY 1 集結',
     x: 22.8,
-    y: 12.0,
+    y: 15.2,
     isBoss: false,
     dayLabel: 'DAY 1 • 02/18 (四) • 起點',
     title: '🛡️ 基地大廳：三路勇者大集結',
@@ -3576,8 +3580,10 @@ function renderDungeonTower() {
   var allCleared = !!dungeonClearedMap['7F'];
   var walkerLabel = allCleared ? '👑 ' + memberObj.name + ' 全破!' : '🚩 ' + memberObj.name + ' 在這';
 
-  walkerEl.style.left = activeFloorObj.x + '%';
-  walkerEl.style.top = (activeFloorObj.y - 3.5) + '%';
+  var safeX = Math.max(14, Math.min(86, activeFloorObj.x));
+  var safeY = Math.max(15.5, Math.min(92, activeFloorObj.y - 1.2));
+  walkerEl.style.left = safeX + '%';
+  walkerEl.style.top = safeY + '%';
   walkerEl.innerHTML =
     '<div class="walker-speech">' + walkerLabel + '</div>' +
     '<div class="walker-sprite-wrap walker-walking">' + AVATAR_SVG_MAP[pid] + '</div>';
