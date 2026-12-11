@@ -3875,7 +3875,7 @@ function renderEditSplitChips() {
   if (!container) return;
   container.innerHTML = PARTY_MEMBERS.map(function(m) {
     var isSel = editingSplitIds.indexOf(m.id) !== -1;
-    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleEditSplitMember('' + m.id + '')">' +
+    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleEditSplitMember(\' + m.id + \')">' +
       (isSel ? '✓ ' : '') + m.name +
     '</span>';
   }).join('');
