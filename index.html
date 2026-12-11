@@ -2404,8 +2404,25 @@
 
         <!-- Settlement Calculation -->
         <div class="settlement-box">
-          <div style="font-size:14px; font-weight:bold; color:var(--accent-green); margin-bottom:6px;">🧮 公會自動拆帳結算（依目前匯率換算台幣）</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <span style="font-size:14px; font-weight:bold; color:var(--accent-green);">🧮 公會自動拆帳結算（日幣折算台幣合併結清）</span>
+            <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="toggleSmartSettlement()" style="padding:4px 10px; font-size:13px;">⚡ 一鍵計算最簡轉帳</button>
+          </div>
           <div id="pub-settlement-list"></div>
+
+          <!-- Smart Min-Transfer Settlement Result -->
+          <div id="smart-settlement-panel" style="display:none; margin-top:10px; padding-top:10px; border-top:2px dashed #16a34a;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <div style="font-size:13px; font-weight:bold; color:#14532d;">
+                💱 結算匯率：1 JPY = 
+                <input type="number" step="0.0001" inputmode="decimal" id="settle-rate-input" class="vault-input-sm" style="width:76px; padding:2px 6px; font-size:13px; text-align:right;" oninput="renderSmartSettlement()">
+                TWD
+              </div>
+              <button type="button" class="px-btn px-btn-blue px-btn-sm" onclick="copySmartSettlement()" style="padding:3px 8px; font-size:12px;">📋 複製貼到 LINE</button>
+            </div>
+            <div id="smart-settlement-summary" style="font-size:12px; color:#166534; margin-bottom:6px;"></div>
+            <div id="smart-settlement-tx-list"></div>
+          </div>
         </div>
 
         <div style="font-size:14px; font-weight:bold; color:var(--accent-gold); margin-bottom:8px;">📜 公帳支出明細</div>
@@ -3167,6 +3184,8 @@ function fetchLiveRate(manualTrigger) {
       if (data && data.rates && data.rates.TWD) {
         currentRate = data.rates.TWD;
         document.getElementById('rate-input').value = currentRate.toFixed(4);
+        var settleRateEl = document.getElementById('settle-rate-input');
+        if (settleRateEl) settleRateEl.value = currentRate.toFixed(4);
         var nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
         statusEl.textContent = '🟢 即時匯率：1 JPY = ' + currentRate.toFixed(4) + ' TWD (' + nowStr + ' 更新)';
         try {
@@ -3828,6 +3847,7 @@ function renderPublicVault() {
   });
 
   document.getElementById('pub-total-twd').textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
+  renderSmartSettlement();
 
   var myId = currentPlayerId || 'junyan';
   var myNet = Math.round(netMap[myId] || 0);
@@ -3877,6 +3897,124 @@ function renderPublicVault() {
       '<button class="px-btn px-btn-sm" onclick="deletePublicExpense(\'' + exp.id + '\')" style="padding:3px 7px; font-size:12px;">刪</button>' +
     '</div>';
   }).join('');
+}
+
+var lastSmartSettlementText = '';
+
+function toggleSmartSettlement() {
+  var panel = document.getElementById('smart-settlement-panel');
+  var rateEl = document.getElementById('settle-rate-input');
+  if (!rateEl.value) {
+    rateEl.value = (currentRate || 0.205).toFixed(4);
+  }
+  panel.style.display = 'block';
+  renderSmartSettlement();
+  showToast('⚡ 已算出最少轉帳次數台幣結算！');
+}
+
+function renderSmartSettlement() {
+  var panel = document.getElementById('smart-settlement-panel');
+  if (!panel || panel.style.display === 'none') return;
+
+  var rateInput = parseFloat(document.getElementById('settle-rate-input').value);
+  var rate = (!isNaN(rateInput) && rateInput > 0) ? rateInput : (currentRate || 0.205);
+
+  var balances = {};
+  PARTY_MEMBERS.forEach(function(m) { balances[m.id] = 0; });
+
+  var totalJpy = 0;
+  var totalTwdDirect = 0;
+
+  publicExpenses.forEach(function(exp) {
+    var rawAmt = Number(exp.amount) || 0;
+    if (rawAmt <= 0) return;
+    var twdVal = rawAmt;
+    if (exp.currency === 'JPY') {
+      totalJpy += rawAmt;
+      twdVal = rawAmt * rate;
+    } else {
+      totalTwdDirect += rawAmt;
+    }
+
+    if (balances.hasOwnProperty(exp.payer)) {
+      balances[exp.payer] += twdVal;
+    }
+    var splits = (exp.splits && exp.splits.length > 0) ? exp.splits : PARTY_MEMBERS.map(function(m) { return m.id; });
+    var share = twdVal / splits.length;
+    splits.forEach(function(uid) {
+      if (balances.hasOwnProperty(uid)) {
+        balances[uid] -= share;
+      }
+    });
+  });
+
+  var debtors = [];
+  var creditors = [];
+  PARTY_MEMBERS.forEach(function(m) {
+    var net = balances[m.id] || 0;
+    if (net < -0.5) {
+      debtors.push({ id: m.id, name: m.name, amount: -net });
+    } else if (net > 0.5) {
+      creditors.push({ id: m.id, name: m.name, amount: net });
+    }
+  });
+
+  var transactions = [];
+  while (debtors.length > 0 && creditors.length > 0) {
+    debtors.sort(function(a, b) { return b.amount - a.amount; });
+    creditors.sort(function(a, b) { return b.amount - a.amount; });
+
+    var maxDebtor = debtors[0];
+    var maxCreditor = creditors[0];
+    var settleAmt = Math.min(maxDebtor.amount, maxCreditor.amount);
+    var roundedTwd = Math.round(settleAmt);
+
+    if (roundedTwd > 0) {
+      transactions.push({
+        fromName: maxDebtor.name,
+        toName: maxCreditor.name,
+        amount: roundedTwd
+      });
+    }
+
+    maxDebtor.amount -= settleAmt;
+    maxCreditor.amount -= settleAmt;
+    if (maxDebtor.amount < 0.5) debtors.shift();
+    if (maxCreditor.amount < 0.5) creditors.shift();
+  }
+
+  var grandTotalTwd = Math.round(totalJpy * rate + totalTwdDirect);
+  var summaryEl = document.getElementById('smart-settlement-summary');
+  summaryEl.innerHTML = '📊 總計：日幣 <strong>¥' + Math.round(totalJpy).toLocaleString() + '</strong> + 台幣 <strong>NT$' + Math.round(totalTwdDirect).toLocaleString() + '</strong>（折合台幣總支出約 <strong>NT$ ' + grandTotalTwd.toLocaleString() + '</strong>）';
+
+  var copyLines = [
+    '⚖️ 【關西大冒險・公會公帳台幣結算】',
+    '💱 結算匯率：1 JPY = ' + rate.toFixed(4) + ' TWD',
+    '💰 總支出：¥' + Math.round(totalJpy).toLocaleString() + ' + NT$' + Math.round(totalTwdDirect).toLocaleString() + '（約 NT$ ' + grandTotalTwd.toLocaleString() + '）',
+    '------------------------'
+  ];
+
+  var txListEl = document.getElementById('smart-settlement-tx-list');
+  if (transactions.length === 0) {
+    txListEl.innerHTML = '<div style="font-size:14px; font-weight:bold; color:#15803d; padding:6px 0;">✨ 目前全員帳目已完全平帳，無需互相轉帳！</div>';
+    copyLines.push('✨ 目前全員已平帳，無需轉帳！');
+  } else {
+    txListEl.innerHTML = transactions.map(function(tx) {
+      copyLines.push('• ' + tx.fromName + ' ➔ 匯給 ' + tx.toName + '：NT$ ' + tx.amount.toLocaleString());
+      return '<div style="background:#fffdf9; border:2px solid var(--border-dark); padding:7px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">' +
+        '<span style="font-size:15px;"><strong>' + tx.fromName + '</strong> ➔ 匯給 <strong>' + tx.toName + '</strong></span>' +
+        '<span style="font-size:16px; font-weight:bold; color:var(--accent-red);">NT$ ' + tx.amount.toLocaleString() + '</span>' +
+      '</div>';
+    }).join('');
+  }
+
+  lastSmartSettlementText = copyLines.join('\n');
+}
+
+function copySmartSettlement() {
+  if (!lastSmartSettlementText) return;
+  copyText(lastSmartSettlementText);
+  showToast('📋 台幣結算清單已複製，快去貼到 LINE 吧！');
 }
 
 function addPrivateExpense() {
