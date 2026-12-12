@@ -3092,6 +3092,52 @@
   </div>
 </div>
 
+<!-- ================= EDIT CUSTOM SHOP ITEM MODAL ================= -->
+<div class="modal-overlay" id="edit-shop-modal" onclick="closeOnBackdrop(event, 'edit-shop-modal')" style="z-index: 1100;">
+  <div class="modal-window edit-modal-box">
+    <div class="modal-header">
+      <h3><span>✏️</span> 編輯個人必買項目</h3>
+      <button class="close-btn" onclick="closeModal('edit-shop-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-shop-id">
+      <div class="vault-form-row">
+        <select class="vault-input-sm" id="edit-shop-cat" style="width:100%;">
+          <option value="snack">🍘 零食伴手禮</option>
+          <option value="drug">💊 藥妝美妝</option>
+          <option value="souvenir">🎁 紀念品雜貨</option>
+          <option value="food">🍜 美食名產</option>
+          <option value="other">⚡ 其他好物</option>
+        </select>
+      </div>
+      <div class="vault-form-row">
+        <input type="text" class="vault-input-sm" id="edit-shop-name" placeholder="商品名稱（如：Uniqlo 發熱衣）" style="flex:1;">
+      </div>
+      <div class="vault-form-row">
+        <input type="text" class="vault-input-sm" id="edit-shop-stores" placeholder="購買地點（如：心齋橋、Donki）" style="flex:1;">
+      </div>
+      <div class="vault-form-row">
+        <input type="text" class="vault-input-sm" id="edit-shop-desc" placeholder="備註（如：幫家人代購）" style="flex:1;">
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+        <label class="px-btn px-btn-sm" style="background:#fff; cursor:pointer; font-size:13px; padding:5px 8px;">
+          📷 更換 / 上傳商品照片
+          <input type="file" id="edit-shop-photo" accept="image/*" style="display:none;" onchange="handleEditShopPhotoSelect(this)">
+        </label>
+        <div id="edit-shop-photo-preview" style="display:none; align-items:center; gap:6px; background:#fff; border:1px solid var(--border-dim); padding:2px 6px;">
+          <img id="edit-shop-photo-thumb" src="" alt="預覽" style="width:28px; height:28px; object-fit:cover; border:1px solid var(--border-dark);">
+          <span style="font-size:11px; color:var(--accent-green); font-weight:bold;">目前照片</span>
+          <button type="button" onclick="clearEditShopPhoto()" style="background:#fee2e2; border:1px solid #dc2626; color:#b91c1c; font-size:11px; cursor:pointer; padding:0 4px;">✕ 移除</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-sm" onclick="closeModal('edit-shop-modal')">取消</button>
+        <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="saveEditedCustomShopItem()">💾 儲存修改</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ================= DELETE CONFIRMATION MODAL FOR CUSTOM SHOP ITEM ================= -->
 <div class="modal-overlay" id="confirm-del-shop-modal" onclick="closeOnBackdrop(event, 'confirm-del-shop-modal')" style="z-index: 1100;">
   <div class="modal-window edit-modal-box" style="border-color: #dc2626;">
@@ -4807,6 +4853,96 @@ function addCustomShopItem() {
   showToast('❤️ 已新增並加入個人必買清單！');
 }
 
+var pendingEditShopPhotoDataUrl = '';
+
+function handleEditShopPhotoSelect(inputEl) {
+  if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+  var file = inputEl.files[0];
+  showToast('⏳ 正在壓縮處理照片...');
+  compressImageToDataUrl(file, 720, 0.72, function(dataUrl) {
+    if (!dataUrl) {
+      showToast('⚠️ 圖片讀取失敗，請換一張試試');
+      return;
+    }
+    pendingEditShopPhotoDataUrl = dataUrl;
+    var previewWrap = document.getElementById('edit-shop-photo-preview');
+    var thumbImg = document.getElementById('edit-shop-photo-thumb');
+    if (thumbImg) thumbImg.src = dataUrl;
+    if (previewWrap) previewWrap.style.display = 'inline-flex';
+    showToast('✅ 新照片已準備好！');
+  });
+}
+
+function clearEditShopPhoto() {
+  pendingEditShopPhotoDataUrl = '';
+  var fileInp = document.getElementById('edit-shop-photo');
+  if (fileInp) fileInp.value = '';
+  var previewWrap = document.getElementById('edit-shop-photo-preview');
+  var thumbImg = document.getElementById('edit-shop-photo-thumb');
+  if (thumbImg) thumbImg.src = '';
+  if (previewWrap) previewWrap.style.display = 'none';
+}
+
+function openEditCustomShopItem(id) {
+  var target = customShopItems.filter(function(i) { return i.id === id; })[0];
+  if (!target) return;
+
+  document.getElementById('edit-shop-id').value = target.id;
+  document.getElementById('edit-shop-cat').value = target.cat || 'other';
+  document.getElementById('edit-shop-name').value = target.name || '';
+  document.getElementById('edit-shop-stores').value = target.stores || '';
+  document.getElementById('edit-shop-desc').value = target.desc || '';
+
+  var fileInp = document.getElementById('edit-shop-photo');
+  if (fileInp) fileInp.value = '';
+
+  pendingEditShopPhotoDataUrl = target.photoUrl || '';
+  var previewWrap = document.getElementById('edit-shop-photo-preview');
+  var thumbImg = document.getElementById('edit-shop-photo-thumb');
+  if (pendingEditShopPhotoDataUrl) {
+    if (thumbImg) thumbImg.src = pendingEditShopPhotoDataUrl;
+    if (previewWrap) previewWrap.style.display = 'inline-flex';
+  } else {
+    if (thumbImg) thumbImg.src = '';
+    if (previewWrap) previewWrap.style.display = 'none';
+  }
+
+  openModal('edit-shop-modal');
+}
+
+function saveEditedCustomShopItem() {
+  var id = document.getElementById('edit-shop-id').value;
+  var cat = document.getElementById('edit-shop-cat').value || 'other';
+  var name = document.getElementById('edit-shop-name').value.trim();
+  var stores = document.getElementById('edit-shop-stores').value.trim() || '大阪 / 京都當地店家';
+  var desc = document.getElementById('edit-shop-desc').value.trim() || '個人自訂必買項目';
+
+  if (!name) {
+    showToast('請輸入商品名稱！');
+    return;
+  }
+
+  var idx = -1;
+  for (var i = 0; i < customShopItems.length; i++) {
+    if (customShopItems[i].id === id) { idx = i; break; }
+  }
+  if (idx === -1) return;
+
+  var meta = SHOP_CAT_META[cat] || SHOP_CAT_META.other;
+  customShopItems[idx].cat = cat;
+  customShopItems[idx].catLabel = meta.label;
+  customShopItems[idx].iconSvg = meta.iconSvg;
+  customShopItems[idx].name = name;
+  customShopItems[idx].stores = stores;
+  customShopItems[idx].desc = desc;
+  customShopItems[idx].photoUrl = pendingEditShopPhotoDataUrl || '';
+
+  saveItemsState();
+  renderShopList(currentShopFilter);
+  closeModal('edit-shop-modal');
+  showToast('✏️ 已更新個人必買項目！');
+}
+
 var pendingDeleteShopId = null;
 
 function deleteCustomShopItem(id) {
@@ -4878,7 +5014,8 @@ function renderShopList(filterCat) {
       : '';
 
     var delBtnHtml = item.isCustom
-      ? '<button class="px-btn px-btn-sm" onclick="deleteCustomShopItem(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px; background:#fee2e2; color:#b91c1c;">🗑️ 刪除</button>'
+      ? '<button class="px-btn px-btn-blue px-btn-sm" onclick="openEditCustomShopItem(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px;">✏️ 編輯</button>' +
+        '<button class="px-btn px-btn-sm" onclick="deleteCustomShopItem(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px; background:#fee2e2; color:#b91c1c;">🗑️ 刪除</button>'
       : '';
 
     var card = document.createElement('div');
