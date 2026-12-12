@@ -2409,7 +2409,10 @@
         <button class="px-btn px-btn-sm" onclick="fetchLiveRate(true)" style="padding: 3px 8px; font-size: 12px;">🔄 更新</button>
       </div>
       <div class="calc-group">
-        <label>🇯🇵 日圓金額 (JPY ¥)</label>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+          <label for="jpy-input" style="margin-bottom:0;">🇯🇵 日圓金額 (JPY ¥)</label>
+          <button type="button" class="px-btn px-btn-sm" onclick="clearCurrencyInputs()" style="padding: 2px 8px; font-size: 12px;">🧹 清除金額</button>
+        </div>
         <input type="number" inputmode="decimal" class="px-input" id="jpy-input" placeholder="輸入日幣金額..." oninput="convertFromJpy()">
       </div>
       <div class="quick-jpy">
@@ -3084,6 +3087,26 @@
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="px-btn px-btn-sm" onclick="closeModal('confirm-del-priv-modal')">取消保留</button>
         <button type="button" class="px-btn px-btn-sm" onclick="executeDeletePrivateExpense()" style="background:#dc2626; color:#fff; border-color:var(--border-dark);">🗑️ 確定刪除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DELETE CONFIRMATION MODAL FOR CUSTOM SHOP ITEM ================= -->
+<div class="modal-overlay" id="confirm-del-shop-modal" onclick="closeOnBackdrop(event, 'confirm-del-shop-modal')" style="z-index: 1100;">
+  <div class="modal-window edit-modal-box" style="border-color: #dc2626;">
+    <div class="modal-header" style="background: #fee2e2; border-bottom-color: #dc2626;">
+      <h3 style="color: #991b1b;"><span>⚠️</span> 確認刪除此筆個人必買項目？</h3>
+      <button class="close-btn" onclick="closeModal('confirm-del-shop-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:14px; color:var(--text-main); margin-bottom:10px;">
+        刪除後將無法復原，請確認以下個人新增必買項目是否無誤：
+      </div>
+      <div id="confirm-del-shop-info" style="background:var(--bg-card); border:2px solid var(--border-dark); padding:12px; margin-bottom:14px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-sm" onclick="closeModal('confirm-del-shop-modal')">取消保留</button>
+        <button type="button" class="px-btn px-btn-sm" onclick="executeDeleteCustomShopItem()" style="background:#dc2626; color:#fff; border-color:var(--border-dark);">🗑️ 確定刪除</button>
       </div>
     </div>
   </div>
@@ -4784,7 +4807,30 @@ function addCustomShopItem() {
   showToast('❤️ 已新增並加入個人必買清單！');
 }
 
+var pendingDeleteShopId = null;
+
 function deleteCustomShopItem(id) {
+  var target = customShopItems.filter(function(i) { return i.id === id; })[0];
+  if (!target) return;
+
+  pendingDeleteShopId = id;
+  var infoBox = document.getElementById('confirm-del-shop-info');
+  if (infoBox) {
+    infoBox.innerHTML =
+      '<div style="font-size:17px; font-weight:bold; color:var(--text-main); margin-bottom:6px;">🛍️ ' + escapeHtml(target.name) + '</div>' +
+      '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold; margin-bottom:6px;">🏷️ 分類：' + escapeHtml(target.catLabel || '⚡ 其他好物') + '</div>' +
+      (target.stores ? '<div style="font-size:13px; color:#1e3a8a; margin-bottom:4px;">🏪 購買地點：' + escapeHtml(target.stores) + '</div>' : '') +
+      (target.desc ? '<div style="font-size:13px; color:var(--text-muted); line-height:1.45;">📝 備註：' + escapeHtml(target.desc) + '</div>' : '');
+  }
+  openModal('confirm-del-shop-modal');
+}
+
+function executeDeleteCustomShopItem() {
+  var id = pendingDeleteShopId;
+  pendingDeleteShopId = null;
+  closeModal('confirm-del-shop-modal');
+  if (!id) return;
+
   customShopItems = customShopItems.filter(function(i) { return i.id !== id; });
   delete wishlistMap[id];
   delete purchasedMap[id];
@@ -5052,6 +5098,14 @@ function fetchLiveRate(manualTrigger) {
     });
 }
 
+function clearCurrencyInputs(silent) {
+  var jpyEl = document.getElementById('jpy-input');
+  var twdEl = document.getElementById('twd-input');
+  if (jpyEl) jpyEl.value = '';
+  if (twdEl) twdEl.value = '';
+  if (!silent) showToast('已清除金額欄位');
+}
+
 function setJpy(amount) {
   document.getElementById('jpy-input').value = amount;
   convertFromJpy();
@@ -5113,6 +5167,9 @@ function translateCustomText() {
 }
 
 function openModal(id) {
+  if (id === 'currency-modal') {
+    clearCurrencyInputs(true);
+  }
   var overlay = document.getElementById(id);
   overlay.classList.add('active');
   var win = overlay.querySelector('.modal-window');
