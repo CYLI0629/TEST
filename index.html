@@ -1832,6 +1832,48 @@
       grid-template-columns: repeat(4, 1fr);
     }
   }
+
+  /* ================= BACK TO TOP BUTTON IN MODALS ================= */
+  .modal-window {
+    position: relative;
+  }
+  .modal-back-top-btn {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 30;
+    background: #f59e0b;
+    color: #1f160d;
+    border: 3px solid var(--border-dark);
+    box-shadow: 3px 3px 0px var(--border-dark);
+    padding: 7px 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.12s;
+  }
+  .modal-back-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .modal-back-top-btn:hover {
+    background: #fbbf24;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--border-dark);
+  }
+  .modal-back-top-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--border-dark);
+  }
+
 </style>
 </head>
 <body>
@@ -4508,6 +4550,8 @@ function switchItemsTab(tab) {
   document.getElementById('tab-btn-shop').classList.toggle('active', !isPack);
   document.getElementById('items-panel-pack').style.display = isPack ? 'block' : 'none';
   document.getElementById('items-panel-shop').style.display = isPack ? 'none' : 'block';
+  var win = document.querySelector('#items-modal .modal-window');
+  if (win && typeof win._updateBackTopBtn === 'function') win._updateBackTopBtn();
 }
 
 function getBagBadgeHtml(bag) {
@@ -5069,7 +5113,12 @@ function translateCustomText() {
 }
 
 function openModal(id) {
-  document.getElementById(id).classList.add('active');
+  var overlay = document.getElementById(id);
+  overlay.classList.add('active');
+  var win = overlay.querySelector('.modal-window');
+  if (win && typeof win._updateBackTopBtn === 'function') {
+    win._updateBackTopBtn();
+  }
   if (id === 'vault-modal') {
     syncPublicExpenses(false);
   }
@@ -5486,6 +5535,8 @@ function switchVaultTab(tab) {
   document.getElementById('vtab-btn-private').classList.toggle('active', !isPub);
   document.getElementById('vault-panel-public').style.display = isPub ? 'block' : 'none';
   document.getElementById('vault-panel-private').style.display = isPub ? 'none' : 'block';
+  var win = document.querySelector('#vault-modal .modal-window');
+  if (win && typeof win._updateBackTopBtn === 'function') win._updateBackTopBtn();
 }
 
 function toggleGasConfig() {
@@ -6533,6 +6584,39 @@ function updateRpgCountdown() {
     selectPlayer(savedId);
   }
 })();
+
+// ================= MODAL BACK-TO-TOP BUTTONS =================
+(function setupModalBackToTop() {
+  var modalWindows = document.querySelectorAll('.modal-overlay .modal-window');
+  modalWindows.forEach(function(win) {
+    var bodyEl = win.querySelector('.modal-body');
+    if (!bodyEl) return;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'modal-back-top-btn';
+    btn.title = '回到頁頂';
+    btn.innerHTML = '▲ TOP';
+
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      bodyEl.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function updateVisibility() {
+      if (bodyEl.scrollTop > 140) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    }
+
+    bodyEl.addEventListener('scroll', updateVisibility, { passive: true });
+    win.appendChild(btn);
+    win._updateBackTopBtn = updateVisibility;
+  });
+})();
+
 </script>
 </body>
 </html>
