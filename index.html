@@ -2371,17 +2371,17 @@
             <input type="text" class="px-input" id="custom-shop-stores" placeholder="購買地點（選填，如：心齋橋、Donki）" style="font-size: 14px; padding: 6px 8px; flex: 1; min-width: 140px;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
             <input type="text" class="px-input" id="custom-shop-desc" placeholder="備註（選填，如：幫家人代購）" style="font-size: 14px; padding: 6px 8px; flex: 1; min-width: 140px;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
           </div>
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between;">
-            <div style="display: flex; gap: 8px; align-items: center; flex: 1; min-width: 200px;">
-              <input type="file" id="custom-shop-photo-input" accept="image/*" style="display: none;" onchange="handleCustomShopPhotoSelect(this)">
-              <button type="button" class="px-btn px-btn-sm" onclick="document.getElementById('custom-shop-photo-input').click()" style="background:#fff; font-size:13px; padding:5px 10px;">📷 上傳商品圖片</button>
-              <div id="custom-shop-photo-preview-wrap" style="display: none; align-items: center; gap: 6px; background:#fff; border:1px solid var(--border-dark); padding:2px 6px;">
-                <img id="custom-shop-photo-preview" src="" alt="預覽" style="width:28px; height:28px; object-fit:cover; border:1px solid var(--border-dark);">
-                <span style="font-size:12px; color:#15803d; font-weight:bold;">已選圖片</span>
-                <button type="button" onclick="clearCustomShopPhoto()" style="background:none; border:none; color:#dc2626; font-weight:bold; cursor:pointer; padding:0 4px;" title="移除圖片">✕</button>
-              </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+            <label class="px-btn px-btn-sm" style="background:#fff; cursor:pointer; font-size:13px; padding:5px 8px;">
+              📷 上傳商品照片（選填）
+              <input type="file" id="custom-shop-photo" accept="image/*" style="display:none;" onchange="handleCustomShopPhotoSelect(this)">
+            </label>
+            <div id="custom-shop-photo-preview" style="display:none; align-items:center; gap:6px; background:#fff; border:1px solid var(--border-dim); padding:2px 6px;">
+              <img id="custom-shop-photo-thumb" src="" alt="預覽" style="width:28px; height:28px; object-fit:cover; border:1px solid var(--border-dark);">
+              <span style="font-size:11px; color:var(--accent-green); font-weight:bold;">已選照片</span>
+              <button type="button" onclick="clearCustomShopPhoto()" style="background:#fee2e2; border:1px solid #dc2626; color:#b91c1c; font-size:11px; cursor:pointer; padding:0 4px;">✕</button>
             </div>
-            <button class="px-btn px-btn-gold px-btn-sm" onclick="addCustomShopItem()">➕ 新增必買</button>
+            <button class="px-btn px-btn-gold px-btn-sm" onclick="addCustomShopItem()" style="margin-left:auto;">新增</button>
           </div>
         </div>
 
@@ -2755,7 +2755,7 @@
       <!-- TAB 2: PRIVATE PERSONAL LEDGER -->
       <div id="vault-panel-private" style="display:none;">
         <div id="priv-owner-banner" style="background:#fef2f2; border:2px solid #fca5a5; color:#991b1b; padding:8px 10px; font-size:12px; margin-bottom:12px; font-weight:bold;">
-          🔒 隱私保護中：此區資料僅儲存在你目前這台裝置的瀏覽器本機中，不會上傳雲端，其他團員完全看不到！
+          🔒 隱私保護中：此區資料僅儲存在你目前這台裝置的瀏覽器本機並依角色獨立分開，不會上傳雲端！
         </div>
 
         <div class="vault-summary-grid">
@@ -3729,199 +3729,325 @@ var SHOP_ITEMS = [
     id: "s_049",
     cat: "other",
     catLabel: "⚡ 其他好物",
-    name: "3Coins 手機掛繩 & 墊片組合",
-    desc: "出國解放雙手必備！隨時拍照、刷IC卡進站或看地圖都不怕手機滑落。",
+    name: "3Coins 1盒6用微波爐調理",
+    desc: "集結多種料理功能的微波爐調理盒，日本平價生活雜貨巧思好物。",
     stores: "3Coins",
     photoUrl: "049.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"12\" rx=\"1\" fill=\"#334155\"/><rect x=\"6\" y=\"3\" width=\"4\" height=\"9\" fill=\"#38bdf8\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
   },
   {
     id: "s_050",
-    cat: "other",
-    catLabel: "⚡ 其他好物",
-    name: "3Coins 二合一磁吸無線行動電源",
-    desc: "輕巧磁吸設計直接貼在手機背面充電，免帶一堆線出門（記得隨身手提上機）。",
-    stores: "3Coins",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 馬力歐能量手環",
+    desc: "進入超級任天堂世界必備！可感應敲磚塊收集金幣，園區互動體驗滿分。",
+    stores: "環球影城",
     photoUrl: "050.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"12\" rx=\"1\" fill=\"#334155\"/><rect x=\"6\" y=\"3\" width=\"4\" height=\"9\" fill=\"#38bdf8\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
   },
   {
     id: "s_051",
-    cat: "other",
-    catLabel: "⚡ 其他好物",
-    name: "3Coins 折疊式三合一磁吸無線充電座",
-    desc: "可折疊收納、一次充手機＋Apple Watch＋耳機，飯店民宿床頭整潔神器。",
-    stores: "3Coins",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 哈利波特貓頭鷹",
+    desc: "可固定在肩膀上的嘿美貓頭鷹玩偶，哈利波特園區拍照打卡超吸睛。",
+    stores: "環球影城",
     photoUrl: "051.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"12\" rx=\"1\" fill=\"#334155\"/><rect x=\"6\" y=\"3\" width=\"4\" height=\"9\" fill=\"#38bdf8\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
   },
   {
     id: "s_052",
-    cat: "other",
-    catLabel: "⚡ 其他好物",
-    name: "3Coins 可愛水果造型購物袋",
-    desc: "收納起來像小水果吊飾、展開變成大容量環保購物袋，送女生朋友超受歡迎。",
-    stores: "3Coins",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 無敵星星、問號鑰匙圈",
+    desc: "經典瑪利歐無敵星星與問號磚塊造型吊飾，掛在背包或當伴手禮超可愛。",
+    stores: "環球影城",
     photoUrl: "052.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
   },
   {
     id: "s_053",
-    cat: "other",
-    catLabel: "⚡ 其他好物",
-    name: "3Coins 磁吸藍芽自拍棒",
-    desc: "支援磁吸快拆與藍芽遙控器，7人團體合照或拍全身穿搭超順手。",
-    stores: "3Coins",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 哈利波特魔杖",
+    desc: "活米村施法互動必備魔杖！在園區指定地點揮動魔杖就能觸發魔法特效。",
+    stores: "環球影城",
     photoUrl: "053.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"12\" rx=\"1\" fill=\"#334155\"/><rect x=\"6\" y=\"3\" width=\"4\" height=\"9\" fill=\"#38bdf8\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
   },
   {
     id: "s_054",
-    cat: "drug",
-    catLabel: "💊 藥妝美妝",
-    name: "無印良品 睡眠噴霧",
-    desc: "日本常賣到缺貨的助眠神器！睡前噴在枕頭上，淡淡柑橘木質精油香氣超放鬆。",
-    stores: "MUJI無印良品",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "桃屋 奶油蒜片",
+    desc: "香脆蒜片浸泡在特調奶油香油中，配牛排、炒飯或拌麵都瞬間升級。",
+    stores: "Donki",
     photoUrl: "054.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
   },
   {
     id: "s_055",
-    cat: "drug",
-    catLabel: "💊 藥妝美妝",
-    name: "無印良品 護手霜",
-    desc: "天然精油香氣溫和滋潤不黏膩，日本無印良品定價比台灣划算很多。",
-    stores: "MUJI無印良品",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "蛋黃醬油包",
+    desc: "淋在熱騰騰白飯上就能享受濃郁蛋黃醬油拌飯風味，懶人料理神器。",
+    stores: "Donki",
     photoUrl: "055.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
   },
   {
     id: "s_056",
-    cat: "drug",
-    catLabel: "💊 藥妝美妝",
-    name: "無印良品 精油",
-    desc: "人氣款如「おやすみ (Good Night)」複方精油，滴在擴香石或手帕上療癒滿分。",
-    stores: "MUJI無印良品",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "雞皮餅乾",
+    desc: "唐吉訶德超人氣下酒零食，卡滋卡滋超酥脆雞皮餅乾，越吃越涮嘴。",
+    stores: "Donki",
     photoUrl: "056.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
   },
   {
     id: "s_057",
-    cat: "drug",
-    catLabel: "💊 藥妝美妝",
-    name: "無印良品 發酵導入美容液",
-    desc: "日本社群爆紅保養品！米糠發酵液高保濕成分，洗臉後第一步幫助後續吸收。",
-    stores: "MUJI無印良品",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Pablo 起司塔夾心餅乾",
+    desc: "將大阪名物起司塔變成方便攜帶的夾心餅乾，起司香氣濃郁。",
+    stores: "Donki",
     photoUrl: "057.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
   },
   {
     id: "s_058",
-    cat: "other",
-    catLabel: "⚡ 其他好物",
-    name: "無印良品 襪子",
-    desc: "直角襪設計貼合腳跟不滑落，材質厚實耐穿，剛好買來應付關西每天暴走行程。",
-    stores: "MUJI無印良品",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "LeTAO 大吉嶺紅茶巧克力夾心餅乾",
+    desc: "小樽洋菓子名店 LeTAO 出品，大吉嶺紅茶香氣與濃郁巧克力完美融合。",
+    stores: "關西機場免稅店",
     photoUrl: "058.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
   },
   {
     id: "s_059",
-    cat: "drug",
-    catLabel: "💊 藥妝美妝",
-    name: "無印良品 隨身清潔紙巾",
-    desc: "無酒精成分溫和不刺激，外出用餐前擦手或擦拭桌面、眼鏡都超方便。",
-    stores: "MUJI無印良品",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "京都辣油香鬆",
+    desc: "京都人氣排隊伴手禮，香辣不嗆的九條蔥辣油香鬆，配飯或拌麵超下飯。",
+    stores: "二年坂, 錦市場, 關西機場免稅店",
     photoUrl: "059.jpg",
-    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
   },
   {
     id: "s_060",
     cat: "snack",
     catLabel: "🍘 零食伴手禮",
-    name: "無印良品 零食系列",
-    desc: "年輪蛋糕、草莓白巧克力、咖哩調理包等日系經典零食，免稅湊單最佳選擇。",
-    stores: "MUJI無印良品",
+    name: "PISTA&TOKYO 開心果三明治",
+    desc: "開心果控必買！香濃開心果奶油夾心搭配酥脆餅乾，機場免稅店熱門禮盒。",
+    stores: "關西機場免稅店",
     photoUrl: "060.jpg",
     iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_061",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Osaka Takara 帝王蟹脆餅",
+    desc: "充滿濃郁蟹肉鮮味的薄脆仙貝，鹹香酥脆，關西機場伴手禮好選擇。",
+    stores: "關西機場免稅店",
+    photoUrl: "061.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_062",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "ROYCE 巧克力",
+    desc: "北海道經典生巧克力與洋芋片巧克力，入關後免稅店必帶伴手禮（可加購保冷袋）。",
+    stores: "關西機場免稅店",
+    photoUrl: "062.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_063",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "New York Perfect Cheese 起司奶油脆餅",
+    desc: "金色包裝超有質感！酥脆貓舌餅夾入香濃起司與白巧克力，機場秒殺名產。",
+    stores: "關西機場免稅店",
+    photoUrl: "063.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_064",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "獺祭二割三分",
+    desc: "日本清酒代表名作「獺祭 純米大吟釀 磨き二割三分」，機場免稅店入手價格超划算。",
+    stores: "關西機場免稅店",
+    photoUrl: "064.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"7\" y=\"1\" width=\"2\" height=\"4\" fill=\"#1e293b\"/><rect x=\"5\" y=\"5\" width=\"6\" height=\"9\" fill=\"#0f172a\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"5\" fill=\"#fef3c7\"/></svg>"
+  },
+  {
+    id: "s_065",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "久保田 萬壽",
+    desc: "新潟名門朝日酒造頂級純米大吟釀，口感細膩滑順，送禮或收藏首選。",
+    stores: "關西機場免稅店",
+    photoUrl: "065.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"7\" y=\"1\" width=\"2\" height=\"4\" fill=\"#1e293b\"/><rect x=\"5\" y=\"5\" width=\"6\" height=\"9\" fill=\"#0f172a\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"5\" fill=\"#fef3c7\"/></svg>"
+  },
+  {
+    id: "s_066",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "Yuskin 乳霜",
+    desc: "日本經典修護乳霜，滋潤乾燥龜裂的雙手與腳跟，冬天赴日護手必備。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "066.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_067",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "堀西HORINISHI萬能香料調味粉",
+    desc: "日本露營界傳說級萬能香料粉，撒在烤肉、炸物或炒菜上都超百搭。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "067.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
+  },
+  {
+    id: "s_068",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "鹽昆布",
+    desc: "日式料理萬用提鮮神器，配白飯、拌高麗菜或做茶泡飯都超美味。",
+    stores: "Donki",
+    photoUrl: "068.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
+  },
+  {
+    id: "s_069",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "唐吉訶德海苔酥",
+    desc: "唐吉訶德熱銷海苔芝麻香鬆，香氣十足、酥脆下飯，大小朋友都愛。",
+    stores: "Donki",
+    photoUrl: "069.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
+  },
+  {
+    id: "s_070",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "無印良品指甲滋養油",
+    desc: "無印良品斷貨王！筆型刷頭設計方便塗抹指緣，滋潤乾燥指緣超有效。",
+    stores: "無印良品",
+    photoUrl: "070.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_071",
+    cat: "other",
+    catLabel: "⚡ 其他好物",
+    name: "睡眠噴霧",
+    desc: "無印良品人氣香氛噴霧，睡前噴在枕頭上營造放鬆舒眠的療癒氛圍。",
+    stores: "無印良品",
+    photoUrl: "071.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
+  },
+  {
+    id: "s_072",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 爆米花桶",
+    desc: "環球影城限定造型爆米花桶，背在身上逛園區超拉風，回家還能當收納擺飾。",
+    stores: "環球影城",
+    photoUrl: "072.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
   }
 ];
 
 var packingCheckedMap = {};
-var customPackingItems = [];
+var customPackItems = [];
 var customShopItems = [];
-var shopWishlistMap = {};
-var shopPurchasedMap = {};
-var currentShopFilter = 'all';
+var wishlistMap = {};
+var purchasedMap = {};
+
+var SHOP_CAT_META = {
+  snack: {
+    label: '🍘 零食伴手禮',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" fill="#d97706"/><rect x="4" y="3" width="8" height="4" fill="#fef3c7"/><rect x="5" y="8" width="1" height="5" fill="#78350f"/><rect x="8" y="8" width="1" height="5" fill="#78350f"/><rect x="10" y="8" width="1" height="5" fill="#78350f"/></svg>'
+  },
+  drug: {
+    label: '💊 藥妝美妝',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="8" fill="#2563eb"/><rect x="3" y="5" width="10" height="6" fill="#ffffff"/><rect x="7" y="6" width="2" height="4" fill="#dc2626"/><rect x="6" y="7" width="4" height="2" fill="#dc2626"/></svg>'
+  },
+  souvenir: {
+    label: '🎁 紀念品雜貨',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6" fill="#facc15"/><rect x="6" y="6" width="1" height="2" fill="#111827"/><rect x="9" y="6" width="1" height="2" fill="#111827"/></svg>'
+  },
+  food: {
+    label: '🍜 美食名產',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="5" y="2" width="6" height="2" fill="#dc2626"/><rect x="4" y="4" width="8" height="10" fill="#f59e0b"/><rect x="5" y="6" width="6" height="6" fill="#fffbeb"/></svg>'
+  },
+  other: {
+    label: '⚡ 其他好物',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="4" y="3" width="8" height="10" fill="#2563eb"/><rect x="2" y="4" width="2" height="6" fill="#1d4ed8"/><rect x="12" y="4" width="2" height="6" fill="#1d4ed8"/><rect x="7" y="4" width="2" height="9" fill="#93c5fd"/></svg>'
+  }
+};
 
 function getActivePlayerKey() {
-  var id = loadPlayerId();
-  return id ? id : 'default';
-}
-
-function getMemberNameById(id) {
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    if (PARTY_MEMBERS[i].id === id) return PARTY_MEMBERS[i].name;
-  }
-  return id;
+  return currentPlayerId || loadSavedPlayerId() || 'default';
 }
 
 function loadItemsState() {
   var pid = getActivePlayerKey();
   packingCheckedMap = {};
-  customPackingItems = [];
+  customPackItems = [];
   customShopItems = [];
-  shopWishlistMap = {};
-  shopPurchasedMap = {};
+  wishlistMap = {};
+  purchasedMap = {};
   try {
     var c = localStorage.getItem('kansai2027_pack_checked_' + pid);
     if (c) packingCheckedMap = JSON.parse(c) || {};
   } catch (e) {}
   try {
-    var cp = localStorage.getItem('kansai2027_pack_custom_' + pid);
-    if (cp) customPackingItems = JSON.parse(cp) || [];
+    var cust = localStorage.getItem('kansai2027_pack_custom_' + pid);
+    if (cust) customPackItems = JSON.parse(cust) || [];
   } catch (e) {}
   try {
-    var cs = localStorage.getItem('kansai2027_shop_custom_' + pid);
-    if (cs) customShopItems = JSON.parse(cs) || [];
+    var scust = localStorage.getItem('kansai2027_shop_custom_' + pid);
+    if (scust) customShopItems = JSON.parse(scust) || [];
   } catch (e) {}
   try {
-    var w = localStorage.getItem('kansai2027_shop_wish_' + pid);
-    if (w) shopWishlistMap = JSON.parse(w) || {};
+    var w = localStorage.getItem('kansai2027_wishlist_' + pid);
+    if (w) wishlistMap = JSON.parse(w) || {};
   } catch (e) {}
   try {
-    var p = localStorage.getItem('kansai2027_shop_bought_' + pid);
-    if (p) shopPurchasedMap = JSON.parse(p) || {};
+    var p = localStorage.getItem('kansai2027_purchased_' + pid);
+    if (p) purchasedMap = JSON.parse(p) || {};
   } catch (e) {}
 }
 
 function saveItemsState() {
   var pid = getActivePlayerKey();
   try { localStorage.setItem('kansai2027_pack_checked_' + pid, JSON.stringify(packingCheckedMap)); } catch (e) {}
-  try { localStorage.setItem('kansai2027_pack_custom_' + pid, JSON.stringify(customPackingItems)); } catch (e) {}
-  localStorage.setItem('kansai2027_shop_custom_' + pid, JSON.stringify(customShopItems));
-  try { localStorage.setItem('kansai2027_shop_wish_' + pid, JSON.stringify(shopWishlistMap)); } catch (e) {}
-  try { localStorage.setItem('kansai2027_shop_bought_' + pid, JSON.stringify(shopPurchasedMap)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_pack_custom_' + pid, JSON.stringify(customPackItems)); } catch (e) {}
+  try {
+    localStorage.setItem('kansai2027_shop_custom_' + pid, JSON.stringify(customShopItems));
+  } catch (e) {
+    showToast('⚠️ 本機儲存空間已滿，建議刪除部分舊照片後再新增！');
+  }
+  try { localStorage.setItem('kansai2027_wishlist_' + pid, JSON.stringify(wishlistMap)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_purchased_' + pid, JSON.stringify(purchasedMap)); } catch (e) {}
 }
 
 function switchItemsTab(tab) {
-  var packPanel = document.getElementById('items-panel-pack');
-  var shopPanel = document.getElementById('items-panel-shop');
-  var btnPack = document.getElementById('tab-btn-pack');
-  var btnShop = document.getElementById('tab-btn-shop');
-  if (tab === 'pack') {
-    packPanel.style.display = 'block';
-    shopPanel.style.display = 'none';
-    btnPack.classList.add('active');
-    btnShop.classList.remove('active');
-    renderPackingList();
-  } else {
-    packPanel.style.display = 'none';
-    shopPanel.style.display = 'block';
-    btnPack.classList.remove('active');
-    btnShop.classList.add('active');
-    renderShopList(currentShopFilter);
-  }
+  var isPack = (tab === 'pack');
+  document.getElementById('tab-btn-pack').classList.toggle('active', isPack);
+  document.getElementById('tab-btn-shop').classList.toggle('active', !isPack);
+  document.getElementById('items-panel-pack').style.display = isPack ? 'block' : 'none';
+  document.getElementById('items-panel-shop').style.display = isPack ? 'none' : 'block';
 }
 
 function getBagBadgeHtml(bag) {
@@ -3931,61 +4057,61 @@ function getBagBadgeHtml(bag) {
 }
 
 function renderPackingList() {
-  var container = document.getElementById('packing-list-container');
-  var progText = document.getElementById('pack-progress-text');
-  var progFill = document.getElementById('pack-fill');
   var packBanner = document.getElementById('pack-owner-banner');
   if (packBanner) {
     var pName = getMemberNameById(getActivePlayerKey());
-    packBanner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬行李清單：僅存於此裝置本機並依角色獨立分開！';
+    packBanner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬行李清單（僅存於此裝置本機，切換其他角色不會共用）';
   }
-  if (!container) return;
+  var container = document.getElementById('packing-list-container');
+  container.innerHTML = '';
 
-  var categories = JSON.parse(JSON.stringify(DEFAULT_PACKING_CATEGORIES));
-  if (customPackingItems.length > 0) {
-    categories.unshift({
+  var allCategories = DEFAULT_PACKING_CATEGORIES.slice();
+  if (customPackItems.length > 0) {
+    allCategories.unshift({
       id: 'custom',
-      title: '⭐ 個人自訂新增行李',
-      items: customPackingItems
+      title: '⭐ 個人自訂新增清單',
+      items: customPackItems
     });
   }
 
   var totalCount = 0;
   var checkedCount = 0;
-  var html = '';
 
-  for (var c = 0; c < categories.length; c++) {
-    var cat = categories[c];
-    var catChecked = 0;
-    for (var i = 0; i < cat.items.length; i++) {
+  allCategories.forEach(function(cat) {
+    var catHeader = document.createElement('div');
+    catHeader.className = 'pack-cat-title';
+    catHeader.innerHTML = '<span>' + cat.title + '</span>';
+    container.appendChild(catHeader);
+
+    cat.items.forEach(function(item) {
       totalCount++;
-      if (packingCheckedMap[cat.items[i].id]) {
-        checkedCount++;
-        catChecked++;
-      }
-    }
+      var isChecked = !!packingCheckedMap[item.id];
+      if (isChecked) checkedCount++;
 
-    html += '<div class="pack-cat-title"><span>' + cat.title + '</span><span style="font-size:12px; color:var(--text-muted);">' + catChecked + '/' + cat.items.length + '</span></div>';
+      var row = document.createElement('div');
+      row.className = 'pack-item' + (isChecked ? ' checked' : '');
+      row.onclick = function() { togglePackItem(item.id); };
 
-    for (var j = 0; j < cat.items.length; j++) {
-      var item = cat.items[j];
-      var isDone = !!packingCheckedMap[item.id];
-      html += '<div class="pack-item ' + (isDone ? 'checked' : '') + '" onclick="togglePackItem(\'' + item.id + '\')">' +
-        '<div class="pack-checkbox">' + (isDone ? '✓' : '') + '</div>' +
+      var delBtnHtml = item.isCustom
+        ? '<button class="px-btn px-btn-sm" style="padding:2px 6px; font-size:11px; margin-left:4px;" onclick="event.stopPropagation(); deleteCustomPackItem(\'' + item.id + '\')">刪</button>'
+        : '';
+
+      row.innerHTML =
+        '<div class="pack-checkbox">' + (isChecked ? '✓' : '') + '</div>' +
         '<div class="pack-text">' +
-          '<div>' + item.name + '</div>' +
+          '<strong>' + item.name + '</strong>' +
           (item.note ? '<span class="pack-note">' + item.note + '</span>' : '') +
         '</div>' +
         getBagBadgeHtml(item.bag) +
-        (cat.id === 'custom' ? '<button class="px-btn px-btn-sm" onclick="event.stopPropagation(); deleteCustomPackItem(\'' + item.id + '\')" style="padding:2px 6px; font-size:11px; background:#fee2e2; color:#b91c1c;">✕</button>' : '') +
-      '</div>';
-    }
-  }
+        delBtnHtml;
 
-  container.innerHTML = html;
+      container.appendChild(row);
+    });
+  });
+
   var pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
-  if (progText) progText.textContent = '✅ 整備進度：' + checkedCount + ' / ' + totalCount + ' 項 (' + pct + '%)';
-  if (progFill) progFill.style.width = pct + '%';
+  document.getElementById('pack-progress-text').textContent = '✅ 整備進度：' + checkedCount + ' / ' + totalCount + ' 項 (' + pct + '%)';
+  document.getElementById('pack-fill').style.width = pct + '%';
 }
 
 function togglePackItem(id) {
@@ -3997,88 +4123,59 @@ function togglePackItem(id) {
 function addCustomPackItem() {
   var nameInput = document.getElementById('custom-pack-name');
   var bagSelect = document.getElementById('custom-pack-bag');
-  var name = nameInput ? nameInput.value.trim() : '';
+  var name = nameInput.value.trim();
   if (!name) {
-    showToast('請先輸入要新增的物品名稱！');
+    showToast('請先輸入物品名稱！');
     return;
   }
-  customPackingItems.push({
-    id: 'cp_' + Date.now(),
+  customPackItems.push({
+    id: 'cust_' + Date.now(),
     name: name,
     note: '個人自訂備忘項目',
-    bag: bagSelect ? bagSelect.value : 'both'
+    bag: bagSelect.value,
+    isCustom: true
   });
   nameInput.value = '';
   saveItemsState();
   renderPackingList();
-  showToast('已加入個人行李清單！');
+  showToast('已加入行李清單！');
 }
 
 function deleteCustomPackItem(id) {
-  customPackingItems = customPackingItems.filter(function(item) { return item.id !== id; });
+  customPackItems = customPackItems.filter(function(i) { return i.id !== id; });
   delete packingCheckedMap[id];
   saveItemsState();
   renderPackingList();
-  showToast('已移除自訂項目');
 }
 
 function resetPackingChecks() {
   packingCheckedMap = {};
   saveItemsState();
   renderPackingList();
-  showToast('已重置所有行李勾選狀態');
+  showToast('已重置所有勾選狀態！');
 }
 
-function openPhotoLightbox(photoUrl, caption) {
-  var overlay = document.getElementById('photo-lightbox');
-  var img = document.getElementById('photo-lightbox-img');
-  var cap = document.getElementById('photo-lightbox-caption');
-  if (!overlay || !img || !cap) return;
-  img.src = photoUrl;
-  cap.textContent = caption;
-  overlay.classList.add('active');
-}
-
-function closePhotoLightbox() {
-  var overlay = document.getElementById('photo-lightbox');
-  if (overlay) overlay.classList.remove('active');
-}
+var currentShopFilter = 'all';
 
 function filterShop(cat, btnEl) {
   currentShopFilter = cat;
   var chips = document.querySelectorAll('#shop-cat-filter .filter-chip');
   for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
-  if (btnEl) btnEl.classList.add('active');
+  btnEl.classList.add('active');
   renderShopList(cat);
 }
 
-function toggleShopWish(id) {
-  shopWishlistMap[id] = !shopWishlistMap[id];
-  saveItemsState();
-  renderShopList(currentShopFilter);
-  showToast(shopWishlistMap[id] ? '❤️ 已加入我的必買清單！' : '已從必買清單移除');
-}
-
-function toggleShopPurchased(id) {
-  shopPurchasedMap[id] = !shopPurchasedMap[id];
-  saveItemsState();
-  renderShopList(currentShopFilter);
-  showToast(shopPurchasedMap[id] ? '✅ 已標記為購入戰利品！' : '已取消購入標記');
-}
-
-function getShopCatLabelByKey(cat) {
-  if (cat === 'snack') return '🍘 零食伴手禮';
-  if (cat === 'drug') return '💊 藥妝美妝';
-  if (cat === 'souvenir') return '🎁 紀念品雜貨';
-  if (cat === 'food') return '🍜 美食名產';
-  return '⚡ 其他好物';
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 var pendingCustomShopPhotoDataUrl = '';
-var editingCustomShopPhotoTargetId = null;
 
-function compressImageFileToDataUrl(file, maxDim, quality, callback) {
-  if (!file) return;
+function compressImageToDataUrl(file, maxDim, quality, callback) {
   var reader = new FileReader();
   reader.onload = function(e) {
     var img = new Image();
@@ -4086,7 +4183,7 @@ function compressImageFileToDataUrl(file, maxDim, quality, callback) {
       var w = img.width;
       var h = img.height;
       if (w > maxDim || h > maxDim) {
-        if (w > h) {
+        if (w >= h) {
           h = Math.round(h * (maxDim / w));
           w = maxDim;
         } else {
@@ -4099,16 +4196,16 @@ function compressImageFileToDataUrl(file, maxDim, quality, callback) {
       canvas.height = h;
       var ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, w, h);
-      var compressed = canvas.toDataURL('image/jpeg', quality);
-      callback(compressed);
+      var dataUrl = canvas.toDataURL('image/jpeg', quality);
+      callback(dataUrl);
     };
     img.onerror = function() {
-      showToast('圖片讀取失敗，請換一張試試！');
+      callback('');
     };
     img.src = e.target.result;
   };
   reader.onerror = function() {
-    showToast('檔案讀取失敗！');
+    callback('');
   };
   reader.readAsDataURL(file);
 }
@@ -4116,537 +4213,714 @@ function compressImageFileToDataUrl(file, maxDim, quality, callback) {
 function handleCustomShopPhotoSelect(inputEl) {
   if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
   var file = inputEl.files[0];
-  compressImageFileToDataUrl(file, 720, 0.78, function(dataUrl) {
+  showToast('⏳ 正在壓縮處理照片...');
+  compressImageToDataUrl(file, 720, 0.72, function(dataUrl) {
+    if (!dataUrl) {
+      showToast('⚠️ 圖片讀取失敗，請換一張試試');
+      return;
+    }
     pendingCustomShopPhotoDataUrl = dataUrl;
-    var wrap = document.getElementById('custom-shop-photo-preview-wrap');
-    var prev = document.getElementById('custom-shop-photo-preview');
-    if (prev) prev.src = dataUrl;
-    if (wrap) wrap.style.display = 'inline-flex';
-    showToast('已載入商品圖片！');
+    var previewWrap = document.getElementById('custom-shop-photo-preview');
+    var thumbImg = document.getElementById('custom-shop-photo-thumb');
+    if (thumbImg) thumbImg.src = dataUrl;
+    if (previewWrap) previewWrap.style.display = 'inline-flex';
+    showToast('✅ 商品照片已準備好！');
   });
 }
 
 function clearCustomShopPhoto() {
   pendingCustomShopPhotoDataUrl = '';
-  var inputEl = document.getElementById('custom-shop-photo-input');
-  var wrap = document.getElementById('custom-shop-photo-preview-wrap');
-  var prev = document.getElementById('custom-shop-photo-preview');
-  if (inputEl) inputEl.value = '';
-  if (prev) prev.src = '';
-  if (wrap) wrap.style.display = 'none';
-}
-
-function triggerEditCustomShopPhoto(itemId) {
-  editingCustomShopPhotoTargetId = itemId;
-  var picker = document.getElementById('edit-custom-shop-photo-input');
-  if (!picker) {
-    picker = document.createElement('input');
-    picker.type = 'file';
-    picker.id = 'edit-custom-shop-photo-input';
-    picker.accept = 'image/*';
-    picker.style.display = 'none';
-    picker.onchange = function() {
-      if (!picker.files || !picker.files[0] || !editingCustomShopPhotoTargetId) return;
-      var targetId = editingCustomShopPhotoTargetId;
-      compressImageFileToDataUrl(picker.files[0], 720, 0.78, function(dataUrl) {
-        for (var i = 0; i < customShopItems.length; i++) {
-          if (customShopItems[i].id === targetId) {
-            customShopItems[i].photoUrl = dataUrl;
-            break;
-          }
-        }
-        try {
-          saveItemsState();
-          renderShopList(currentShopFilter);
-          showToast('已更新商品圖片並存於此角色本機！');
-        } catch (err) {
-          showToast('本機儲存空間不足，請刪除部分舊圖片後再試！');
-        }
-        picker.value = '';
-      });
-    };
-    document.body.appendChild(picker);
-  }
-  picker.click();
+  var fileInp = document.getElementById('custom-shop-photo');
+  if (fileInp) fileInp.value = '';
+  var previewWrap = document.getElementById('custom-shop-photo-preview');
+  var thumbImg = document.getElementById('custom-shop-photo-thumb');
+  if (thumbImg) thumbImg.src = '';
+  if (previewWrap) previewWrap.style.display = 'none';
 }
 
 function addCustomShopItem() {
-  var nameEl = document.getElementById('custom-shop-name');
-  var catEl = document.getElementById('custom-shop-cat');
-  var storesEl = document.getElementById('custom-shop-stores');
-  var descEl = document.getElementById('custom-shop-desc');
-  var name = nameEl ? nameEl.value.trim() : '';
+  var nameInput = document.getElementById('custom-shop-name');
+  var catSelect = document.getElementById('custom-shop-cat');
+  var storesInput = document.getElementById('custom-shop-stores');
+  var descInput = document.getElementById('custom-shop-desc');
+
+  var name = nameInput.value.trim();
   if (!name) {
     showToast('請先輸入想買的商品名稱！');
     return;
   }
-  var cat = catEl ? catEl.value : 'other';
-  var stores = storesEl && storesEl.value.trim() ? storesEl.value.trim() : '日本當地商店';
-  var desc = descEl && descEl.value.trim() ? descEl.value.trim() : '個人自訂必買清單項目';
-  var newId = 'cs_' + Date.now();
-  var newItem = {
+  var cat = catSelect.value || 'other';
+  var meta = SHOP_CAT_META[cat] || SHOP_CAT_META.other;
+  var stores = storesInput.value.trim() || '大阪 / 京都當地店家';
+  var desc = descInput.value.trim() || '個人自訂必買項目';
+  var newId = 'scust_' + Date.now();
+  var photoData = pendingCustomShopPhotoDataUrl || '';
+
+  customShopItems.unshift({
     id: newId,
     cat: cat,
-    catLabel: getShopCatLabelByKey(cat),
+    catLabel: meta.label,
     name: name,
     desc: desc,
     stores: stores,
-    isCustom: true,
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="3" y="4" width="10" height="9" fill="#f59e0b"/><rect x="5" y="2" width="6" height="2" fill="#d97706"/><rect x="6" y="7" width="4" height="3" fill="#fef3c7"/></svg>'
-  };
-  if (pendingCustomShopPhotoDataUrl) {
-    newItem.photoUrl = pendingCustomShopPhotoDataUrl;
-  }
-  customShopItems.unshift(newItem);
-  // Auto-mark custom item as wished so it immediately appears in "❤️ 我的必買清單"
-  shopWishlistMap[newId] = true;
-  try {
-    saveItemsState();
-  } catch (err) {
-    customShopItems.shift();
-    delete shopWishlistMap[newId];
-    showToast('本機儲存空間已滿，無法儲存圖片！');
-    return;
-  }
-  if (nameEl) nameEl.value = '';
-  if (storesEl) storesEl.value = '';
-  if (descEl) descEl.value = '';
+    photoUrl: photoData,
+    iconSvg: meta.iconSvg,
+    isCustom: true
+  });
+
+  // 自動標記為已加入必買清單
+  wishlistMap[newId] = true;
+
+  nameInput.value = '';
+  storesInput.value = '';
+  descInput.value = '';
   clearCustomShopPhoto();
+  saveItemsState();
   renderShopList(currentShopFilter);
-  showToast('已新增並加入你的專屬必買清單！');
+  showToast('❤️ 已新增並加入個人必買清單！');
 }
 
 function deleteCustomShopItem(id) {
-  customShopItems = customShopItems.filter(function(x) { return x.id !== id; });
-  delete shopWishlistMap[id];
-  delete shopPurchasedMap[id];
+  customShopItems = customShopItems.filter(function(i) { return i.id !== id; });
+  delete wishlistMap[id];
+  delete purchasedMap[id];
   saveItemsState();
   renderShopList(currentShopFilter);
   showToast('已刪除自訂必買項目');
 }
 
 function renderShopList(filterCat) {
-  var container = document.getElementById('shop-list-container');
-  var ownerBanner = document.getElementById('shop-owner-banner');
-  if (ownerBanner) {
+  var banner = document.getElementById('shop-owner-banner');
+  if (banner) {
     var pName = getMemberNameById(getActivePlayerKey());
-    ownerBanner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬清單：此頁面的「❤️ 必買」與「✅ 已購入」紀錄僅儲存在本機並依角色獨立分開！';
+    banner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬必買清單（自訂項目、必買與已購入僅存於此裝置本機，切換其他角色不會共用）';
   }
-  if (!container) return;
+  var container = document.getElementById('shop-list-container');
+  container.innerHTML = '';
 
   var allShopItems = customShopItems.concat(SHOP_ITEMS);
+
   var list = allShopItems.filter(function(item) {
-    if (filterCat === 'wishlist') return !!shopWishlistMap[item.id];
-    if (filterCat === 'purchased') return !!shopPurchasedMap[item.id];
     if (filterCat === 'all') return true;
+    if (filterCat === 'wishlist') return !!wishlistMap[item.id];
+    if (filterCat === 'purchased') return !!purchasedMap[item.id];
     return item.cat === filterCat;
   });
 
   if (list.length === 0) {
-    var emptyMsg = '目前沒有符合條件的商品';
-    if (filterCat === 'wishlist') emptyMsg = '你的必買清單還是空的！點擊商品卡片上的「🤍 加入必買」或上方新增自訂項目吧！';
-    if (filterCat === 'purchased') emptyMsg = '尚未標記任何已購入的戰利品，買到後點擊「⬜ 標記已買」就會收錄在這裡！';
-    container.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">' + emptyMsg + '</div>';
+    var emptyMsg = filterCat === 'purchased'
+      ? '目前還沒有標記「✅ 已購入」的戰利品喔！買到後點擊按鈕即可記錄。'
+      : '目前此分類還沒有收藏項目喔！可在上方新增或點擊「❤️ 加入必買」。';
+    container.innerHTML = '<div style="text-align:center; padding: 24px 12px; color: var(--text-muted); background: var(--bg-card); border: 2px dashed var(--border-dim);">' + emptyMsg + '</div>';
     return;
   }
 
-  var html = '';
-  for (var i = 0; i < list.length; i++) {
-    var item = list[i];
-    var isWished = !!shopWishlistMap[item.id];
-    var isBought = !!shopPurchasedMap[item.id];
-    var safeName = item.name.replace(/'/g, "\\'");
-    var safePhoto = item.photoUrl ? item.photoUrl.replace(/'/g, "\\'") : '';
+  list.forEach(function(item) {
+    var isWished = !!wishlistMap[item.id];
+    var isBought = !!purchasedMap[item.id];
+    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.stores.split('/')[0].split(',')[0].trim() + ' 大阪');
+    var safeName = item.isCustom ? escapeHtml(item.name) : item.name;
+    var safeDesc = item.isCustom ? escapeHtml(item.desc) : item.desc;
+    var safeStores = item.isCustom ? escapeHtml(item.stores) : item.stores;
 
-    var imgContent = item.photoUrl
-      ? '<div class="shop-img-box" onclick="openPhotoLightbox(\'' + safePhoto + '\', \'' + safeName + '\')" title="點擊放大檢視圖片" style="cursor:pointer; position:relative; overflow:hidden; padding:0;">' +
-          '<img src="' + item.photoUrl + '" alt="' + item.name + '" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
-          '<div style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">' + item.iconSvg + '</div>' +
-          '<span style="position:absolute; bottom:0; right:0; background:rgba(43,33,24,0.82); color:#fef3c7; font-size:10px; padding:1px 3px;">🔍</span>' +
-        '</div>'
-      : '<div class="shop-img-box">' + item.iconSvg + '</div>';
+    var customBadge = item.isCustom
+      ? '<span style="font-size:11px; font-weight:bold; padding:1px 5px; background:#dbeafe; color:#1d4ed8; border:1px solid #2563eb; margin-right:4px;">⭐ 自訂</span>'
+      : '';
 
-    html += '<div class="shop-card ' + (isBought ? 'purchased' : '') + '">' +
-      imgContent +
+    var delBtnHtml = item.isCustom
+      ? '<button class="px-btn px-btn-sm" onclick="deleteCustomShopItem(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px; background:#fee2e2; color:#b91c1c;">🗑️ 刪除</button>'
+      : '';
+
+    var card = document.createElement('div');
+    card.className = 'shop-card' + (isBought ? ' purchased' : '');
+    var thumbHtml = (item.isCustom && item.photoUrl)
+      ? '<img src="' + item.photoUrl + '" alt="' + safeName + '" onclick="openPhotoLightbox(\'' + item.id + '\')" style="width:100%; height:100%; object-fit:cover; cursor:pointer;" title="點擊放大查看">'
+      : item.iconSvg;
+
+    card.innerHTML =
+      '<div class="shop-img-box">' + thumbHtml + '</div>' +
       '<div class="shop-info">' +
         '<div class="shop-header-row">' +
-          '<span class="shop-name">' + item.name + '</span>' +
-          '<span class="shop-cat-tag">' + (item.isCustom ? '⭐ 自訂 • ' : '') + item.catLabel + '</span>' +
+          '<span class="shop-name">' + customBadge + (isBought ? '【已購入】' : '') + safeName + '</span>' +
+          '<span class="shop-cat-tag">' + item.catLabel + '</span>' +
         '</div>' +
-        '<div class="shop-desc">' + item.desc + '</div>' +
-        '<div class="shop-stores">📍 <strong>推薦購買地點：</strong>' + item.stores + '</div>' +
+        '<div class="shop-desc">' + safeDesc + '</div>' +
+        '<div class="shop-stores">🏪 <strong>購買地點：</strong>' + safeStores + '</div>' +
         '<div class="shop-actions">' +
-          '<button class="wish-btn ' + (isWished ? 'wished' : '') + '" onclick="toggleShopWish(\'' + item.id + '\')">' + (isWished ? '❤️ 已列為必買' : '🤍 加入必買') + '</button>' +
-          '<button class="bought-btn ' + (isBought ? 'bought' : '') + '" onclick="toggleShopPurchased(\'' + item.id + '\')">' + (isBought ? '✅ 已購入！' : '⬜ 標記已買') + '</button>' +
-          (item.photoUrl ? '<button class="px-btn px-btn-sm" onclick="openPhotoLightbox(\'' + safePhoto + '\', \'' + safeName + '\')" style="padding:3px 7px; font-size:11px;">🖼️ 看大圖</button>' : '') +
-          (item.isCustom ? '<button class="px-btn px-btn-sm" onclick="triggerEditCustomShopPhoto(\'' + item.id + '\')" style="padding:3px 7px; font-size:11px; background:#eff6ff; color:#1d4ed8;">📷 ' + (item.photoUrl ? '換圖' : '補圖') + '</button>' : '') +
-          (item.isCustom ? '<button class="px-btn px-btn-sm" onclick="deleteCustomShopItem(\'' + item.id + '\')" style="padding:3px 7px; font-size:11px; background:#fee2e2; color:#b91c1c;">🗑️ 刪除</button>' : '') +
+          '<button class="bought-btn' + (isBought ? ' bought' : '') + '" onclick="toggleBought(\'' + item.id + '\')">' + (isBought ? '✅ 已購入 (GET!)' : '⬜ 標記已購入') + '</button>' +
+          '<button class="wish-btn' + (isWished ? ' wished' : '') + '" onclick="toggleWish(\'' + item.id + '\')">' + (isWished ? '❤️ 已加入必買' : '🤍 加入必買') + '</button>' +
+          (item.photoUrl ? '<button class="px-btn px-btn-gold px-btn-sm" onclick="openPhotoLightbox(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px;">🖼️ 看圖片</button>' : '') +
+          '<a class="px-btn px-btn-blue px-btn-sm" href="' + mapUrl + '" target="_blank" rel="noopener" style="padding: 3px 8px; font-size: 12px;">📍 搜店家</a>' +
+          delBtnHtml +
         '</div>' +
-      '</div>' +
-    '</div>';
-  }
-  container.innerHTML = html;
+      '</div>';
+    container.appendChild(card);
+  });
 }
 
-// ================= DRAGON QUEST OVERWORLD MAIN QUEST DATA & LOGIC =================
-var QUEST_FLOORS = [
+
+function openPhotoLightbox(itemId) {
+  var allShopItems = customShopItems.concat(SHOP_ITEMS);
+  var item = allShopItems.filter(function(i) { return i.id === itemId; })[0];
+  if (!item || !item.photoUrl) return;
+  document.getElementById('photo-lightbox-img').src = item.photoUrl;
+  document.getElementById('photo-lightbox-caption').textContent = item.name;
+  document.getElementById('photo-lightbox').classList.add('active');
+}
+
+function closePhotoLightbox() {
+  document.getElementById('photo-lightbox').classList.remove('active');
+  document.getElementById('photo-lightbox-img').src = '';
+}
+
+function toggleWish(id) {
+  wishlistMap[id] = !wishlistMap[id];
+  saveItemsState();
+  renderShopList(currentShopFilter);
+  showToast(wishlistMap[id] ? '❤️ 已加入我的必買清單！' : '已從必買清單移除');
+}
+
+function toggleBought(id) {
+  purchasedMap[id] = !purchasedMap[id];
+  saveItemsState();
+  renderShopList(currentShopFilter);
+  showToast(purchasedMap[id] ? '✅ 戰利品 GET！已標記為已購入' : '已取消「已購入」標記');
+}
+
+
+var currentPlayerId = null;
+
+function savePlayerId(id) {
+  currentPlayerId = id;
+  try { localStorage.setItem('osaka2027_player', id); } catch (e) {}
+  try {
+    var url = new URL(window.location);
+    url.searchParams.set('p', id);
+    window.history.replaceState({}, '', url);
+  } catch (e) {}
+}
+
+function loadSavedPlayerId() {
+  try {
+    var urlParams = new URLSearchParams(window.location.search);
+    var pParam = urlParams.get('p');
+    if (pParam && AVATAR_SVG_MAP[pParam]) return pParam;
+  } catch (e) {}
+  try {
+    var stored = localStorage.getItem('osaka2027_player');
+    if (stored && AVATAR_SVG_MAP[stored]) return stored;
+  } catch (e) {}
+  return null;
+}
+
+function selectPlayer(id) {
+  savePlayerId(id);
+  loadItemsState();
+  loadPrivateExpensesForPlayer();
+  renderPackingList();
+  renderShopList(currentShopFilter);
+  renderLobby(id);
+  renderDungeonTower();
+  initVaultFormMembers();
+  renderPublicVault();
+  renderPrivateVault();
+  document.getElementById('select-screen').style.display = 'none';
+  document.getElementById('lobby-screen').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchCharacter() {
+  currentPlayerId = null;
+  try { localStorage.removeItem('osaka2027_player'); } catch (e) {}
+  try {
+    var url = new URL(window.location);
+    url.searchParams.delete('p');
+    window.history.replaceState({}, '', url);
+  } catch (e) {}
+  document.getElementById('lobby-screen').style.display = 'none';
+  document.getElementById('select-screen').style.display = 'block';
+}
+
+function renderLobby(id) {
+  var member = PARTY_MEMBERS.filter(function(m) { return m.id === id; })[0] || PARTY_MEMBERS[0];
+  var panel = document.getElementById('player-status-panel');
+
+  panel.innerHTML =
+    '<div class="status-header">' +
+      '<div class="status-avatar-box">' + AVATAR_SVG_MAP[member.id] + '</div>' +
+      '<div class="status-info">' +
+        '<h2>' + member.name + ' <span class="lv-badge en-pixel">LV.' + (member.lv || 27) + '</span></h2>' +
+        '<div style="color: var(--accent-gold); font-weight: bold; font-size: 14px;">' + member.role + '（' + member.groupLabel + '）</div>' +
+        '<div class="hp-mp-bars">' +
+          '<div class="bar-row"><span style="color: var(--accent-green); width: 24px;">HP</span><div class="bar-track"><div class="bar-fill-hp"></div></div><span>100%</span></div>' +
+          '<div class="bar-row"><span style="color: var(--accent-blue); width: 24px;">MP</span><div class="bar-track"><div class="bar-fill-mp"></div></div><span>滿載</span></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="flight-ticket">' +
+      '<div class="flight-row"><span class="flight-label">🛫 個人去程任務</span><div class="flight-val">' + member.outbound + '</div></div>' +
+      '<div class="flight-row"><span class="flight-label">🛬 個人回程班機</span><div class="flight-val">' + member.inbound + '</div></div>' +
+    '</div>' +
+    '<div class="quest-note"><strong>🧭 集合指引：</strong>' + member.memo + '</div>';
+
+  renderGuildList('all');
+}
+
+function renderGuildList(filterGroup) {
+  var container = document.getElementById('guild-list');
+  container.innerHTML = '';
+
+  var filtered = filterGroup === 'all'
+    ? PARTY_MEMBERS
+    : PARTY_MEMBERS.filter(function(m) { return m.group === filterGroup; });
+
+  filtered.forEach(function(member) {
+    var isMe = member.id === currentPlayerId;
+    var badgeClass = 'badge-osaka';
+    if (member.group === 'tokyo') badgeClass = 'badge-tokyo';
+    if (member.group === 'kobe') badgeClass = 'badge-kobe';
+
+    var card = document.createElement('div');
+    card.className = 'guild-card' + (isMe ? ' is-me' : '');
+    card.innerHTML =
+      '<div class="guild-mini-avatar">' + AVATAR_SVG_MAP[member.id] + '</div>' +
+      '<div class="guild-details">' +
+        '<div class="guild-top">' +
+          '<span class="guild-name">' + member.name + (isMe ? ' <span style="font-size:12px; color:#d97706;">(你)</span>' : '') + '</span>' +
+          '<span class="route-badge ' + badgeClass + '">' + member.groupLabel + '</span>' +
+        '</div>' +
+        '<div class="guild-line">🛫 <strong>去程：</strong>' + member.outbound + '</div>' +
+        '<div class="guild-line">🛬 <strong>回程：</strong>' + member.inbound + '</div>' +
+        '<div class="guild-memo">💡 ' + member.memo + '</div>' +
+      '</div>';
+    container.appendChild(card);
+  });
+}
+
+function filterGuild(group, btnEl) {
+  var chips = document.querySelectorAll('.filter-chip');
+  for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+  btnEl.classList.add('active');
+  renderGuildList(group);
+}
+
+var currentRate = 0.205;
+
+function loadCachedRate() {
+  try {
+    var cached = localStorage.getItem('osaka2027_jpy_rate');
+    var cachedTime = localStorage.getItem('osaka2027_jpy_rate_time');
+    if (cached) {
+      currentRate = parseFloat(cached);
+      document.getElementById('rate-input').value = currentRate.toFixed(4);
+      document.getElementById('rate-info-text').textContent = '📦 離線快取匯率：1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD (' + (cachedTime || '') + ')';
+      return;
+    }
+  } catch (e) {}
+  document.getElementById('rate-input').value = currentRate.toFixed(4);
+}
+
+function fetchLiveRate(manualTrigger) {
+  var statusEl = document.getElementById('rate-info-text');
+  if (manualTrigger) statusEl.textContent = '⏳ 同步最新匯率中...';
+
+  fetch('https://open.er-api.com/v6/latest/JPY')
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data && data.rates && data.rates.TWD) {
+        currentRate = data.rates.TWD;
+        document.getElementById('rate-input').value = currentRate.toFixed(4);
+        var settleRateEl = document.getElementById('settle-rate-input');
+        if (settleRateEl) settleRateEl.value = currentRate.toFixed(4);
+        var nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+        statusEl.textContent = '🟢 即時匯率：1 JPY = ' + currentRate.toFixed(4) + ' TWD (' + nowStr + ' 更新)';
+        try {
+          localStorage.setItem('osaka2027_jpy_rate', currentRate.toString());
+          localStorage.setItem('osaka2027_jpy_rate_time', nowStr);
+        } catch (e) {}
+        convertFromJpy();
+        if (manualTrigger) showToast('已更新最新即時匯率！');
+      }
+    })
+    .catch(function() {
+      statusEl.textContent = '🟡 離線備援匯率：1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD';
+    });
+}
+
+function setJpy(amount) {
+  document.getElementById('jpy-input').value = amount;
+  convertFromJpy();
+}
+
+function convertFromJpy() {
+  var jpy = parseFloat(document.getElementById('jpy-input').value);
+  var rate = parseFloat(document.getElementById('rate-input').value) || currentRate;
+  document.getElementById('twd-input').value = !isNaN(jpy) ? Math.round(jpy * rate) : '';
+}
+
+function convertFromTwd() {
+  var twd = parseFloat(document.getElementById('twd-input').value);
+  var rate = parseFloat(document.getElementById('rate-input').value) || currentRate;
+  document.getElementById('jpy-input').value = (!isNaN(twd) && rate > 0) ? Math.round(twd / rate) : '';
+}
+
+function onRateManualChange() {
+  var rate = parseFloat(document.getElementById('rate-input').value);
+  if (!isNaN(rate) && rate > 0) {
+    currentRate = rate;
+    convertFromJpy();
+  }
+}
+
+function renderPhrases() {
+  var list = document.getElementById('phrase-list');
+  list.innerHTML = '';
+  JP_PHRASES.forEach(function(item) {
+    var card = document.createElement('div');
+    card.className = 'phrase-card';
+    card.onclick = function() { openFlashcard(item); };
+    card.innerHTML =
+      '<div style="flex:1; min-width:0;">' +
+        '<div class="phrase-zh">' + item.zh + '</div>' +
+        '<div class="phrase-jp">' + item.jp + '</div>' +
+        '<div class="phrase-romaji">' + item.romaji + '</div>' +
+      '</div>' +
+      '<span class="phrase-expand-tag">🔍 全螢幕放大</span>';
+    list.appendChild(card);
+  });
+}
+
+function openFlashcard(item) {
+  document.getElementById('fc-jp').textContent = item.jp;
+  document.getElementById('fc-zh').textContent = item.zh;
+  document.getElementById('fc-romaji').textContent = item.romaji;
+  document.getElementById('flashcard-overlay').classList.add('active');
+}
+
+function closeFlashcard() {
+  document.getElementById('flashcard-overlay').classList.remove('active');
+}
+
+function translateCustomText() {
+  var text = document.getElementById('custom-zh-input').value.trim();
+  var encoded = encodeURIComponent(text || '');
+  window.open('https://translate.google.com/?sl=zh-TW&tl=ja&text=' + encoded + '&op=translate', '_blank', 'noopener');
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+  if (id === 'vault-modal') {
+    syncPublicExpenses(false);
+  }
+}
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+function openWip(featureName) {
+  document.getElementById('wip-title').textContent = '🚧 ' + featureName;
+  openModal('wip-modal');
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { showToast('已複製到剪貼簿！'); }).catch(function() { fallbackCopy(text); });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast('已複製到剪貼簿！');
+}
+
+function showToast(msg) {
+  var toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(function() { toast.classList.remove('show'); }, 2000);
+}
+
+
+// ================= MAIN QUEST: DRAGON QUEST WORLD MAP DATA =================
+var DUNGEON_FLOORS = [
   {
-    day: 1,
-    date: '02/18 (四)',
-    mapName: '難波・道頓堀',
+    floor: '1F',
+    shortLabel: 'DAY 1 集結',
     x: 22.8,
-    y: 11.9,
-    landmark: 'castle',
-    title: 'STAGE 1｜啟程之鎮：大阪基地會合＆道頓堀',
-    area: '關西機場 / 東京 / 神戶 ➔ 天下茶屋基地 ➔ 難波・心齋橋',
-    nodes: [
-      { time: '午後', name: '天下茶屋「大阪柚子·家」全員會合', note: '直飛大阪團(3人)、東京團(2人)、神戶團(2人)陸續抵達基地放行李' },
-      { time: '傍晚', name: '難波・道頓堀固力果跑跑人＆心齋橋筋', note: '全團首次合體拍照打卡、順便採買藥妝與冬季保暖小物' },
-      { time: '晚餐', name: '大阪燒 / 章魚燒 / 串炸巡禮', note: '體驗道地大阪庶民美食（美津の大阪燒、達摩串炸）' }
+    y: 12.0,
+    isBoss: false,
+    dayLabel: 'DAY 1 • 02/18 (四) • 起點',
+    title: '🛡️ 基地大廳：三路勇者大集結',
+    theme: '大阪直飛團 / 東京先行團 / 神戶先行團 基地會合！',
+    iconSvg: '<svg class="pixel-svg" width="28" height="28" viewBox="0 0 16 16"><rect x="2" y="6" width="12" height="9" fill="#cbd5e1"/><rect x="2" y="4" width="2" height="2" fill="#cbd5e1"/><rect x="7" y="2" width="2" height="4" fill="#cbd5e1"/><rect x="12" y="4" width="2" height="2" fill="#cbd5e1"/><polygon points="1,4 3,1 5,4" fill="#2563eb"/><polygon points="6,2 8,0 10,2" fill="#dc2626"/><polygon points="11,4 13,1 15,4" fill="#2563eb"/><rect x="6" y="10" width="4" height="5" fill="#78350f"/></svg>',
+    events: [
+      { step: '01', name: '抵達關西機場 (KIX)', note: '關西冒險團集結!前往天下茶屋!!!', mapQuery: '關西國際機場' },
+      { step: '02', name: 'Airbnb 基地集合', note: '全員 7 人於「大阪柚子·家（天下茶屋3丁目19-4）」會合放行李', mapQuery: '3-chome-19-4 Tengachaya, Nishinari Ward, Osaka' },
+      { step: '03', name: '心齋橋（集結吃晚餐）', note: '慶祝全團成功會合！道頓堀 / 心齋橋首頓大阪晚餐', mapQuery: '心齋橋 大阪' }
     ]
   },
   {
-    day: 2,
-    date: '02/19 (五)',
-    mapName: '環球影城USJ',
+    floor: '2F',
+    shortLabel: 'DAY 2 環球',
     x: 75.5,
-    y: 11.9,
-    landmark: 'arena',
-    title: 'STAGE 2｜夢幻競技場：日本環球影城 USJ',
-    area: '天下茶屋 ➔ 西九條 ➔ 環球影城站',
-    nodes: [
-      { time: '07:30', name: '提早抵達 USJ 園區大門排隊', note: '預先綁定 USJ App 與整理券，衝刺超級任天堂世界™' },
-      { time: '上午', name: '超級任天堂世界™ & 咚奇剛國度', note: '瑪利歐賽車、耀西冒險、礦車瘋狂冒險體驗' },
-      { time: '下午', name: '哈利波特魔法世界™ & 好萊塢美夢乘車遊', note: '禁忌之旅、奶油啤酒乾杯、侏羅紀公園飛天翼龍' },
-      { time: '夜晚', name: '環球影城夜間遊行＆園區紀念品掃貨', note: '買齊瑪利歐爆米花桶與限定頭飾' }
+    y: 20.5,
+    isBoss: false,
+    dayLabel: 'DAY 2 • 02/19 (五)',
+    title: '⭐ 奇幻遊樂競技場：環球影城全天戰',
+    theme: '超級任天堂世界・哈利波特魔法世界全天制霸',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6" fill="#facc15"/><rect x="6" y="6" width="1" height="2" fill="#111827"/><rect x="9" y="6" width="1" height="2" fill="#111827"/></svg>',
+    events: [
+      { step: '01', name: '日本環球影城 (USJ)', note: '全天挑戰！記得提前抽瑪利歐園區整理券、買星星爆米花桶', mapQuery: '日本環球影城' }
     ]
   },
   {
-    day: 3,
-    date: '02/20 (六)',
-    mapName: '勝尾寺・梅田',
+    floor: '3F',
+    shortLabel: 'DAY 3 勝尾寺',
     x: 30.0,
-    y: 27.6,
-    landmark: 'temple',
-    title: 'STAGE 3｜達摩山神殿：勝尾寺＆梅田夜景',
-    area: '箕面勝尾寺 ➔ 梅田藍天大廈 / HEP FIVE',
-    nodes: [
-      { time: '上午', name: '勝尾寺（滿山遍野勝利達摩神殿）', note: '祈求事業與財運大吉，尋找藏在石牆與角落的可愛小達摩' },
-      { time: '午餐', name: '箕面・梅田百貨美食街午餐', note: '返回大阪市區享用燒肉或漢堡排大餐' },
-      { time: '下午', name: '梅田商圈購物（LUCUA / Grand Front / 阪神百貨）', note: '採購阪神梅田限定烤布蕾塔、3Coins 與無印良品' },
-      { time: '夜晚', name: '梅田藍天大廈空中庭園展望台', note: '360度俯瞰關西百萬級璀璨夜景' }
+    y: 39.5,
+    isBoss: false,
+    dayLabel: 'DAY 3 • 02/20 (六)',
+    title: '🎎 勝運達摩神殿與星夜歌舞廳',
+    theme: '勝尾寺祈求必勝達摩 → 梅田百貨掃貨 → 夜晚華麗歌舞秀',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#dc2626"/><rect x="5" y="4" width="6" height="4" fill="#fed7aa"/><rect x="5" y="5" width="2" height="2" fill="#111827"/><rect x="9" y="5" width="2" height="2" fill="#111827"/><rect x="6" y="10" width="4" height="2" fill="#facc15"/></svg>',
+    events: [
+      { step: '01', name: '勝尾寺', note: '滿山遍野超萌勝利達摩不倒翁，求達摩籤詩與御守', mapQuery: '勝尾寺 箕面' },
+      { step: '02', name: '梅田 Shopping', note: '阪急百貨、LUCUA、GRAND FRONT OSAKA 精品與伴手禮', mapQuery: '梅田 大阪' },
+      { step: '03', name: '大阪 Burlesque Osaka', note: '夜晚華麗歌舞表演秀體驗（記得提前確認預約場次！）', mapQuery: 'Burlesque Osaka' }
     ]
   },
   {
-    day: 4,
-    date: '02/21 (日)',
-    mapName: '京都・清水寺',
-    x: 68.9,
-    y: 47.6,
-    landmark: 'shrine',
-    title: 'STAGE 4｜千年古都結界：伏見稻荷＆清水寺',
-    area: '京阪電車直達京都 ➔ 伏見稻荷 ➔ 清水寺・祇園',
-    nodes: [
-      { time: '上午', name: '伏見稻荷大社・千本鳥居', note: '穿越朱紅色千本鳥居隧道，體驗神秘古都結界' },
-      { time: '午餐', name: '清水坂・二年坂 / 三年坂散策午餐', note: '湯豆腐料理、抹茶甜點、京都限定伴手禮' },
-      { time: '下午', name: '清水寺（清水舞台）＆八坂神社', note: '遠眺京都市景、沿花見小路漫步至祇園' },
-      { time: '傍晚', name: '鴨川散步＆搭乘京阪特急返回大阪基地', note: '不換宿輕鬆搭車回天下茶屋休息' }
+    floor: '4F',
+    shortLabel: 'DAY 4 心齋橋',
+    x: 68.8,
+    y: 56.5,
+    isBoss: false,
+    dayLabel: 'DAY 4 • 02/21 (日)',
+    title: '🛍️ 黃金商業街與海鮮寶庫',
+    theme: '黑門＆木津市場大啖海鮮 → 難波、心齋橋、橘子街掃貨',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><rect x="3" y="5" width="10" height="8" fill="#f59e0b"/><rect x="5" y="3" width="6" height="2" fill="#78350f"/><rect x="6" y="7" width="4" height="3" fill="#fef08a"/></svg>',
+    events: [
+      { step: '01', name: '黑門市場', note: '大阪人的廚房：現烤和牛、干貝、海膽與生魚片', mapQuery: '黑門市場 大阪' },
+      { step: '02', name: '木津市場', note: '在地批發市場挖寶、新鮮水產與超值食堂', mapQuery: '大阪木津卸売市場' },
+      { step: '03', name: '難波', note: '難波商圈、高島屋與千日前道具屋筋逛街', mapQuery: '難波 大阪' },
+      { step: '04', name: '心齋橋', note: '藥妝店大採購、固力果跑跑人看板合照', mapQuery: '心齋橋 大阪' },
+      { step: '05', name: '橘子街 (Orange Street)', note: '堀江潮牌服飾、選物店與質感咖啡廳巡禮', mapQuery: '南堀江 オレンジストリート' }
     ]
   },
   {
-    day: 5,
-    date: '02/22 (一)',
-    mapName: '嵐山・錦市場',
-    x: 68.9,
-    y: 65.5,
-    landmark: 'village',
-    title: 'STAGE 5｜竹林秘境之村：嵐山＆錦市場',
-    area: '阪急電車 ➔ 嵐山渡月橋・竹林小徑 ➔ 河原町錦市場',
-    nodes: [
-      { time: '上午', name: '嵐山渡月橋＆竹林小徑・野宮神社', note: '漫步翠綠竹林步道，搭乘嵐山小火車或欣賞保津川峽谷' },
-      { time: '午餐', name: '嵐山大街美食（% Arabica 咖啡 / 鯛匠 HANANA）', note: '河畔咖啡打卡與現烤仙貝、抹茶冰淇淋' },
-      { time: '下午', name: '錦市場「京都的廚房」＆新京極商店街', note: '現烤玉子燒、生魚片串、豆乳甜甜圈掃街' },
-      { time: '晚餐', name: '四條河原町 / 先斗町居酒屋晚餐', note: '古色古香木屋町小巷享用京風料理' }
-    ]
-  },
-  {
-    day: 6,
-    date: '02/23 (二)',
-    mapName: '木津・黑門市場',
+    floor: '5F',
+    shortLabel: 'DAY 5 京都',
     x: 25.5,
-    y: 85.9,
-    landmark: 'market',
-    title: 'STAGE 6｜黃金市集：木津市場・黑門・通天閣',
-    area: '木津卸賣市場 ➔ 黑門市場 ➔ 新世界通天閣 ➔ 最後採買',
-    nodes: [
-      { time: '07:30', name: '木津卸賣市場（在地人海鮮朝食）', note: '大啖超新鮮海鮮丼、現切黑鮪魚生魚片與海膽' },
-      { time: '上午', name: '黑門市場＆日本橋動漫電器街', note: '現烤和牛串、草莓大福，順逛公仔模型與扭蛋聖地' },
-      { time: '下午', name: '新世界・通天閣＆阿倍野 HARUKAS', note: '復古昭和風街區拍照，體驗通天閣溜滑梯' },
-      { time: '夜晚', name: '唐吉訶德 Donki 終極免稅補貨＆打包行李', note: '把所有戰利品裝箱秤重，準備迎戰最終日！' }
+    y: 75.5,
+    isBoss: false,
+    dayLabel: 'DAY 5 • 02/22 (一)',
+    title: '⛩️ 朱紅千鳥居古都：京都巡禮',
+    theme: '錦市場美食補給 → 伏見稻荷大社 → 清水寺二三年坂',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="2" fill="#dc2626"/><rect x="3" y="6" width="10" height="1" fill="#dc2626"/><rect x="4" y="5" width="2" height="9" fill="#b91c1c"/><rect x="10" y="5" width="2" height="9" fill="#b91c1c"/></svg>',
+    events: [
+      { step: '01', name: '京都錦市場', note: '「京都的廚房」邊走邊吃玉子燒、海鮮串與抹茶甜點', mapQuery: '錦市場 京都' },
+      { step: '02', name: '伏見稻荷大社', note: '震撼千本鳥居長廊打卡、狐狸繪馬祈福', mapQuery: '伏見稻荷大社' },
+      { step: '03', name: '清水寺', note: '懸空清水舞台遠眺京都市景、音羽之瀧祈願', mapQuery: '清水寺 京都' },
+      { step: '04', name: '二年坂', note: '古色古香石板坡道、特色町家伴手禮小店', mapQuery: '二年坂 京都' },
+      { step: '05', name: '三年坂（產寧坂）', note: '京都最具代表性傳統建築街道散步', mapQuery: '三年坂 京都' }
     ]
   },
   {
-    day: 7,
-    date: '02/24 (三)',
-    mapName: '關西機場凱旋',
-    x: 76.4,
-    y: 88.5,
-    landmark: 'demoncastle',
+    floor: '6F',
+    shortLabel: 'DAY 6 通天閣',
+    x: 52.0,
+    y: 86.0,
+    isBoss: false,
+    dayLabel: 'DAY 6 • 02/23 (二)',
+    title: '🗼 雲端瞭望塔：通天閣與四天王寺',
+    theme: '天王寺歷史古剎巡禮・新世界炸串補充體力',
+    iconSvg: '<svg class="pixel-svg" width="26" height="26" viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="3" fill="#dc2626"/><rect x="5" y="4" width="6" height="4" fill="#2563eb"/><rect x="4" y="8" width="8" height="6" fill="#94a3b8"/><rect x="6" y="10" width="4" height="4" fill="#fef08a"/></svg>',
+    events: [
+      { step: '01', name: '通天閣', note: '新世界地標展望台、體驗巨大溜滑梯與比利肯福神', mapQuery: '通天閣 大阪' },
+      { step: '02', name: '四天王寺', note: '日本最古老官寺之一，漫步中心伽藍與庭園', mapQuery: '四天王寺 大阪' }
+    ]
+  },
+  {
+    floor: '7F',
+    shortLabel: 'DAY 7 火龍BOSS',
+    x: 66.5,
+    y: 89.5,
     isBoss: true,
-    title: 'FINAL STAGE｜最終魔王城：關西業火巨龍＆凱旋歸國',
-    area: '天下茶屋基地退房 ➔ 南海電鐵特急 Rapi:t ➔ 關西機場 KIX',
-    nodes: [
-      { time: '09:30', name: '天下茶屋基地總整理＆退房檢查', note: '確認護照、行動電源（務必隨身手提）、戰利品全數帶齊' },
-      { time: '10:30', name: '南海電鐵直達關西機場第一航廈', note: '天下茶屋站上車直達 KIX，免轉車超順暢' },
-      { time: '11:30', name: '星宇航空櫃台托運行李＆機場免稅店最後衝刺', note: '買齊 ROYCE 生巧克力、白色戀人、東京香蕉' },
-      { time: '14:00', name: '⚔️ 討伐關西業火巨龍！搭乘 JX823 凱旋飛返桃園', note: '全團 7 人同班機順利凱旋歸國（預計 16:15 抵達 TPE）！' }
+    dayLabel: 'DAY 7 • 02/24 (三) • BOSS 關卡',
+    title: '🐉 終點龍王巢穴：決戰火龍＆凱旋歸國',
+    theme: '討伐最終火龍 BOSS → 南海電鐵直達關西機場滿載歸國！',
+    iconSvg: '<svg class="pixel-svg" width="28" height="28" viewBox="0 0 16 16"><rect x="2" y="6" width="12" height="9" fill="#4c1d95"/><polygon points="1,6 3,1 5,6" fill="#dc2626"/><polygon points="6,5 8,0 10,5" fill="#dc2626"/><polygon points="11,6 13,1 15,6" fill="#dc2626"/><rect x="5" y="7" width="2" height="2" fill="#facc15"/><rect x="9" y="7" width="2" height="2" fill="#facc15"/><rect x="6" y="11" width="4" height="4" fill="#ef4444"/></svg>',
+    events: [
+      { step: 'BOSS', name: '回家 - 關西國際機場 (KIX)', note: '成功打敗關西火龍！整理戰利品、檢查護照與免稅品，搭乘星宇 JX823 (14:00) 凱旋返回台灣！', mapQuery: '關西國際機場' }
     ]
   }
 ];
 
-var questClearedMap = {};
-var selectedQuestDay = 1;
-var bossDefeated = false;
+var dungeonClearedMap = {};
+var selectedMapFloorId = '1F';
 
-function getDqLandmarkSvg(type, isCleared, isSelected) {
-  var roof = isCleared ? '#16a34a' : (isSelected ? '#facc15' : '#ef4444');
-  var wall = '#fefce8';
-  if (type === 'castle') {
-    return '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16">' +
-      '<rect x="2" y="3" width="2" height="3" fill="#94a3b8"/><rect x="7" y="2" width="2" height="4" fill="#94a3b8"/><rect x="12" y="3" width="2" height="3" fill="#94a3b8"/>' +
-      '<polygon points="1,3 3,1 5,3" fill="' + roof + '"/><polygon points="6,2 8,0 10,2" fill="' + roof + '"/><polygon points="11,3 13,1 15,3" fill="' + roof + '"/>' +
-      '<rect x="2" y="6" width="12" height="8" fill="#cbd5e1"/><rect x="6" y="10" width="4" height="4" fill="#451a03"/>' +
-      '</svg>';
-  }
-  if (type === 'arena') {
-    return '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16">' +
-      '<ellipse cx="8" cy="10" rx="7" ry="4" fill="#fde68a" stroke="#78350f" stroke-width="1"/>' +
-      '<ellipse cx="8" cy="8" rx="6" ry="3" fill="#38bdf8" stroke="#1d4ed8" stroke-width="1"/>' +
-      '<rect x="7" y="2" width="2" height="5" fill="#ffffff"/><polygon points="9,2 14,3.5 9,5" fill="' + roof + '"/>' +
-      '</svg>';
-  }
-  if (type === 'temple') {
-    return '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16">' +
-      '<polygon points="8,1 2,5 14,5" fill="' + roof + '"/><rect x="4" y="5" width="8" height="2" fill="' + wall + '"/>' +
-      '<polygon points="8,6 1,10 15,10" fill="' + roof + '"/><rect x="3" y="10" width="10" height="4" fill="' + wall + '"/>' +
-      '<rect x="7" y="11" width="2" height="3" fill="#78350f"/>' +
-      '</svg>';
-  }
-  if (type === 'shrine') {
-    return '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16">' +
-      '<rect x="1" y="3" width="14" height="2" fill="#dc2626"/><rect x="3" y="6" width="10" height="1.5" fill="#dc2626"/>' +
-      '<rect x="4" y="5" width="2" height="9" fill="#b91c1c"/><rect x="10" y="5" width="2" height="9" fill="#b91c1c"/>' +
-      '<rect x="7" y="3" width="2" height="2" fill="#facc15"/>' +
-      '</svg>';
-  }
-  if (type === 'village') {
-    return '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16">' +
-      '<polygon points="5,3 1,7 9,7" fill="' + roof + '"/><rect x="2" y="7" width="6" height="6" fill="' + wall + '"/><rect x="4" y="9" width="2" height="4" fill="#78350f"/>' +
-      '<polygon points="11,5 7,9 15,9" fill="#f97316"/><rect x="8" y="9" width="6" height="5" fill="#fef3c7"/><rect x="10" y="11" width="2" height="3" fill="#78350f"/>' +
-      '</svg>';
-  }
-  if (type === 'market') {
-    return '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16">' +
-      '<rect x="2" y="4" width="12" height="3" fill="#dc2626"/><rect x="4" y="4" width="2" height="3" fill="#ffffff"/><rect x="8" y="4" width="2" height="3" fill="#ffffff"/><rect x="12" y="4" width="2" height="3" fill="#ffffff"/>' +
-      '<rect x="3" y="7" width="10" height="7" fill="#fde68a"/><rect x="5" y="9" width="6" height="3" fill="#f97316"/>' +
-      '</svg>';
-  }
-  // Demon Castle / Final Boss Airport
-  return '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16">' +
-    '<polygon points="2,6 4,1 6,6" fill="#dc2626"/><polygon points="6,5 8,0 10,5" fill="#facc15"/><polygon points="10,6 12,1 14,6" fill="#dc2626"/>' +
-    '<rect x="2" y="6" width="12" height="8" fill="#312e81"/><rect x="6" y="10" width="4" height="4" fill="#ef4444"/>' +
-    '</svg>';
-}
-
-function getHeroWalkerSvg(playerId) {
-  var raw = AVATAR_SVG_MAP[playerId] || AVATAR_SVG_MAP.junyan;
-  return raw.replace('width="56" height="77"', 'width="46" height="63"');
-}
-
-function loadQuestState() {
+function loadDungeonState() {
   try {
-    var saved = localStorage.getItem('kansai2027_quest_cleared');
-    if (saved) questClearedMap = JSON.parse(saved) || {};
+    var saved = localStorage.getItem('kansai2027_castle_cleared');
+    if (saved) dungeonClearedMap = JSON.parse(saved) || {};
   } catch (e) {}
+  selectedMapFloorId = getActiveQuestFloorId();
+}
+
+function saveDungeonState() {
   try {
-    bossDefeated = (localStorage.getItem('kansai2027_boss_defeated') === 'true');
+    localStorage.setItem('kansai2027_castle_cleared', JSON.stringify(dungeonClearedMap));
   } catch (e) {}
-
-  var nextUnfinished = 1;
-  for (var i = 0; i < QUEST_FLOORS.length; i++) {
-    if (!questClearedMap[QUEST_FLOORS[i].day]) {
-      nextUnfinished = QUEST_FLOORS[i].day;
-      break;
-    }
-    if (i === QUEST_FLOORS.length - 1) nextUnfinished = 7;
-  }
-  selectedQuestDay = nextUnfinished;
 }
 
-function saveQuestState() {
-  try { localStorage.setItem('kansai2027_quest_cleared', JSON.stringify(questClearedMap)); } catch (e) {}
-  try { localStorage.setItem('kansai2027_boss_defeated', bossDefeated ? 'true' : 'false'); } catch (e) {}
-}
-
-function getCurrentHeroFrontierDay() {
-  for (var i = 0; i < QUEST_FLOORS.length; i++) {
-    if (!questClearedMap[QUEST_FLOORS[i].day]) return QUEST_FLOORS[i].day;
-  }
-  return 7;
-}
-
-function updateWalkerPosition(targetDay, animateWalk) {
-  var walker = document.getElementById('map-walker-token');
-  if (!walker) return;
-  var targetNode = QUEST_FLOORS[0];
-  for (var i = 0; i < QUEST_FLOORS.length; i++) {
-    if (QUEST_FLOORS[i].day === targetDay) {
-      targetNode = QUEST_FLOORS[i];
-      break;
+function getActiveQuestFloorId() {
+  for (var i = 0; i < DUNGEON_FLOORS.length; i++) {
+    if (!dungeonClearedMap[DUNGEON_FLOORS[i].floor]) {
+      return DUNGEON_FLOORS[i].floor;
     }
   }
-  var pid = loadPlayerId() || 'junyan';
-  var member = getMemberById(pid);
-  var allCleared = !!questClearedMap[7];
-  var labelText = allCleared ? '🏆 勇者制霸！' : ('🚩 ' + member.name + '隊');
-
-  walker.innerHTML =
-    '<div class="walker-speech">' + labelText + '</div>' +
-    '<div class="walker-sprite-wrap ' + (animateWalk ? 'walker-walking' : '') + '">' + getHeroWalkerSvg(pid) + '</div>';
-
-  // Keep Stage 1 hero head and bubble completely inside the top map frame
-  if (targetNode.y < 18) {
-    walker.classList.add('near-top');
-  } else {
-    walker.classList.remove('near-top');
-  }
-
-  walker.style.left = targetNode.x + '%';
-  walker.style.top = targetNode.y + '%';
-
-  if (animateWalk) {
-    setTimeout(function() {
-      var wrap = walker.querySelector('.walker-sprite-wrap');
-      if (wrap) wrap.classList.remove('walker-walking');
-    }, 850);
-  }
+  return '7F';
 }
 
-function updateDragonBossVisual() {
-  var dragonEl = document.getElementById('dq-boss-dragon');
-  var tagEl = document.getElementById('dq-boss-tag');
-  if (!dragonEl || !tagEl) return;
-  if (bossDefeated || questClearedMap[7]) {
-    dragonEl.classList.add('defeated');
-    tagEl.textContent = '💀 巨龍已討伐';
+function selectMapNode(floorId) {
+  selectedMapFloorId = floorId;
+  renderDungeonTower();
+}
+
+function toggleFloorCleared(floorId) {
+  var wasCleared = !!dungeonClearedMap[floorId];
+  dungeonClearedMap[floorId] = !wasCleared;
+  saveDungeonState();
+
+  var nextActive = getActiveQuestFloorId();
+  if (!wasCleared) {
+    selectedMapFloorId = nextActive;
   } else {
-    dragonEl.classList.remove('defeated');
-    tagEl.textContent = '🔥 FINAL BOSS';
+    selectedMapFloorId = floorId;
+  }
+
+  renderDungeonTower();
+
+  if (floorId === '7F' && dungeonClearedMap[floorId]) {
+    playBossVictoryAnimation();
+  } else if (!wasCleared) {
+    showToast('🚶 完成 ' + floorId + '！勇者小人已前進至 ' + nextActive + '！');
+  } else {
+    showToast('已取消 ' + floorId + ' 通關標記');
   }
 }
 
 function renderDungeonTower() {
-  var layer = document.getElementById('map-nodes-layer');
-  if (!layer) return;
+  var nodesLayer = document.getElementById('map-nodes-layer');
+  var walkerEl = document.getElementById('map-walker-token');
+  var detailPanel = document.getElementById('map-detail-panel');
+  if (!nodesLayer || !walkerEl || !detailPanel) return;
 
-  var frontierDay = getCurrentHeroFrontierDay();
-  var html = '';
+  var activeFloorId = getActiveQuestFloorId();
+  var activeFloorObj = DUNGEON_FLOORS.filter(function(f) { return f.floor === activeFloorId; })[0] || DUNGEON_FLOORS[0];
+  var selectedObj = DUNGEON_FLOORS.filter(function(f) { return f.floor === selectedMapFloorId; })[0] || activeFloorObj;
 
-  for (var i = 0; i < QUEST_FLOORS.length; i++) {
-    var f = QUEST_FLOORS[i];
-    var isCleared = !!questClearedMap[f.day];
-    var isSelected = (f.day === selectedQuestDay);
-    var isActive = (f.day === frontierDay && !isCleared);
+  nodesLayer.innerHTML = DUNGEON_FLOORS.map(function(f) {
+    var isCleared = !!dungeonClearedMap[f.floor];
+    var isActive = (!isCleared && f.floor === activeFloorId);
+    var isSelected = (f.floor === selectedObj.floor);
 
-    var cls = 'map-node-pin';
-    if (isCleared) cls += ' cleared';
-    if (isSelected) cls += ' selected';
-    if (isActive) cls += ' active-node';
-    if (f.isBoss) cls += ' boss-node';
+    var cls = 'map-node-pin' +
+      (isCleared ? ' cleared' : '') +
+      (isActive ? ' active-node' : '') +
+      (f.isBoss ? ' boss-node' : '') +
+      (isSelected ? ' selected' : '');
 
-    html += '<div class="' + cls + '" style="left:' + f.x + '%; top:' + f.y + '%;" onclick="selectQuestFloor(' + f.day + ', true)">' +
+    return '<div class="' + cls + '" style="left:' + f.x + '%; top:' + f.y + '%;" onclick="selectMapNode(\'' + f.floor + '\')">' +
       '<div class="map-node-medallion">' +
-        getDqLandmarkSvg(f.landmark, isCleared, isSelected) +
+        f.iconSvg +
         (isCleared ? '<span class="map-node-check">✓</span>' : '') +
       '</div>' +
-      '<div class="map-node-label">D' + f.day + ' ' + f.mapName + '</div>' +
+      '<div class="map-node-label">' + f.shortLabel + '</div>' +
     '</div>';
-  }
+  }).join('');
 
-  layer.innerHTML = html;
-  updateDragonBossVisual();
-  updateWalkerPosition(selectedQuestDay, false);
-  renderSelectedQuestDetail();
-}
+  var pid = currentPlayerId || 'junyan';
+  var memberObj = PARTY_MEMBERS.filter(function(m) { return m.id === pid; })[0] || PARTY_MEMBERS[0];
+  var allCleared = !!dungeonClearedMap['7F'];
+  var walkerLabel = allCleared ? '👑 ' + memberObj.name + ' 全破!' : '🚩 ' + memberObj.name + ' 在這';
 
-function selectQuestFloor(day, shouldWalkHero) {
-  selectedQuestDay = day;
-  renderDungeonTower();
-  if (shouldWalkHero) {
-    updateWalkerPosition(day, true);
-  }
-}
+  // Keep Stage 1 / Stage 2 hero sprite & speech bubble inside the map boundary on mobile
+  var isNearTop = activeFloorObj.y <= 22;
+  walkerEl.classList.toggle('near-top', isNearTop);
+  walkerEl.style.left = activeFloorObj.x + '%';
+  walkerEl.style.top = (isNearTop ? (activeFloorObj.y - 1.5) : (activeFloorObj.y - 3.5)) + '%';
+  walkerEl.innerHTML =
+    '<div class="walker-speech">' + walkerLabel + '</div>' +
+    '<div class="walker-sprite-wrap walker-walking">' + AVATAR_SVG_MAP[pid] + '</div>';
 
-function renderSelectedQuestDetail() {
-  var panel = document.getElementById('map-detail-panel');
-  if (!panel) return;
-
-  var floor = QUEST_FLOORS[0];
-  for (var i = 0; i < QUEST_FLOORS.length; i++) {
-    if (QUEST_FLOORS[i].day === selectedQuestDay) {
-      floor = QUEST_FLOORS[i];
-      break;
+  var mapDragonEl = document.getElementById('dq-boss-dragon');
+  var mapDragonTag = document.getElementById('dq-boss-tag');
+  if (mapDragonEl && mapDragonTag) {
+    if (allCleared) {
+      mapDragonEl.classList.add('defeated');
+      mapDragonTag.textContent = '💀 DEFEATED';
+    } else {
+      mapDragonEl.classList.remove('defeated');
+      mapDragonTag.textContent = '🔥 FINAL BOSS';
     }
   }
 
-  var isCleared = !!questClearedMap[floor.day];
-  var frontierDay = getCurrentHeroFrontierDay();
+  var selCleared = !!dungeonClearedMap[selectedObj.floor];
+  var selActive = (!selCleared && selectedObj.floor === activeFloorId);
+
   var pillHtml = '';
-  if (isCleared) {
-    pillHtml = '<span class="floor-status-pill pill-clear">✅ CLEARED 已通關</span>';
-  } else if (floor.isBoss) {
-    pillHtml = '<span class="floor-status-pill pill-boss">🐉 FINAL BOSS 魔王關</span>';
-  } else if (floor.day === frontierDay) {
-    pillHtml = '<span class="floor-status-pill pill-here">⚔️ CURRENT 當前進度</span>';
+  if (selCleared) {
+    pillHtml = '<span class="floor-status-pill pill-clear">✓ 已完成</span>';
+  } else if (selectedObj.isBoss) {
+    pillHtml = '<span class="floor-status-pill pill-boss">🔥 BOSS 決戰</span>';
+  } else if (selActive) {
+    pillHtml = '<span class="floor-status-pill pill-here">⚔️ 目前進度</span>';
   } else {
-    pillHtml = '<span class="floor-status-pill pill-lock">🗺️ UPCOMING 待攻略</span>';
+    pillHtml = '<span class="floor-status-pill pill-lock">尚未抵達</span>';
   }
 
-  var nodesHtml = '';
-  for (var n = 0; n < floor.nodes.length; n++) {
-    var node = floor.nodes[n];
-    nodesHtml += '<div class="quest-node">' +
-      '<div class="quest-node-step">' + node.time + '</div>' +
+  var eventsHtml = selectedObj.events.map(function(ev) {
+    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.mapQuery || ev.name);
+    return '<div class="quest-node">' +
+      '<span class="quest-node-step">' + (ev.step === 'BOSS' ? '🐉 BOSS' : 'STAGE ' + ev.step) + '</span>' +
       '<div class="quest-node-info">' +
-        '<div class="quest-node-title">' + node.name + '</div>' +
-        '<div class="quest-node-note">' + node.note + '</div>' +
+        '<div class="quest-node-title">' + ev.name + '</div>' +
+        '<div class="quest-node-note">' + ev.note + '</div>' +
+      '</div>' +
+      '<a class="px-btn px-btn-blue px-btn-sm" href="' + mapUrl + '" target="_blank" rel="noopener" style="padding:3px 7px; font-size:12px; flex-shrink:0;">📍 導航</a>' +
+    '</div>';
+  }).join('');
+
+  detailPanel.innerHTML =
+    '<div class="map-detail-card' + (selectedObj.isBoss ? ' boss-detail' : '') + (selCleared ? ' cleared-detail' : '') + '">' +
+      '<div class="detail-top-bar">' +
+        '<div>' +
+          '<div style="font-size:12px; font-weight:bold; color:var(--accent-gold); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+            '<span>' + selectedObj.dayLabel + '</span>' + pillHtml +
+          '</div>' +
+          '<div style="font-size:17px; font-weight:bold; color:var(--text-main); margin-top:2px;">' + selectedObj.title + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold; margin-bottom:10px;">🧭 本日攻略：' + selectedObj.theme + '</div>' +
+      eventsHtml +
+      '<div style="text-align:right; margin-top:8px;">' +
+        '<button class="px-btn ' + (selCleared ? '' : 'px-btn-gold') + ' px-btn-sm" onclick="toggleFloorCleared(\'' + selectedObj.floor + '\')">' +
+          (selCleared ? '↺ 取消完成標記' : (selectedObj.isBoss ? '⚔️ 討伐火龍完成 (CLEAR!)' : '🏆 完成本日任務（小人前進下一站）')) +
+        '</button>' +
       '</div>' +
     '</div>';
-  }
-
-  var btnLabel = isCleared
-    ? '↺ 取消通關標記'
-    : (floor.isBoss ? '⚔️ 討伐關西業火巨龍（最終通關！）' : '🏆 標記 DAY ' + floor.day + ' 通關並前進下一站！');
-
-  var cardClass = 'map-detail-card' + (floor.isBoss ? ' boss-detail' : '') + (isCleared ? ' cleared-detail' : '');
-
-  panel.innerHTML = '<div class="' + cardClass + '">' +
-    '<div class="detail-top-bar">' +
-      '<div>' +
-        '<div style="font-size:12px; font-weight:bold; color:var(--accent-gold);">DAY ' + floor.day + ' • ' + floor.date + '</div>' +
-        '<div style="font-size:18px; font-weight:bold; color:var(--text-main);">' + floor.title + '</div>' +
-        '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">🧭 移動路線：' + floor.area + '</div>' +
-      '</div>' +
-      pillHtml +
-    '</div>' +
-    nodesHtml +
-    '<button class="px-btn ' + (isCleared ? '' : 'px-btn-gold') + ' px-btn-sm" onclick="toggleQuestFloorClear(' + floor.day + ')" style="width:100%; margin-top:4px;">' + btnLabel + '</button>' +
-  '</div>';
 }
 
-function triggerBossBattleVictory() {
+function playBossVictoryAnimation() {
   var overlay = document.getElementById('boss-battle-overlay');
-  var screenBox = document.getElementById('battle-screen-box');
+  var box = document.getElementById('battle-screen-box');
   var heroWrap = document.getElementById('battle-hero-wrap');
   var heroSprite = document.getElementById('battle-hero-sprite');
   var dragonWrap = document.getElementById('battle-dragon-wrap');
@@ -4657,34 +4931,32 @@ function triggerBossBattleVictory() {
   var logBox = document.getElementById('battle-log-box');
   var closeBtn = document.getElementById('battle-close-btn');
 
-  if (!overlay) return;
+  var pid = currentPlayerId || 'junyan';
+  var memberObj = PARTY_MEMBERS.filter(function(m) { return m.id === pid; })[0] || PARTY_MEMBERS[0];
 
-  var pid = loadPlayerId() || 'junyan';
-  var member = getMemberById(pid);
-  heroSprite.innerHTML = getHeroWalkerSvg(pid);
-
-  // Reset states
-  dragonWrap.className = 'battle-dragon-wrap';
+  heroSprite.innerHTML = AVATAR_SVG_MAP[pid];
   heroWrap.className = 'battle-hero-wrap';
+  dragonWrap.className = 'battle-dragon-wrap';
   slashEl.className = 'battle-sword-slash';
   dmgEl.className = 'battle-dmg-num';
-  screenBox.className = 'battle-screen-box';
+  box.className = 'battle-screen-box';
   hpFill.style.width = '100%';
   hpText.textContent = '9999';
   closeBtn.style.display = 'none';
-  logBox.innerHTML = '▶ 野生の「關西業火巨龍」擋住了關西機場大門！';
+  logBox.innerHTML = '▶ <strong>' + memberObj.name + '</strong> 拔出了傳說之劍！<br>▶ 決戰最終 BOSS「關西業火巨龍」！';
 
   overlay.classList.add('active');
 
   setTimeout(function() {
-    logBox.innerHTML = '▶ <strong>' + member.name + '隊</strong> 使出了奧義【星宇凱旋聖劍斬】！';
     heroWrap.classList.add('anim-hero-lunge');
+    logBox.innerHTML = '▶ <strong>' + memberObj.name + '</strong> 發動奧義「關西制霸・勇者必殺斬」！';
   }, 550);
 
   setTimeout(function() {
     slashEl.classList.add('anim-slash');
     dragonWrap.classList.add('anim-dragon-hit');
-    screenBox.classList.add('anim-screen-shake');
+    box.classList.add('anim-screen-shake');
+    dmgEl.textContent = '-9999!';
     dmgEl.classList.add('anim-dmg-pop');
     hpFill.style.width = '0%';
     hpText.textContent = '0';
@@ -4693,59 +4965,28 @@ function triggerBossBattleVictory() {
   setTimeout(function() {
     dragonWrap.classList.remove('anim-dragon-hit');
     dragonWrap.classList.add('anim-dragon-die');
-    logBox.innerHTML = '💥 <strong>會心一擊！9999 點傷害！</strong><br>🎉 成功討伐「關西業火巨龍」！全團順利登上星宇 JX823 凱旋歸國！';
-    closeBtn.style.display = 'inline-flex';
+    logBox.innerHTML = '💥 會心一擊！造成 <strong>9999</strong> 點超高傷害！<br>🎉 成功打倒了「關西業火巨龍」！';
   }, 1550);
+
+  setTimeout(function() {
+    logBox.innerHTML = '👑 <strong>CONGRATULATIONS! 關西大冒險全破關！</strong><br>獲得稱號：【關西制霸勇者】＆滿載戰利品！';
+    closeBtn.style.display = 'block';
+  }, 2450);
 }
 
 function closeBossBattle() {
-  var overlay = document.getElementById('boss-battle-overlay');
-  if (overlay) overlay.classList.remove('active');
+  document.getElementById('boss-battle-overlay').classList.remove('active');
+  showToast('🎉 恭喜全破關！準備滿載戰利品凱旋歸國！');
 }
 
-function toggleQuestFloorClear(day) {
-  var wasCleared = !!questClearedMap[day];
-  questClearedMap[day] = !wasCleared;
-
-  if (!wasCleared && day === 7) {
-    bossDefeated = true;
-    saveQuestState();
-    renderDungeonTower();
-    triggerBossBattleVictory();
-    return;
-  }
-
-  if (wasCleared && day === 7) {
-    bossDefeated = false;
-  }
-
-  saveQuestState();
-
-  if (!wasCleared && day < 7) {
-    var nextDay = day + 1;
-    selectedQuestDay = nextDay;
-    renderDungeonTower();
-    updateWalkerPosition(nextDay, true);
-    showToast('🎉 DAY ' + day + ' 通關！勇者前進至 DAY ' + nextDay + '！');
-  } else {
-    renderDungeonTower();
-    showToast(questClearedMap[day] ? ('🏆 DAY ' + day + ' 已標記通關！') : ('已取消 DAY ' + day + ' 通關標記'));
-  }
-}
-
-// ================= GUILD VAULT (PUBLIC CLOUD + PRIVATE LOCAL) =================
-var DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzY8U4d_9nA5x89U1bYht7sH84h876N650O-M45sG-hU0X4Q4lC98k_98q6C_9k911nA/exec';
-var gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
+// ================= GUILD VAULT (PUBLIC & PRIVATE EXPENSE) =================
 var publicExpenses = [];
 var privateExpenses = [];
-var selectedSplitMembers = {};
-var currentPubSplitMode = 'equal';
-var editSelectedSplitMembers = {};
-var currentEditPubSplitMode = 'equal';
-var smartSettlementOpen = false;
-var cachedSmartSettlementText = '';
+var DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyQqpVmE3_ZqYh9mE6P-N0WJYK8K2vOMr6ENF0pxU6OGU0uqzSsqVF2aQ3-I7KqzIB8jw/exec';
+var gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
+var selectedSplitIds = ['junyan', 'bojie', 'yunzhu', 'pinhan', 'ruby', 'weiren', 'zijun'];
 
-function loadPrivateVaultState() {
+function loadPrivateExpensesForPlayer() {
   var pid = getActivePlayerKey();
   privateExpenses = [];
   try {
@@ -4754,7 +4995,7 @@ function loadPrivateVaultState() {
   } catch (e) {}
 }
 
-function savePrivateVaultState() {
+function savePrivateExpensesForPlayer() {
   var pid = getActivePlayerKey();
   try { localStorage.setItem('kansai2027_priv_expenses_' + pid, JSON.stringify(privateExpenses)); } catch (e) {}
 }
@@ -4770,287 +5011,286 @@ function loadVaultState() {
     var pub = localStorage.getItem('kansai2027_pub_expenses');
     if (pub) publicExpenses = (JSON.parse(pub) || []).filter(function(x) { return x && !x.deleted; });
   } catch (e) {}
-  loadPrivateVaultState();
+  loadPrivateExpensesForPlayer();
 }
 
 function saveVaultState() {
   try { localStorage.setItem('kansai2027_pub_expenses', JSON.stringify(publicExpenses)); } catch (e) {}
-  savePrivateVaultState();
+  savePrivateExpensesForPlayer();
 }
 
-function updateSyncStatusUI(customMsg) {
-  var statusEl = document.getElementById('vault-sync-status');
-  var inputEl = document.getElementById('gas-url-input');
-  if (inputEl && gasWebAppUrl && !inputEl.value) inputEl.value = gasWebAppUrl;
-  if (!statusEl) return;
-  if (customMsg) {
-    statusEl.textContent = customMsg;
-    return;
-  }
-  if (gasWebAppUrl) {
-    statusEl.textContent = '🟢 已連線 Google 試算表雲端同步';
-  } else {
-    statusEl.textContent = '🟡 尚未設定雲端網址（目前暫存本機）';
-  }
+function switchVaultTab(tab) {
+  var isPub = (tab === 'public');
+  document.getElementById('vtab-btn-public').classList.toggle('active', isPub);
+  document.getElementById('vtab-btn-private').classList.toggle('active', !isPub);
+  document.getElementById('vault-panel-public').style.display = isPub ? 'block' : 'none';
+  document.getElementById('vault-panel-private').style.display = isPub ? 'none' : 'block';
 }
 
 function toggleGasConfig() {
   var box = document.getElementById('gas-config-box');
-  if (!box) return;
   box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+  document.getElementById('gas-url-input').value = gasWebAppUrl;
 }
 
 function saveGasUrl() {
-  var inputEl = document.getElementById('gas-url-input');
-  var val = inputEl ? inputEl.value.trim() : '';
+  var val = document.getElementById('gas-url-input').value.trim();
   gasWebAppUrl = val;
   try { localStorage.setItem('kansai2027_gas_url', val); } catch (e) {}
-  updateSyncStatusUI();
-  var box = document.getElementById('gas-config-box');
-  if (box) box.style.display = 'none';
-  if (val) {
-    syncPublicExpenses(true);
+  document.getElementById('gas-config-box').style.display = 'none';
+  updateSyncStatusText();
+  if (!val) {
+    gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
+    updateSyncStatusText();
+    showToast('已恢復內建預設公會雲端網址');
+  }
+  syncPublicExpenses(true);
+}
+
+function updateSyncStatusText() {
+  var el = document.getElementById('vault-sync-status');
+  if (!el) return;
+  if (gasWebAppUrl) {
+    el.textContent = '🟢 已綁定 Google 雲端試算表同步';
   } else {
-    showToast('已清除雲端網址，改為本機模式');
+    el.textContent = '🟡 尚未設定雲端網址（目前暫存本機）';
   }
 }
 
-function switchVaultTab(tab) {
-  var pubPanel = document.getElementById('vault-panel-public');
-  var privPanel = document.getElementById('vault-panel-private');
-  var btnPub = document.getElementById('vtab-btn-public');
-  var btnPriv = document.getElementById('vtab-btn-private');
-  if (tab === 'public') {
-    pubPanel.style.display = 'block';
-    privPanel.style.display = 'none';
-    btnPub.classList.add('active');
-    btnPriv.classList.remove('active');
-    renderPublicVault();
+var pubSplitMode = 'equal';
+var editPubSplitMode = 'equal';
+
+function setPubSplitMode(mode) {
+  pubSplitMode = mode;
+  var isEqual = (mode === 'equal');
+  document.getElementById('pub-mode-equal').classList.toggle('active', isEqual);
+  document.getElementById('pub-mode-exact').classList.toggle('active', !isEqual);
+  document.getElementById('pub-equal-box').style.display = isEqual ? 'block' : 'none';
+  document.getElementById('pub-exact-box').style.display = isEqual ? 'none' : 'block';
+  if (!isEqual) updatePubExactSum();
+}
+
+function updatePubExactSum() {
+  var sum = 0;
+  PARTY_MEMBERS.forEach(function(m) {
+    var inp = document.getElementById('pub-exact-' + m.id);
+    if (inp) {
+      var v = parseFloat(inp.value);
+      if (!isNaN(v) && v > 0) sum += v;
+    }
+  });
+  var totalAmt = parseFloat(document.getElementById('pub-amount').value) || 0;
+  var badge = document.getElementById('pub-exact-sum-badge');
+  if (!badge) return;
+  if (totalAmt > 0 && Math.abs(sum - totalAmt) > 0.01) {
+    badge.textContent = '合計：' + sum + '（總額 ' + totalAmt + '，差 ' + Math.round((totalAmt - sum) * 100) / 100 + '）';
+    badge.style.color = 'var(--accent-red)';
   } else {
-    pubPanel.style.display = 'none';
-    privPanel.style.display = 'block';
-    btnPub.classList.remove('active');
-    btnPriv.classList.add('active');
-    renderPrivateVault();
+    badge.textContent = '合計：' + sum + (totalAmt > 0 ? ' ✓' : '');
+    badge.style.color = 'var(--accent-green)';
+  }
+}
+
+function setEditPubSplitMode(mode) {
+  editPubSplitMode = mode;
+  var isEqual = (mode === 'equal');
+  document.getElementById('edit-pub-mode-equal').classList.toggle('active', isEqual);
+  document.getElementById('edit-pub-mode-exact').classList.toggle('active', !isEqual);
+  document.getElementById('edit-pub-equal-box').style.display = isEqual ? 'block' : 'none';
+  document.getElementById('edit-pub-exact-box').style.display = isEqual ? 'none' : 'block';
+  if (!isEqual) updateEditPubExactSum();
+}
+
+function updateEditPubExactSum() {
+  var sum = 0;
+  PARTY_MEMBERS.forEach(function(m) {
+    var inp = document.getElementById('edit-pub-exact-' + m.id);
+    if (inp) {
+      var v = parseFloat(inp.value);
+      if (!isNaN(v) && v > 0) sum += v;
+    }
+  });
+  var totalAmt = parseFloat(document.getElementById('edit-pub-amount').value) || 0;
+  var badge = document.getElementById('edit-pub-exact-sum-badge');
+  if (!badge) return;
+  if (totalAmt > 0 && Math.abs(sum - totalAmt) > 0.01) {
+    badge.textContent = '合計：' + sum + '（總額 ' + totalAmt + '，差 ' + Math.round((totalAmt - sum) * 100) / 100 + '）';
+    badge.style.color = 'var(--accent-red)';
+  } else {
+    badge.textContent = '合計：' + sum + (totalAmt > 0 ? ' ✓' : '');
+    badge.style.color = 'var(--accent-green)';
   }
 }
 
 function initVaultFormMembers() {
-  var payerSel = document.getElementById('pub-payer');
+  var payerSelect = document.getElementById('pub-payer');
   var chipsWrap = document.getElementById('pub-split-chips');
   var exactWrap = document.getElementById('pub-exact-inputs');
-  if (!payerSel || !chipsWrap) return;
+  if (!payerSelect || !chipsWrap) return;
 
-  var activeId = loadPlayerId() || 'junyan';
-  var optHtml = '';
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    var m = PARTY_MEMBERS[i];
-    optHtml += '<option value="' + m.id + '" ' + (m.id === activeId ? 'selected' : '') + '>' + m.name + ' 墊付</option>';
-    if (selectedSplitMembers[m.id] === undefined) {
-      selectedSplitMembers[m.id] = true;
-    }
-  }
-  payerSel.innerHTML = optHtml;
-  renderSplitChips();
+  payerSelect.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var sel = (m.id === (currentPlayerId || 'junyan')) ? ' selected' : '';
+    return '<option value="' + m.id + '"' + sel + '>💳 ' + m.name + ' 先墊付</option>';
+  }).join('');
+
+  chipsWrap.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var isSel = selectedSplitIds.indexOf(m.id) !== -1;
+    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleSplitMember(\'' + m.id + '\')">' +
+      (isSel ? '✓ ' : '') + m.name +
+    '</span>';
+  }).join('');
 
   if (exactWrap) {
-    var exHtml = '';
-    for (var j = 0; j < PARTY_MEMBERS.length; j++) {
-      var mem = PARTY_MEMBERS[j];
-      exHtml += '<div style="display:flex; align-items:center; justify-content:space-between; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:4px 6px;">' +
-        '<span style="font-size:13px; font-weight:bold;">' + mem.name + '</span>' +
-        '<input type="number" inputmode="decimal" class="vault-input-sm pub-exact-member-input" data-mid="' + mem.id + '" placeholder="0" oninput="updatePubExactSum()" style="width:76px; padding:3px 5px; font-size:14px; text-align:right;">' +
+    exactWrap.innerHTML = PARTY_MEMBERS.map(function(m) {
+      return '<div style="display:flex; align-items:center; justify-content:space-between; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:4px 6px;">' +
+        '<span style="font-size:13px; font-weight:bold;">' + m.name + '</span>' +
+        '<input type="number" inputmode="decimal" id="pub-exact-' + m.id + '" class="vault-input-sm" placeholder="0" style="width:78px; padding:3px 6px; font-size:14px; text-align:right;" oninput="updatePubExactSum()">' +
       '</div>';
-    }
-    exactWrap.innerHTML = exHtml;
+    }).join('');
   }
-}
-
-function setPubSplitMode(mode) {
-  currentPubSplitMode = mode;
-  var eqBtn = document.getElementById('pub-mode-equal');
-  var exBtn = document.getElementById('pub-mode-exact');
-  var eqBox = document.getElementById('pub-equal-box');
-  var exBox = document.getElementById('pub-exact-box');
-  if (eqBtn) eqBtn.classList.toggle('active', mode === 'equal');
-  if (exBtn) exBtn.classList.toggle('active', mode === 'exact');
-  if (eqBox) eqBox.style.display = (mode === 'equal') ? 'block' : 'none';
-  if (exBox) exBox.style.display = (mode === 'exact') ? 'block' : 'none';
-  if (mode === 'exact') updatePubExactSum();
-}
-
-function updatePubExactSum() {
-  var inputs = document.querySelectorAll('.pub-exact-member-input');
-  var sum = 0;
-  for (var i = 0; i < inputs.length; i++) {
-    var v = parseFloat(inputs[i].value);
-    if (!isNaN(v) && v > 0) sum += v;
-  }
-  var badge = document.getElementById('pub-exact-sum-badge');
-  if (badge) badge.textContent = '合計：' + Math.round(sum * 100) / 100;
   var amtInput = document.getElementById('pub-amount');
-  if (amtInput && sum > 0) {
-    amtInput.value = Math.round(sum * 100) / 100;
+  if (amtInput) {
+    amtInput.oninput = function() {
+      if (pubSplitMode === 'exact') updatePubExactSum();
+    };
   }
-}
-
-function renderSplitChips() {
-  var chipsWrap = document.getElementById('pub-split-chips');
-  if (!chipsWrap) return;
-  var html = '';
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    var m = PARTY_MEMBERS[i];
-    var isSel = !!selectedSplitMembers[m.id];
-    html += '<div class="split-chip ' + (isSel ? 'selected' : '') + '" onclick="toggleSplitMember(\'' + m.id + '\')">' +
-      (isSel ? '✓ ' : '') + m.name +
-    '</div>';
-  }
-  chipsWrap.innerHTML = html;
 }
 
 function toggleSplitMember(id) {
-  selectedSplitMembers[id] = !selectedSplitMembers[id];
-  renderSplitChips();
+  var idx = selectedSplitIds.indexOf(id);
+  if (idx !== -1) {
+    if (selectedSplitIds.length <= 1) {
+      showToast('至少需要 1 位分攤成員！');
+      return;
+    }
+    selectedSplitIds.splice(idx, 1);
+  } else {
+    selectedSplitIds.push(id);
+  }
+  initVaultFormMembers();
 }
 
 function selectAllSplitMembers() {
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    selectedSplitMembers[PARTY_MEMBERS[i].id] = true;
-  }
-  renderSplitChips();
+  selectedSplitIds = PARTY_MEMBERS.map(function(m) { return m.id; });
+  initVaultFormMembers();
 }
 
-function postToGasCloud(payloadObj, onSuccessToast) {
-  if (!gasWebAppUrl) return;
-  updateSyncStatusUI('⏳ 雲端同步寫入中...');
-  fetch(gasWebAppUrl, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payloadObj)
-  }).then(function() {
-    updateSyncStatusUI('🟢 已同步至 Google 試算表');
-    if (onSuccessToast) showToast(onSuccessToast);
-    setTimeout(function() { syncPublicExpenses(false); }, 1200);
-  }).catch(function() {
-    updateSyncStatusUI('⚠️ 雲端同步失敗（已保留於本機）');
-  });
+function getMemberNameById(id) {
+  var m = PARTY_MEMBERS.filter(function(x) { return x.id === id; })[0];
+  return m ? m.name : id;
 }
 
 function addPublicExpense() {
-  var titleEl = document.getElementById('pub-title');
-  var currEl = document.getElementById('pub-currency');
-  var amtEl = document.getElementById('pub-amount');
-  var payerEl = document.getElementById('pub-payer');
+  var title = document.getElementById('pub-title').value.trim();
+  var currency = document.getElementById('pub-currency').value;
+  var amount = parseFloat(document.getElementById('pub-amount').value);
+  var payer = document.getElementById('pub-payer').value;
 
-  var title = titleEl ? titleEl.value.trim() : '';
-  var currency = currEl ? currEl.value : 'JPY';
-  var amount = amtEl ? parseFloat(amtEl.value) : 0;
-  var payer = payerEl ? payerEl.value : 'junyan';
+  if (!title) { showToast('請輸入項目名稱！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
 
-  if (!title) {
-    showToast('請輸入公帳項目名稱！');
-    return;
-  }
-
-  var splitMode = currentPubSplitMode;
-  var splitAmong = [];
-  var customShares = {};
-
-  if (splitMode === 'exact') {
-    var inputs = document.querySelectorAll('.pub-exact-member-input');
-    var exactSum = 0;
-    for (var j = 0; j < inputs.length; j++) {
-      var mid = inputs[j].getAttribute('data-mid');
-      var val = parseFloat(inputs[j].value);
-      if (!isNaN(val) && val > 0) {
-        splitAmong.push(mid);
-        customShares[mid] = Math.round(val * 100) / 100;
-        exactSum += val;
-      }
-    }
-    exactSum = Math.round(exactSum * 100) / 100;
-    if (splitAmong.length === 0 || exactSum <= 0) {
-      showToast('請至少輸入一位成員的消費金額！');
-      return;
-    }
-    if (!amount || isNaN(amount) || amount <= 0) {
-      amount = exactSum;
-    } else if (Math.abs(amount - exactSum) > 0.5) {
-      showToast('總金額 (' + amount + ') 與每人金額加總 (' + exactSum + ') 不符！');
-      return;
-    }
-  } else {
-    if (!amount || isNaN(amount) || amount <= 0) {
-      showToast('請輸入正確的金額！');
-      return;
-    }
-    for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-      if (selectedSplitMembers[PARTY_MEMBERS[i].id]) {
-        splitAmong.push(PARTY_MEMBERS[i].id);
-      }
-    }
-    if (splitAmong.length === 0) {
-      showToast('請至少選擇 1 位分攤成員！');
-      return;
-    }
-  }
-
-  var now = new Date();
-  var dateStr = (now.getMonth() + 1) + '/' + now.getDate() + ' ' +
-    String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-
-  var entry = {
-    id: 'pub_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+  var item = {
+    id: 'pub_' + Date.now(),
     title: title,
     currency: currency,
     amount: amount,
     payer: payer,
-    splitMode: splitMode,
-    splitAmong: splitAmong,
-    customShares: customShares,
-    date: dateStr
+    splitMode: pubSplitMode,
+    splitBetween: selectedSplitIds.slice(),
+    exactSplits: null,
+    createdAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
   };
 
-  publicExpenses.unshift(entry);
+  if (pubSplitMode === 'exact') {
+    var exactMap = {};
+    var activeIds = [];
+    var sum = 0;
+    PARTY_MEMBERS.forEach(function(m) {
+      var inp = document.getElementById('pub-exact-' + m.id);
+      var v = inp ? parseFloat(inp.value) : 0;
+      if (!isNaN(v) && v > 0) {
+        exactMap[m.id] = v;
+        activeIds.push(m.id);
+        sum += v;
+      }
+    });
+    if (activeIds.length === 0) {
+      showToast('請至少輸入 1 位成員的消費金額！');
+      return;
+    }
+    if (Math.abs(sum - amount) > 0.01) {
+      showToast('各成員金額總和 (' + sum + ') 與總金額 (' + amount + ') 不符！');
+      return;
+    }
+    item.exactSplits = exactMap;
+    item.splitBetween = activeIds;
+  }
+
+  publicExpenses.unshift(item);
   saveVaultState();
   renderPublicVault();
 
-  if (titleEl) titleEl.value = '';
-  if (amtEl) amtEl.value = '';
-  var clearInputs = document.querySelectorAll('.pub-exact-member-input');
-  for (var k = 0; k < clearInputs.length; k++) clearInputs[k].value = '';
+  document.getElementById('pub-title').value = '';
+  document.getElementById('pub-amount').value = '';
+  PARTY_MEMBERS.forEach(function(m) {
+    var inp = document.getElementById('pub-exact-' + m.id);
+    if (inp) inp.value = '';
+  });
   updatePubExactSum();
 
   if (gasWebAppUrl) {
-    postToGasCloud({ action: 'add', item: entry }, '已記錄並同步至雲端公帳！');
+    var statusEl = document.getElementById('vault-sync-status');
+    if (statusEl) statusEl.textContent = '⏳ 正在寫入 Google 試算表...';
+    fetch(gasWebAppUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'add', item: item })
+    })
+    .then(function() {
+      showToast('已送出至雲端公帳！');
+      setTimeout(function() { syncPublicExpenses(false); }, 1000);
+    })
+    .catch(function() {
+      showToast('已存本機，但雲端連線失敗');
+    });
   } else {
-    showToast('已記錄至公會公帳！');
+    showToast('已記錄公帳（僅暫存本機）');
   }
 }
 
 var pendingDeletePubId = null;
 
 function deletePublicExpense(id) {
-  var target = null;
-  for (var i = 0; i < publicExpenses.length; i++) {
-    if (publicExpenses[i].id === id) {
-      target = publicExpenses[i];
-      break;
-    }
-  }
+  var target = publicExpenses.filter(function(x) { return x.id === id; })[0];
   if (!target) return;
 
   pendingDeletePubId = id;
-  var sym = target.currency === 'JPY' ? '¥' : 'NT$';
+  var sym = (target.currency === 'JPY') ? '¥' : 'NT$';
   var payerName = getMemberNameById(target.payer);
+  var splitInfoHtml = '';
+
+  if (target.splitMode === 'exact' && target.exactSplits) {
+    var pairs = PARTY_MEMBERS.filter(function(m) { return parseFloat(target.exactSplits[m.id]) > 0; })
+      .map(function(m) { return m.name + ' ' + sym + Number(target.exactSplits[m.id]).toLocaleString(); });
+    splitInfoHtml = '🧮 <strong>分攤方式（各付各的）：</strong>' + (pairs.length > 0 ? pairs.join('、') : '無');
+  } else {
+    var splitters = (target.splitBetween && target.splitBetween.length > 0) ? target.splitBetween : [target.payer];
+    var splitNames = splitters.map(getMemberNameById).join('、');
+    var perShare = Math.round((parseFloat(target.amount) || 0) / splitters.length);
+    splitInfoHtml = '👥 <strong>分攤成員（' + splitters.length + '人平分，每人約 ' + sym + perShare.toLocaleString() + '）：</strong>' + splitNames;
+  }
+
   var infoBox = document.getElementById('confirm-del-pub-info');
   if (infoBox) {
     infoBox.innerHTML =
-      '<div style="font-size:16px; font-weight:bold; color:var(--text-main); margin-bottom:4px;">' + target.title + '</div>' +
-      '<div style="font-size:15px; font-weight:bold; color:#dc2626; margin-bottom:4px;">金額：' + sym + ' ' + Number(target.amount).toLocaleString() + ' (' + target.currency + ')</div>' +
-      '<div style="font-size:12px; color:var(--text-muted);">💳 墊付人：' + payerName + ' • 🕒 時間：' + (target.date || '') + '</div>';
+      '<div style="font-size:17px; font-weight:bold; color:var(--text-main); margin-bottom:6px;">📌 ' + target.title + '</div>' +
+      '<div style="font-size:15px; font-weight:bold; color:#dc2626; margin-bottom:6px;">💰 金額：' + sym + Number(target.amount).toLocaleString() + '（' + target.currency + '）</div>' +
+      '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold; margin-bottom:6px;">💳 先墊付人：' + payerName + '</div>' +
+      '<div style="font-size:13px; color:var(--text-main); line-height:1.45;">' + splitInfoHtml + '</div>' +
+      (target.createdAt ? '<div style="font-size:11px; color:var(--text-muted); margin-top:6px;">🕒 記錄時間：' + target.createdAt + '</div>' : '');
   }
+
   openModal('confirm-del-pub-modal');
 }
 
@@ -5060,119 +5300,105 @@ function executeDeletePublicExpense() {
   closeModal('confirm-del-pub-modal');
   if (!id) return;
 
+  var target = publicExpenses.filter(function(x) { return x.id === id; })[0];
+  if (!target) return;
+
   publicExpenses = publicExpenses.filter(function(x) { return x.id !== id; });
   saveVaultState();
   renderPublicVault();
 
   if (gasWebAppUrl) {
-    postToGasCloud({ action: 'delete', id: id }, '已從本機與雲端刪除該筆公帳！');
+    var statusEl = document.getElementById('vault-sync-status');
+    if (statusEl) statusEl.textContent = '⏳ 正在從雲端試算表刪除...';
+    fetch(gasWebAppUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'delete', id: id })
+    })
+    .then(function() {
+      showToast('已從雲端刪除該筆公帳！');
+      setTimeout(function() { syncPublicExpenses(false); }, 1000);
+    })
+    .catch(function() {
+      showToast('本機已移除，但雲端連線失敗');
+    });
   } else {
     showToast('已刪除該筆公帳紀錄');
   }
 }
 
-function openEditPublicExpense(id) {
-  var item = null;
-  for (var i = 0; i < publicExpenses.length; i++) {
-    if (publicExpenses[i].id === id) {
-      item = publicExpenses[i];
-      break;
-    }
-  }
-  if (!item) return;
+var editSelectedSplitIds = [];
 
-  document.getElementById('edit-pub-id').value = item.id;
-  document.getElementById('edit-pub-title').value = item.title;
-  document.getElementById('edit-pub-currency').value = item.currency || 'JPY';
-  document.getElementById('edit-pub-amount').value = item.amount;
+function openEditPublicExpense(id) {
+  var target = publicExpenses.filter(function(x) { return x.id === id; })[0];
+  if (!target) return;
+
+  document.getElementById('edit-pub-id').value = target.id;
+  document.getElementById('edit-pub-title').value = target.title || '';
+  document.getElementById('edit-pub-currency').value = target.currency || 'JPY';
+  document.getElementById('edit-pub-amount').value = target.amount || '';
 
   var payerSel = document.getElementById('edit-pub-payer');
-  var optHtml = '';
-  for (var j = 0; j < PARTY_MEMBERS.length; j++) {
-    var m = PARTY_MEMBERS[j];
-    optHtml += '<option value="' + m.id + '" ' + (m.id === item.payer ? 'selected' : '') + '>' + m.name + ' 墊付</option>';
-  }
-  payerSel.innerHTML = optHtml;
+  payerSel.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var sel = (m.id === target.payer) ? ' selected' : '';
+    return '<option value="' + m.id + '"' + sel + '>💳 ' + m.name + ' 先墊付</option>';
+  }).join('');
 
-  editSelectedSplitMembers = {};
-  var splitList = item.splitAmong || [];
-  for (var k = 0; k < PARTY_MEMBERS.length; k++) {
-    var mid = PARTY_MEMBERS[k].id;
-    editSelectedSplitMembers[mid] = (splitList.indexOf(mid) !== -1);
-  }
+  editSelectedSplitIds = (target.splitBetween && target.splitBetween.length > 0)
+    ? target.splitBetween.slice()
+    : [target.payer];
+
   renderEditSplitChips();
 
   var exactWrap = document.getElementById('edit-pub-exact-inputs');
   if (exactWrap) {
-    var cShares = item.customShares || {};
-    var exHtml = '';
-    for (var n = 0; n < PARTY_MEMBERS.length; n++) {
-      var mem = PARTY_MEMBERS[n];
-      var preVal = (cShares[mem.id] !== undefined && cShares[mem.id] > 0) ? cShares[mem.id] : '';
-      exHtml += '<div style="display:flex; align-items:center; justify-content:space-between; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:4px 6px;">' +
-        '<span style="font-size:13px; font-weight:bold;">' + mem.name + '</span>' +
-        '<input type="number" inputmode="decimal" class="vault-input-sm edit-pub-exact-member-input" data-mid="' + mem.id + '" value="' + preVal + '" placeholder="0" oninput="updateEditPubExactSum()" style="width:76px; padding:3px 5px; font-size:14px; text-align:right;">' +
+    exactWrap.innerHTML = PARTY_MEMBERS.map(function(m) {
+      var val = (target.exactSplits && target.exactSplits[m.id] > 0) ? target.exactSplits[m.id] : '';
+      return '<div style="display:flex; align-items:center; justify-content:space-between; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:4px 6px;">' +
+        '<span style="font-size:13px; font-weight:bold;">' + m.name + '</span>' +
+        '<input type="number" inputmode="decimal" id="edit-pub-exact-' + m.id + '" value="' + val + '" class="vault-input-sm" placeholder="0" style="width:78px; padding:3px 6px; font-size:14px; text-align:right;" oninput="updateEditPubExactSum()">' +
       '</div>';
-    }
-    exactWrap.innerHTML = exHtml;
+    }).join('');
+  }
+  var editAmtInp = document.getElementById('edit-pub-amount');
+  if (editAmtInp) {
+    editAmtInp.oninput = function() {
+      if (editPubSplitMode === 'exact') updateEditPubExactSum();
+    };
   }
 
-  var mode = (item.splitMode === 'exact' && item.customShares && Object.keys(item.customShares).length > 0) ? 'exact' : 'equal';
-  setEditPubSplitMode(mode);
+  setEditPubSplitMode(target.splitMode === 'exact' ? 'exact' : 'equal');
   openModal('edit-pub-modal');
-}
-
-function setEditPubSplitMode(mode) {
-  currentEditPubSplitMode = mode;
-  var eqBtn = document.getElementById('edit-pub-mode-equal');
-  var exBtn = document.getElementById('edit-pub-mode-exact');
-  var eqBox = document.getElementById('edit-pub-equal-box');
-  var exBox = document.getElementById('edit-pub-exact-box');
-  if (eqBtn) eqBtn.classList.toggle('active', mode === 'equal');
-  if (exBtn) exBtn.classList.toggle('active', mode === 'exact');
-  if (eqBox) eqBox.style.display = (mode === 'equal') ? 'block' : 'none';
-  if (exBox) exBox.style.display = (mode === 'exact') ? 'block' : 'none';
-  if (mode === 'exact') updateEditPubExactSum();
-}
-
-function updateEditPubExactSum() {
-  var inputs = document.querySelectorAll('.edit-pub-exact-member-input');
-  var sum = 0;
-  for (var i = 0; i < inputs.length; i++) {
-    var v = parseFloat(inputs[i].value);
-    if (!isNaN(v) && v > 0) sum += v;
-  }
-  var badge = document.getElementById('edit-pub-exact-sum-badge');
-  if (badge) badge.textContent = '合計：' + Math.round(sum * 100) / 100;
-  var amtInput = document.getElementById('edit-pub-amount');
-  if (amtInput && sum > 0) {
-    amtInput.value = Math.round(sum * 100) / 100;
-  }
 }
 
 function renderEditSplitChips() {
   var chipsWrap = document.getElementById('edit-pub-split-chips');
   if (!chipsWrap) return;
-  var html = '';
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    var m = PARTY_MEMBERS[i];
-    var isSel = !!editSelectedSplitMembers[m.id];
-    html += '<div class="split-chip ' + (isSel ? 'selected' : '') + '" onclick="toggleEditSplitMember(\'' + m.id + '\')">' +
+  chipsWrap.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var isSel = editSelectedSplitIds.indexOf(m.id) !== -1;
+    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleEditSplitMember(\'' + m.id + '\')">' +
       (isSel ? '✓ ' : '') + m.name +
-    '</div>';
-  }
-  chipsWrap.innerHTML = html;
+    '</span>';
+  }).join('');
 }
 
 function toggleEditSplitMember(id) {
-  editSelectedSplitMembers[id] = !editSelectedSplitMembers[id];
+  var idx = editSelectedSplitIds.indexOf(id);
+  if (idx !== -1) {
+    if (editSelectedSplitIds.length <= 1) {
+      showToast('至少需要 1 位分攤成員！');
+      return;
+    }
+    editSelectedSplitIds.splice(idx, 1);
+  } else {
+    editSelectedSplitIds.push(id);
+  }
   renderEditSplitChips();
 }
 
 function selectAllEditSplitMembers() {
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    editSelectedSplitMembers[PARTY_MEMBERS[i].id] = true;
-  }
+  editSelectedSplitIds = PARTY_MEMBERS.map(function(m) { return m.id; });
   renderEditSplitChips();
 }
 
@@ -5183,363 +5409,365 @@ function saveEditedPublicExpense() {
   var amount = parseFloat(document.getElementById('edit-pub-amount').value);
   var payer = document.getElementById('edit-pub-payer').value;
 
-  if (!title) {
-    showToast('請輸入項目名稱！');
-    return;
+  if (!title) { showToast('請輸入項目名稱！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+
+  var targetIdx = -1;
+  for (var i = 0; i < publicExpenses.length; i++) {
+    if (publicExpenses[i].id === id) { targetIdx = i; break; }
   }
+  if (targetIdx === -1) return;
 
-  var splitMode = currentEditPubSplitMode;
-  var splitAmong = [];
-  var customShares = {};
-
-  if (splitMode === 'exact') {
-    var inputs = document.querySelectorAll('.edit-pub-exact-member-input');
-    var exactSum = 0;
-    for (var j = 0; j < inputs.length; j++) {
-      var mid = inputs[j].getAttribute('data-mid');
-      var val = parseFloat(inputs[j].value);
-      if (!isNaN(val) && val > 0) {
-        splitAmong.push(mid);
-        customShares[mid] = Math.round(val * 100) / 100;
-        exactSum += val;
+  var exactMap = null;
+  var splitBetweenList = editSelectedSplitIds.slice();
+  if (editPubSplitMode === 'exact') {
+    exactMap = {};
+    splitBetweenList = [];
+    var sum = 0;
+    PARTY_MEMBERS.forEach(function(m) {
+      var inp = document.getElementById('edit-pub-exact-' + m.id);
+      var v = inp ? parseFloat(inp.value) : 0;
+      if (!isNaN(v) && v > 0) {
+        exactMap[m.id] = v;
+        splitBetweenList.push(m.id);
+        sum += v;
       }
-    }
-    exactSum = Math.round(exactSum * 100) / 100;
-    if (splitAmong.length === 0 || exactSum <= 0) {
-      showToast('請至少輸入一位成員的消費金額！');
+    });
+    if (splitBetweenList.length === 0) {
+      showToast('請至少輸入 1 位成員的消費金額！');
       return;
     }
-    if (!amount || isNaN(amount) || amount <= 0) {
-      amount = exactSum;
-    } else if (Math.abs(amount - exactSum) > 0.5) {
-      showToast('總金額 (' + amount + ') 與每人金額加總 (' + exactSum + ') 不符！');
-      return;
-    }
-  } else {
-    if (!amount || isNaN(amount) || amount <= 0) {
-      showToast('請輸入正確的金額！');
-      return;
-    }
-    for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-      if (editSelectedSplitMembers[PARTY_MEMBERS[i].id]) {
-        splitAmong.push(PARTY_MEMBERS[i].id);
-      }
-    }
-    if (splitAmong.length === 0) {
-      showToast('請至少選擇 1 位分攤成員！');
+    if (Math.abs(sum - amount) > 0.01) {
+      showToast('各成員金額總和 (' + sum + ') 與總金額 (' + amount + ') 不符！');
       return;
     }
   }
 
-  var updatedEntry = null;
-  for (var k = 0; k < publicExpenses.length; k++) {
-    if (publicExpenses[k].id === id) {
-      publicExpenses[k].title = title;
-      publicExpenses[k].currency = currency;
-      publicExpenses[k].amount = amount;
-      publicExpenses[k].payer = payer;
-      publicExpenses[k].splitMode = splitMode;
-      publicExpenses[k].splitAmong = splitAmong;
-      publicExpenses[k].customShares = customShares;
-      updatedEntry = publicExpenses[k];
-      break;
-    }
-  }
+  var updatedItem = {
+    id: id,
+    title: title,
+    currency: currency,
+    amount: amount,
+    payer: payer,
+    splitMode: editPubSplitMode,
+    splitBetween: splitBetweenList,
+    exactSplits: exactMap,
+    createdAt: publicExpenses[targetIdx].createdAt || new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+  };
 
+  publicExpenses[targetIdx] = updatedItem;
   saveVaultState();
   renderPublicVault();
   closeModal('edit-pub-modal');
 
-  if (gasWebAppUrl && updatedEntry) {
-    postToGasCloud({ action: 'update', item: updatedEntry }, '已更新公帳並同步雲端！');
+  if (gasWebAppUrl) {
+    var statusEl = document.getElementById('vault-sync-status');
+    if (statusEl) statusEl.textContent = '⏳ 正在同步修改至 Google 試算表...';
+    fetch(gasWebAppUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'update', item: updatedItem })
+    })
+    .then(function() {
+      showToast('修改已同步至雲端公帳！');
+      setTimeout(function() { syncPublicExpenses(false); }, 1000);
+    })
+    .catch(function() {
+      showToast('本機已修改，但雲端連線失敗');
+    });
   } else {
-    showToast('已更新該筆公帳！');
+    showToast('已更新公帳項目！');
   }
 }
 
-function syncPublicExpenses(notifyUser) {
+function syncPublicExpenses(manual) {
   if (!gasWebAppUrl) {
-    if (notifyUser) showToast('請先在「⚙️ 雲端設定」貼上 Apps Script 網址');
+    if (manual) showToast('請先點擊「⚙️ 雲端設定」貼上網址');
     return;
   }
-  updateSyncStatusUI('⏳ 正在從 Google 試算表同步...');
-  var fetchUrl = gasWebAppUrl + (gasWebAppUrl.indexOf('?') === -1 ? '?t=' : '&t=') + Date.now();
-  fetch(fetchUrl, { cache: 'no-store' })
+  var statusEl = document.getElementById('vault-sync-status');
+  statusEl.textContent = '⏳ 同步雲端資料中...';
+
+  fetch(gasWebAppUrl)
     .then(function(res) { return res.json(); })
     .then(function(data) {
       if (data && Array.isArray(data.items)) {
         publicExpenses = data.items.filter(function(x) { return x && !x.deleted; });
         saveVaultState();
         renderPublicVault();
-        updateSyncStatusUI('🟢 雲端同步完成 (' + new Date().toTimeString().slice(0, 5) + ')');
-        if (notifyUser) showToast('已同步最新公會公帳！');
+        var t = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+        statusEl.textContent = '🟢 已與 Google 試算表同步 (' + t + ')';
+        if (manual) showToast('雲端同步完成！共 ' + publicExpenses.length + ' 筆');
       }
     })
     .catch(function() {
-      updateSyncStatusUI('⚠️ 無法連線雲端，顯示本機紀錄');
-      if (notifyUser) showToast('同步失敗，請檢查網路或網址');
+      statusEl.textContent = '🔴 雲端讀取失敗（已顯示本機快取）';
     });
 }
 
-function computeCombinedTwdBalances(rate) {
-  var r = (rate && rate > 0) ? rate : (currentRate || 0.215);
-  var netTwd = {};
-  var totalTwd = 0;
-
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    netTwd[PARTY_MEMBERS[i].id] = 0;
-  }
-
-  for (var j = 0; j < publicExpenses.length; j++) {
-    var ex = publicExpenses[j];
-    if (!ex || ex.deleted) continue;
-    var amt = parseFloat(ex.amount) || 0;
-    var mult = (ex.currency === 'JPY') ? r : 1;
-    var twdAmt = amt * mult;
-    totalTwd += twdAmt;
-
-    if (netTwd[ex.payer] !== undefined) {
-      netTwd[ex.payer] += twdAmt;
-    }
-
-    if (ex.splitMode === 'exact' && ex.customShares && Object.keys(ex.customShares).length > 0) {
-      var shareIds = Object.keys(ex.customShares);
-      for (var s = 0; s < shareIds.length; s++) {
-        var sid = shareIds[s];
-        var sAmt = parseFloat(ex.customShares[sid]) || 0;
-        if (netTwd[sid] !== undefined && sAmt > 0) {
-          netTwd[sid] -= sAmt * mult;
-        }
-      }
-    } else {
-      var members = ex.splitAmong || [];
-      if (members.length > 0) {
-        var shareTwd = twdAmt / members.length;
-        for (var k = 0; k < members.length; k++) {
-          if (netTwd[members[k]] !== undefined) {
-            netTwd[members[k]] -= shareTwd;
-          }
-        }
-      }
-    }
-  }
-
-  return { netTwd: netTwd, totalTwd: totalTwd };
-}
-
 function renderPublicVault() {
+  var listEl = document.getElementById('pub-expense-list');
+  var settleEl = document.getElementById('pub-settlement-list');
   var totalTwdEl = document.getElementById('pub-total-twd');
   var myNetEl = document.getElementById('pub-my-net');
-  var settleEl = document.getElementById('pub-settlement-list');
-  var listEl = document.getElementById('pub-expense-list');
-  if (!listEl) return;
+  if (!listEl || !settleEl) return;
 
-  var rate = currentRate || 0.215;
-  var activeId = loadPlayerId() || 'junyan';
-  var calc = computeCombinedTwdBalances(rate);
-  var netTwd = calc.netTwd;
-  var totalTwd = calc.totalTwd;
+  var rate = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
+  var totalTwd = 0;
 
-  if (totalTwdEl) totalTwdEl.textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
+  var netJpy = {};
+  var netTwd = {};
+  PARTY_MEMBERS.forEach(function(m) { netJpy[m.id] = 0; netTwd[m.id] = 0; });
 
-  var myTwd = Math.round(netTwd[activeId] || 0);
-  if (myNetEl) {
-    if (myTwd > 0) {
-      myNetEl.textContent = '+NT$ ' + myTwd.toLocaleString() + ' (應收)';
-      myNetEl.style.color = '#15803d';
-    } else if (myTwd < 0) {
-      myNetEl.textContent = '-NT$ ' + Math.abs(myTwd).toLocaleString() + ' (應付)';
-      myNetEl.style.color = '#dc2626';
-    } else {
-      myNetEl.textContent = 'NT$ 0 (已結清)';
-      myNetEl.style.color = 'var(--text-main)';
-    }
-  }
+  publicExpenses.forEach(function(item) {
+    var amt = parseFloat(item.amount) || 0;
+    var splitters = (item.splitBetween && item.splitBetween.length > 0) ? item.splitBetween : [item.payer];
 
-  if (settleEl) {
-    var sHtml = '';
-    for (var mIdx = 0; mIdx < PARTY_MEMBERS.length; mIdx++) {
-      var mem = PARTY_MEMBERS[mIdx];
-      var twdVal = Math.round(netTwd[mem.id] || 0);
-      var statusBadge = '';
-      if (twdVal > 0) {
-        statusBadge = '<span style="color:#15803d; font-weight:bold;">應收回 +NT$' + twdVal.toLocaleString() + '</span>';
-      } else if (twdVal < 0) {
-        statusBadge = '<span style="color:#dc2626; font-weight:bold;">應支付 -NT$' + Math.abs(twdVal).toLocaleString() + '</span>';
+    if (item.currency === 'JPY') {
+      totalTwd += amt * rate;
+      if (netJpy[item.payer] !== undefined) netJpy[item.payer] += amt;
+      if (item.splitMode === 'exact' && item.exactSplits) {
+        PARTY_MEMBERS.forEach(function(m) {
+          var v = parseFloat(item.exactSplits[m.id]) || 0;
+          if (v > 0 && netJpy[m.id] !== undefined) netJpy[m.id] -= v;
+        });
       } else {
-        statusBadge = '<span style="color:var(--text-muted);">已平衡 NT$0</span>';
+        var shareJpy = amt / splitters.length;
+        splitters.forEach(function(uid) { if (netJpy[uid] !== undefined) netJpy[uid] -= shareJpy; });
       }
-      sHtml += '<div class="settlement-line"><span><strong>' + mem.name + '</strong></span><span>' + statusBadge + '</span></div>';
+    } else {
+      totalTwd += amt;
+      if (netTwd[item.payer] !== undefined) netTwd[item.payer] += amt;
+      if (item.splitMode === 'exact' && item.exactSplits) {
+        PARTY_MEMBERS.forEach(function(m) {
+          var v = parseFloat(item.exactSplits[m.id]) || 0;
+          if (v > 0 && netTwd[m.id] !== undefined) netTwd[m.id] -= v;
+        });
+      } else {
+        var shareTwd = amt / splitters.length;
+        splitters.forEach(function(uid) { if (netTwd[uid] !== undefined) netTwd[uid] -= shareTwd; });
+      }
     }
-    settleEl.innerHTML = sHtml;
+  });
+
+  totalTwdEl.textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
+
+  var me = currentPlayerId || 'junyan';
+  var myCombinedTwd = Math.round((netJpy[me] || 0) * rate + (netTwd[me] || 0));
+  if (myCombinedTwd >= 0) {
+    myNetEl.textContent = '+NT$ ' + myCombinedTwd.toLocaleString() + ' (應收)';
+    myNetEl.style.color = 'var(--accent-green)';
+  } else {
+    myNetEl.textContent = '-NT$ ' + Math.abs(myCombinedTwd).toLocaleString() + ' (應付)';
+    myNetEl.style.color = 'var(--accent-red)';
   }
 
-  if (smartSettlementOpen) {
+  var settleRateEl = document.getElementById('settle-rate-input');
+  var activeSettleRate = (settleRateEl && parseFloat(settleRateEl.value) > 0)
+    ? parseFloat(settleRateEl.value)
+    : rate;
+  if (settleRateEl && !settleRateEl.value) {
+    settleRateEl.value = activeSettleRate.toFixed(4);
+  }
+
+  settleEl.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var j = Math.round(netJpy[m.id]);
+    var t = Math.round(netTwd[m.id]);
+    var mergedTwd = Math.round((netJpy[m.id] || 0) * activeSettleRate + (netTwd[m.id] || 0));
+
+    var statusText = '';
+    if (mergedTwd > 0) {
+      statusText = '<span style="color:var(--accent-green);">應收 NT$ ' + mergedTwd.toLocaleString() + '</span>';
+    } else if (mergedTwd < 0) {
+      statusText = '<span style="color:var(--accent-red);">應付 NT$ ' + Math.abs(mergedTwd).toLocaleString() + '</span>';
+    } else {
+      statusText = '<span style="color:var(--text-muted);">已結清 (0)</span>';
+    }
+
+    var rawDetail = [];
+    if (j !== 0) rawDetail.push((j > 0 ? '+' : '') + '¥' + j.toLocaleString());
+    if (t !== 0) rawDetail.push((t > 0 ? '+' : '') + 'NT$' + t.toLocaleString());
+    var subDetailHtml = rawDetail.length > 0
+      ? ' <span style="font-size:11px; color:var(--text-muted); font-weight:normal;">(' + rawDetail.join(' / ') + ')</span>'
+      : '';
+
+    return '<div class="settlement-line">' +
+      '<span><strong>' + m.name + '</strong>' + subDetailHtml + '</span>' +
+      '<span style="font-weight:bold;">' + statusText + '</span>' +
+    '</div>';
+  }).join('');
+
+  var smartPanel = document.getElementById('smart-settlement-panel');
+  if (smartPanel && smartPanel.style.display !== 'none') {
     renderSmartSettlement();
   }
 
   if (publicExpenses.length === 0) {
-    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">目前還沒有公帳紀錄，快記下第一筆吧！</div>';
+    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">目前還沒有公帳紀錄，快來記下第一筆吧！</div>';
     return;
   }
 
-  var html = '';
-  for (var idx = 0; idx < publicExpenses.length; idx++) {
-    var item = publicExpenses[idx];
-    if (!item || item.deleted) continue;
-    var sym = item.currency === 'JPY' ? '¥' : 'NT$';
-    var payerName = getMemberNameById(item.payer);
-    var splitText = '';
-    if (item.splitMode === 'exact' && item.customShares && Object.keys(item.customShares).length > 0) {
-      var parts = [];
-      for (var pIdx = 0; pIdx < PARTY_MEMBERS.length; pIdx++) {
-        var pm = PARTY_MEMBERS[pIdx];
-        if (item.customShares[pm.id] && item.customShares[pm.id] > 0) {
-          parts.push(pm.name + ' ' + sym + item.customShares[pm.id].toLocaleString());
-        }
-      }
-      splitText = '各付各的（' + parts.join('、') + '）';
+  listEl.innerHTML = publicExpenses.map(function(item) {
+    var sym = (item.currency === 'JPY') ? '¥' : 'NT$';
+    var splitters = (item.splitBetween && item.splitBetween.length > 0) ? item.splitBetween : [item.payer];
+    var splitDetailHtml = '';
+    if (item.splitMode === 'exact' && item.exactSplits) {
+      var pairs = PARTY_MEMBERS.filter(function(m) { return parseFloat(item.exactSplits[m.id]) > 0; })
+        .map(function(m) { return m.name + ' ' + sym + Number(item.exactSplits[m.id]).toLocaleString(); });
+      splitDetailHtml = '🧮 各付各的：' + pairs.join('、');
     } else {
-      var splitNames = (item.splitAmong || []).map(getMemberNameById).join('、');
-      splitText = '均分：' + splitNames + ' (' + (item.splitAmong ? item.splitAmong.length : 0) + '人)';
+      var splitNames = splitters.map(getMemberNameById).join('、');
+      var perShare = Math.round((parseFloat(item.amount) || 0) / splitters.length);
+      splitDetailHtml = '👥 分攤 (' + splitters.length + '人，每人約 ' + sym + perShare.toLocaleString() + ')：' + splitNames;
     }
-    html += '<div class="expense-card">' +
+    return '<div class="expense-card">' +
       '<div style="flex:1; min-width:0;">' +
         '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + item.title + '</div>' +
-        '<div style="font-size:12px; color:var(--accent-gold); font-weight:bold; margin-top:2px;">💳 ' + payerName + ' 墊付 • ' + (item.date || '') + '</div>' +
-        '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">👥 ' + splitText + '</div>' +
+        '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold;">💳 ' + getMemberNameById(item.payer) + ' 墊付 ' + sym + Number(item.amount).toLocaleString() + '</div>' +
+        '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">' + splitDetailHtml + '</div>' +
       '</div>' +
-      '<div style="text-align:right; flex-shrink:0;">' +
-        '<div style="font-size:17px; font-weight:bold; color:var(--text-main);">' + sym + ' ' + Number(item.amount).toLocaleString() + '</div>' +
-        '<div style="display:flex; gap:4px; justify-content:flex-end; margin-top:4px;">' +
-          '<button class="px-btn px-btn-sm" onclick="openEditPublicExpense(\'' + item.id + '\')" style="padding:2px 6px; font-size:11px; background:#fef3c7; color:#92400e;">✏️ 編輯</button>' +
-          '<button class="px-btn px-btn-sm" onclick="deletePublicExpense(\'' + item.id + '\')" style="padding:2px 6px; font-size:11px; background:#fee2e2; color:#b91c1c;">刪除</button>' +
-        '</div>' +
+      '<div style="display:flex; gap:6px; flex-shrink:0;">' +
+        '<button class="px-btn px-btn-blue px-btn-sm" onclick="openEditPublicExpense(\'' + item.id + '\')" style="padding:3px 7px; font-size:12px;">改</button>' +
+        '<button class="px-btn px-btn-sm" onclick="deletePublicExpense(\'' + item.id + '\')" style="padding:3px 7px; font-size:12px;">刪</button>' +
       '</div>' +
     '</div>';
-  }
-  listEl.innerHTML = html;
+  }).join('');
 }
+
+var lastSmartSettlementText = '';
 
 function toggleSmartSettlement() {
   var panel = document.getElementById('smart-settlement-panel');
   if (!panel) return;
-  smartSettlementOpen = !smartSettlementOpen;
-  panel.style.display = smartSettlementOpen ? 'block' : 'none';
-  if (smartSettlementOpen) {
-    var rateEl = document.getElementById('settle-rate-input');
-    if (rateEl && (!rateEl.value || parseFloat(rateEl.value) <= 0)) {
-      rateEl.value = (currentRate || 0.215).toFixed(4);
+  if (panel.style.display === 'none') {
+    var rateInput = document.getElementById('settle-rate-input');
+    var globalRate = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
+    if (rateInput && (!rateInput.value || parseFloat(rateInput.value) <= 0)) {
+      rateInput.value = globalRate.toFixed(4);
     }
+    panel.style.display = 'block';
     renderSmartSettlement();
+  } else {
+    panel.style.display = 'none';
   }
 }
 
-function computeMinimalTransfers(netMap) {
+function computeOptimalTransactions() {
+  var rateInput = document.getElementById('settle-rate-input');
+  var rate = (rateInput && parseFloat(rateInput.value) > 0)
+    ? parseFloat(rateInput.value)
+    : (parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205);
+
+  var netJpy = {};
+  var netTwd = {};
+  PARTY_MEMBERS.forEach(function(m) { netJpy[m.id] = 0; netTwd[m.id] = 0; });
+
+  publicExpenses.forEach(function(item) {
+    var amt = parseFloat(item.amount) || 0;
+    var splitters = (item.splitBetween && item.splitBetween.length > 0) ? item.splitBetween : [item.payer];
+    if (item.currency === 'JPY') {
+      if (netJpy[item.payer] !== undefined) netJpy[item.payer] += amt;
+      if (item.splitMode === 'exact' && item.exactSplits) {
+        PARTY_MEMBERS.forEach(function(m) {
+          var v = parseFloat(item.exactSplits[m.id]) || 0;
+          if (v > 0 && netJpy[m.id] !== undefined) netJpy[m.id] -= v;
+        });
+      } else {
+        var sJpy = amt / splitters.length;
+        splitters.forEach(function(uid) { if (netJpy[uid] !== undefined) netJpy[uid] -= sJpy; });
+      }
+    } else {
+      if (netTwd[item.payer] !== undefined) netTwd[item.payer] += amt;
+      if (item.splitMode === 'exact' && item.exactSplits) {
+        PARTY_MEMBERS.forEach(function(m) {
+          var v = parseFloat(item.exactSplits[m.id]) || 0;
+          if (v > 0 && netTwd[m.id] !== undefined) netTwd[m.id] -= v;
+        });
+      } else {
+        var sTwd = amt / splitters.length;
+        splitters.forEach(function(uid) { if (netTwd[uid] !== undefined) netTwd[uid] -= sTwd; });
+      }
+    }
+  });
+
   var debtors = [];
   var creditors = [];
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    var m = PARTY_MEMBERS[i];
-    var val = Math.round(netMap[m.id] || 0);
-    if (val < -1) {
-      debtors.push({ id: m.id, name: m.name, amt: -val });
-    } else if (val > 1) {
-      creditors.push({ id: m.id, name: m.name, amt: val });
+  PARTY_MEMBERS.forEach(function(m) {
+    var totalTwd = Math.round((netJpy[m.id] || 0) * rate + (netTwd[m.id] || 0));
+    if (totalTwd < 0) {
+      debtors.push({ id: m.id, name: m.name, amt: -totalTwd });
+    } else if (totalTwd > 0) {
+      creditors.push({ id: m.id, name: m.name, amt: totalTwd });
     }
-  }
+  });
 
   debtors.sort(function(a, b) { return b.amt - a.amt; });
   creditors.sort(function(a, b) { return b.amt - a.amt; });
 
   var txs = [];
-  var dIdx = 0;
-  var cIdx = 0;
-  while (dIdx < debtors.length && cIdx < creditors.length) {
-    var d = debtors[dIdx];
-    var c = creditors[cIdx];
+  var i = 0;
+  var j = 0;
+  while (i < debtors.length && j < creditors.length) {
+    var d = debtors[i];
+    var c = creditors[j];
     var pay = Math.min(d.amt, c.amt);
     if (pay > 0) {
       txs.push({ from: d.name, to: c.name, amount: pay });
     }
     d.amt -= pay;
     c.amt -= pay;
-    if (d.amt <= 1) dIdx++;
-    if (c.amt <= 1) cIdx++;
+    if (d.amt <= 0) i++;
+    if (c.amt <= 0) j++;
   }
-  return txs;
+
+  return { rate: rate, txs: txs };
 }
 
 function renderSmartSettlement() {
-  var rateEl = document.getElementById('settle-rate-input');
-  var sumEl = document.getElementById('smart-settlement-summary');
-  var listEl = document.getElementById('smart-settlement-tx-list');
-  if (!listEl) return;
+  var summaryEl = document.getElementById('smart-settlement-summary');
+  var txListEl = document.getElementById('smart-settlement-tx-list');
+  if (!summaryEl || !txListEl) return;
 
-  var r = rateEl ? parseFloat(rateEl.value) : (currentRate || 0.215);
-  if (!r || isNaN(r) || r <= 0) r = currentRate || 0.215;
-
-  var calc = computeCombinedTwdBalances(r);
-  var combinedTwd = calc.netTwd;
-  var txs = computeMinimalTransfers(combinedTwd);
-
-  if (sumEl) {
-    sumEl.textContent = '✨ 已自動將日幣與台幣帳目按匯率 ' + r.toFixed(4) + ' 合併為台幣，最少只需 ' + txs.length + ' 筆轉帳即可全團結清！';
-  }
+  var res = computeOptimalTransactions();
+  var txs = res.txs;
 
   if (txs.length === 0) {
-    listEl.innerHTML = '<div style="text-align:center; padding:10px; font-size:13px; color:#15803d; font-weight:bold; background:#dcfce7; border:1px solid #86efac;">🎉 全團帳目已完全平衡，無需任何轉帳！</div>';
-    cachedSmartSettlementText = '【關西大冒險 2027 公會結算】\n全團帳目已完全平衡，無需任何轉帳！';
+    summaryEl.textContent = '🎉 目前全員帳目已完全平衡，無需任何轉帳！';
+    txListEl.innerHTML = '';
+    lastSmartSettlementText = '🎉 關西大冒險公會公帳已完全結清，無需轉帳！';
     return;
   }
 
-  var html = '';
-  var lines = [
-    '⚔️【關西大冒險 2027 公會最終結算】',
-    '💱 結算匯率：1 JPY = ' + r.toFixed(4) + ' TWD',
-    '------------------'
-  ];
-
-  for (var t = 0; t < txs.length; t++) {
-    var tx = txs[t];
-    html += '<div style="display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:2px solid #16a34a; padding:7px 10px; margin-bottom:6px; font-size:14px;">' +
-      '<span><strong>' + tx.from + '</strong> ➔ 轉給 <strong>' + tx.to + '</strong></span>' +
-      '<span style="font-weight:bold; color:#b45309; font-size:15px;">NT$ ' + tx.amount.toLocaleString() + '</span>' +
+  summaryEl.textContent = '✨ 已合併日幣與台幣帳目，僅需 ' + txs.length + ' 筆轉帳即可全團結清：';
+  txListEl.innerHTML = txs.map(function(t, idx) {
+    return '<div style="background:#fff; border:2px solid #16a34a; padding:6px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; font-size:14px;">' +
+      '<span><strong>' + (idx + 1) + '. ' + t.from + '</strong> ➡️ 轉給 <strong>' + t.to + '</strong></span>' +
+      '<span style="font-weight:bold; color:#15803d; font-size:15px;">NT$ ' + t.amount.toLocaleString() + '</span>' +
     '</div>';
-    lines.push('👉 ' + tx.from + ' ➔ 轉給 ' + tx.to + '：NT$ ' + tx.amount.toLocaleString());
-  }
+  }).join('');
 
-  listEl.innerHTML = html;
-  cachedSmartSettlementText = lines.join('\n');
+  var lines = ['⚖️ 【關西大冒險 2027】公會最簡轉帳結算單', '💱 計算匯率：1 JPY = ' + res.rate.toFixed(4) + ' TWD', ''];
+  txs.forEach(function(t, idx) {
+    lines.push((idx + 1) + '. ' + t.from + ' ➔ 轉給 ' + t.to + '：NT$ ' + t.amount.toLocaleString());
+  });
+  lastSmartSettlementText = lines.join('\n');
 }
 
 function copySmartSettlement() {
-  if (!cachedSmartSettlementText) renderSmartSettlement();
-  copyText(cachedSmartSettlementText);
+  if (!lastSmartSettlementText) renderSmartSettlement();
+  copyText(lastSmartSettlementText);
+  showToast('已複製結算轉帳清單，可直接貼到 LINE 群組！');
 }
 
 function addPrivateExpense() {
-  var catEl = document.getElementById('priv-cat');
-  var titleEl = document.getElementById('priv-title');
-  var currEl = document.getElementById('priv-currency');
-  var amtEl = document.getElementById('priv-amount');
+  var cat = document.getElementById('priv-cat').value;
+  var title = document.getElementById('priv-title').value.trim();
+  var currency = document.getElementById('priv-currency').value;
+  var amount = parseFloat(document.getElementById('priv-amount').value);
 
-  var cat = catEl ? catEl.value : '🛍️ 購物戰利品';
-  var title = titleEl ? titleEl.value.trim() : '';
-  var currency = currEl ? currEl.value : 'JPY';
-  var amount = amtEl ? parseFloat(amtEl.value) : 0;
-
-  if (!title) {
-    showToast('請輸入個人消費項目！');
-    return;
-  }
-  if (!amount || isNaN(amount) || amount <= 0) {
-    showToast('請輸入正確的金額！');
-    return;
-  }
-
-  var now = new Date();
-  var dateStr = (now.getMonth() + 1) + '/' + now.getDate() + ' ' +
-    String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  if (!title) { showToast('請輸入消費項目！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
 
   privateExpenses.unshift({
     id: 'priv_' + Date.now(),
@@ -5547,14 +5775,14 @@ function addPrivateExpense() {
     title: title,
     currency: currency,
     amount: amount,
-    date: dateStr
+    createdAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
   });
 
   saveVaultState();
   renderPrivateVault();
-  if (titleEl) titleEl.value = '';
-  if (amtEl) amtEl.value = '';
-  showToast('已存入本機個人私帳！');
+  document.getElementById('priv-title').value = '';
+  document.getElementById('priv-amount').value = '';
+  showToast('已記錄到個人私帳！');
 }
 
 function deletePrivateExpense(id) {
@@ -5568,362 +5796,87 @@ function renderPrivateVault() {
   var privBanner = document.getElementById('priv-owner-banner');
   if (privBanner) {
     var pName = getMemberNameById(getActivePlayerKey());
-    privBanner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬個人私帳：此區資料僅儲存在這台裝置本機中（依角色獨立分開，不會上傳雲端，其他團員完全看不到）！';
+    privBanner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬個人私帳（僅存於此裝置本機，不會上傳雲端，切換其他角色也不會共用！）';
   }
   var listEl = document.getElementById('priv-expense-list');
   var jpyEl = document.getElementById('priv-total-jpy');
   var twdEl = document.getElementById('priv-total-twd');
   if (!listEl) return;
 
-  var totalJpy = 0;
-  var totalTwd = 0;
-  var rate = currentRate || 0.215;
+  var rate = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
+  var sumJpy = 0;
+  var sumCombinedTwd = 0;
 
-  for (var i = 0; i < privateExpenses.length; i++) {
-    var item = privateExpenses[i];
+  privateExpenses.forEach(function(item) {
+    var amt = parseFloat(item.amount) || 0;
     if (item.currency === 'JPY') {
-      totalJpy += item.amount;
-      totalTwd += item.amount * rate;
+      sumJpy += amt;
+      sumCombinedTwd += amt * rate;
     } else {
-      totalTwd += item.amount;
+      sumCombinedTwd += amt;
     }
-  }
+  });
 
-  if (jpyEl) jpyEl.textContent = '¥ ' + Math.round(totalJpy).toLocaleString();
-  if (twdEl) twdEl.textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
+  jpyEl.textContent = '¥ ' + Math.round(sumJpy).toLocaleString();
+  twdEl.textContent = 'NT$ ' + Math.round(sumCombinedTwd).toLocaleString();
 
   if (privateExpenses.length === 0) {
-    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">目前還沒有個人私帳紀錄！</div>';
+    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">目前還沒有個人私帳紀錄喔！</div>';
     return;
   }
 
-  var html = '';
-  for (var j = 0; j < privateExpenses.length; j++) {
-    var ex = privateExpenses[j];
-    var sym = ex.currency === 'JPY' ? '¥' : 'NT$';
-    html += '<div class="expense-card">' +
+  listEl.innerHTML = privateExpenses.map(function(item) {
+    var sym = (item.currency === 'JPY') ? '¥' : 'NT$';
+    return '<div class="expense-card">' +
       '<div style="flex:1; min-width:0;">' +
-        '<div style="font-size:15px; font-weight:bold; color:var(--text-main);">' + ex.title + '</div>' +
-        '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">' + ex.cat + ' • ' + (ex.date || '') + '</div>' +
+        '<div style="font-size:12px; color:var(--accent-gold); font-weight:bold;">' + item.cat + ' • ' + (item.createdAt || '') + '</div>' +
+        '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + item.title + '</div>' +
       '</div>' +
-      '<div style="text-align:right; flex-shrink:0;">' +
-        '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + sym + ' ' + Number(ex.amount).toLocaleString() + '</div>' +
-        '<button class="px-btn px-btn-sm" onclick="deletePrivateExpense(\'' + ex.id + '\')" style="padding:2px 6px; font-size:11px; margin-top:4px; background:#fee2e2; color:#b91c1c;">刪除</button>' +
+      '<div style="display:flex; align-items:center; gap:8px;">' +
+        '<span style="font-size:16px; font-weight:bold; color:var(--text-main);">' + sym + Number(item.amount).toLocaleString() + '</span>' +
+        '<button class="px-btn px-btn-sm" onclick="deletePrivateExpense(\'' + item.id + '\')" style="padding:2px 6px; font-size:11px;">刪</button>' +
       '</div>' +
     '</div>';
-  }
-  listEl.innerHTML = html;
+  }).join('');
 }
 
-var currentRate = 0.215;
-var memoryPlayerId = null;
-
-function savePlayerId(id) {
-  memoryPlayerId = id;
-  try { localStorage.setItem('kansai2027_player', id); } catch (e) {}
-  try { window.location.hash = 'player=' + encodeURIComponent(id); } catch (e) {}
-}
-
-function loadPlayerId() {
-  try {
-    var h = window.location.hash || '';
-    var match = h.match(/player=([a-z0-9_]+)/i);
-    if (match && match[1]) return match[1];
-  } catch (e) {}
-  try {
-    var saved = localStorage.getItem('kansai2027_player');
-    if (saved) return saved;
-  } catch (e) {}
-  return memoryPlayerId;
-}
-
-function clearPlayerId() {
-  memoryPlayerId = null;
-  try { localStorage.removeItem('kansai2027_player'); } catch (e) {}
-  try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
-}
-
-function getMemberById(id) {
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    if (PARTY_MEMBERS[i].id === id) return PARTY_MEMBERS[i];
-  }
-  return PARTY_MEMBERS[0];
-}
-
-function selectPlayer(id) {
-  savePlayerId(id);
-  loadItemsState();
-  renderPackingList();
-  renderShopList(currentShopFilter);
-  renderLobby(id);
-  renderDungeonTower();
-  initVaultFormMembers();
-  renderPublicVault();
-  loadPrivateVaultState();
-  renderPrivateVault();
-  document.getElementById('select-screen').style.display = 'none';
-  document.getElementById('lobby-screen').style.display = 'block';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function switchCharacter() {
-  clearPlayerId();
-  document.getElementById('lobby-screen').style.display = 'none';
-  document.getElementById('select-screen').style.display = 'block';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function renderLobby(id) {
-  var m = getMemberById(id);
-  var badgeClass = m.group === 'osaka' ? 'badge-osaka' : (m.group === 'tokyo' ? 'badge-tokyo' : 'badge-kobe');
-  var panel = document.getElementById('player-status-panel');
-  panel.innerHTML =
-    '<div class="status-header">' +
-      '<div class="status-avatar-box">' + AVATAR_SVG_MAP[m.id] + '</div>' +
-      '<div class="status-info">' +
-        '<h2>' + m.name + ' <span class="lv-badge en-pixel">LV.' + m.lv + '</span></h2>' +
-        '<div style="margin-bottom: 4px;"><span class="route-badge ' + badgeClass + '">' + m.role + ' • ' + m.groupLabel + '</span></div>' +
-        '<div class="hp-mp-bars">' +
-          '<div class="bar-row"><span style="color:#15803d; width:26px;">HP</span><div class="bar-track"><div class="bar-fill-hp"></div></div><span>MAX</span></div>' +
-          '<div class="bar-row"><span style="color:#1d4ed8; width:26px;">MP</span><div class="bar-track"><div class="bar-fill-mp"></div></div><span>FULL</span></div>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="flight-ticket">' +
-      '<div class="flight-row">' +
-        '<span class="flight-label">🛫 去程路線 / 航班情報</span>' +
-        '<span class="flight-val">' + m.outbound + '</span>' +
-      '</div>' +
-      '<div class="flight-row">' +
-        '<span class="flight-label">🛬 回程共同航班（全員同班機）</span>' +
-        '<span class="flight-val">' + m.inbound + '</span>' +
-      '</div>' +
-    '</div>' +
-    '<div class="quest-note">💡 <strong>個人任務提示：</strong>' + m.memo + '</div>';
-}
-
-function renderGuildList(filterGroup) {
-  var listEl = document.getElementById('guild-list');
-  var activeId = loadPlayerId();
-  var html = '';
-  for (var i = 0; i < PARTY_MEMBERS.length; i++) {
-    var m = PARTY_MEMBERS[i];
-    if (filterGroup !== 'all' && m.group !== filterGroup) continue;
-    var badgeClass = m.group === 'osaka' ? 'badge-osaka' : (m.group === 'tokyo' ? 'badge-tokyo' : 'badge-kobe');
-    var isMe = (m.id === activeId);
-    html +=
-      '<div class="guild-card ' + (isMe ? 'is-me' : '') + '">' +
-        '<div class="guild-mini-avatar">' + AVATAR_SVG_MAP[m.id] + '</div>' +
-        '<div class="guild-details">' +
-          '<div class="guild-top">' +
-            '<span class="guild-name">' + m.name + (isMe ? ' <span style="color:#d97706; font-size:13px;">(你)</span>' : '') + '</span>' +
-            '<span class="route-badge ' + badgeClass + '">' + m.groupLabel + '</span>' +
-          '</div>' +
-          '<div class="guild-line">🛫 <strong>去程</strong>：' + m.outbound + '</div>' +
-          '<div class="guild-line">🛬 <strong>回程</strong>：' + m.inbound + '</div>' +
-          '<div class="guild-memo">★ ' + m.memo + '</div>' +
-        '</div>' +
-      '</div>';
-  }
-  listEl.innerHTML = html;
-}
-
-function filterGuild(group, btnEl) {
-  var chips = document.querySelectorAll('#guild-filter .filter-chip');
-  for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
-  if (btnEl) btnEl.classList.add('active');
-  renderGuildList(group);
-}
-
-function fetchLiveRate(notifyUser) {
-  var infoText = document.getElementById('rate-info-text');
-  var rateInput = document.getElementById('rate-input');
-  try {
-    var cachedRate = localStorage.getItem('kansai2027_jpy_rate');
-    if (cachedRate && !isNaN(parseFloat(cachedRate))) {
-      currentRate = parseFloat(cachedRate);
-      if (rateInput) rateInput.value = currentRate.toFixed(4);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (document.getElementById('photo-lightbox').classList.contains('active')) {
+      closePhotoLightbox();
+      return;
     }
-  } catch (e) {}
-
-  fetch('https://open.er-api.com/v6/latest/JPY')
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
-      if (data && data.rates && data.rates.TWD) {
-        currentRate = data.rates.TWD;
-        try { localStorage.setItem('kansai2027_jpy_rate', String(currentRate)); } catch (e) {}
-        if (rateInput) rateInput.value = currentRate.toFixed(4);
-        var now = new Date();
-        var hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-        if (infoText) infoText.textContent = '🟢 即時匯率已更新 (1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD • ' + hhmm + ')';
-        convertFromJpy();
-        if (notifyUser) showToast('匯率已更新為最新即時報價！');
-      }
-    })
-    .catch(function() {
-      if (rateInput) rateInput.value = currentRate.toFixed(4);
-      if (infoText) infoText.textContent = '🟡 離線備用匯率 (1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD)';
-      convertFromJpy();
-    });
-}
-
-function setJpy(amount) {
-  document.getElementById('jpy-input').value = amount;
-  convertFromJpy();
-}
-
-function convertFromJpy() {
-  var jpyEl = document.getElementById('jpy-input');
-  var twdEl = document.getElementById('twd-input');
-  if (!jpyEl || !twdEl) return;
-  var jpy = parseFloat(jpyEl.value);
-  if (isNaN(jpy) || jpyEl.value === '') { twdEl.value = ''; return; }
-  twdEl.value = Math.round(jpy * currentRate);
-}
-
-function convertFromTwd() {
-  var jpyEl = document.getElementById('jpy-input');
-  var twdEl = document.getElementById('twd-input');
-  if (!jpyEl || !twdEl) return;
-  var twd = parseFloat(twdEl.value);
-  if (isNaN(twd) || twdEl.value === '' || currentRate <= 0) { jpyEl.value = ''; return; }
-  jpyEl.value = Math.round(twd / currentRate);
-}
-
-function onRateManualChange() {
-  var val = parseFloat(document.getElementById('rate-input').value);
-  if (!isNaN(val) && val > 0) {
-    currentRate = val;
-    convertFromJpy();
+    if (document.getElementById('flashcard-overlay').classList.contains('active')) {
+      closeFlashcard();
+      return;
+    }
+    var modals = ['confirm-del-pub-modal', 'guild-modal', 'base-modal', 'currency-modal', 'translate-modal', 'items-modal', 'quest-modal', 'vault-modal', 'edit-pub-modal', 'wip-modal'];
+    for (var i = 0; i < modals.length; i++) closeModal(modals[i]);
   }
-}
-
-function renderPhrases() {
-  var container = document.getElementById('phrase-list');
-  var html = '';
-  for (var i = 0; i < JP_PHRASES.length; i++) {
-    var p = JP_PHRASES[i];
-    html +=
-      '<div class="phrase-card" onclick="openFlashcard(' + i + ')">' +
-        '<div style="flex:1; min-width:0;">' +
-          '<div class="phrase-zh">' + p.zh + '</div>' +
-          '<div class="phrase-jp">' + p.jp + '</div>' +
-          '<div class="phrase-romaji">' + p.romaji + '</div>' +
-        '</div>' +
-        '<span class="phrase-expand-tag">🔍 大字卡</span>' +
-      '</div>';
-  }
-  container.innerHTML = html;
-}
-
-function openFlashcard(idx) {
-  var p = JP_PHRASES[idx];
-  if (!p) return;
-  document.getElementById('fc-jp').textContent = p.jp;
-  document.getElementById('fc-zh').textContent = p.zh;
-  document.getElementById('fc-romaji').textContent = p.romaji;
-  document.getElementById('flashcard-overlay').classList.add('active');
-}
-
-function closeFlashcard() {
-  document.getElementById('flashcard-overlay').classList.remove('active');
-}
-
-function translateCustomText() {
-  var text = document.getElementById('custom-zh-input').value.trim();
-  if (!text) {
-    showToast('請先輸入要翻譯的中文句子！');
-    return;
-  }
-  var url = 'https://translate.google.com/?sl=zh-TW&tl=ja&text=' + encodeURIComponent(text) + '&op=translate';
-  window.open(url, '_blank', 'noopener');
-}
-
-function openModal(id) {
-  if (id === 'guild-modal') renderGuildList('all');
-  if (id === 'items-modal') {
-    renderPackingList();
-    renderShopList(currentShopFilter);
-  }
-  if (id === 'quest-modal') {
-    renderDungeonTower();
-  }
-  if (id === 'vault-modal') {
-    initVaultFormMembers();
-    renderPublicVault();
-    renderPrivateVault();
-    syncPublicExpenses(false);
-  }
-  document.getElementById(id).classList.add('active');
-}
-
-function closeModal(id) {
-  document.getElementById(id).classList.remove('active');
-}
-
-function closeOnBackdrop(e, id) {
-  if (e.target && e.target.id === id) closeModal(id);
-}
-
-function openWip(featureName) {
-  document.getElementById('wip-title').textContent = '🚧 ' + featureName;
-  openModal('wip-modal');
-}
-
-var toastTimer = null;
-function showToast(msg) {
-  var toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2200);
-}
-
-function copyText(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function() {
-      showToast('已複製到剪貼簿！');
-    }).catch(function() { fallbackCopy(text); });
-  } else {
-    fallbackCopy(text);
-  }
-}
-
-function fallbackCopy(text) {
-  var ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try {
-    document.execCommand('copy');
-    showToast('已複製到剪貼簿！');
-  } catch (e) {
-    showToast('請長按文字手動複製');
-  }
-  document.body.removeChild(ta);
-}
+});
 
 (function init() {
-  renderPhrases();
-  loadQuestState();
-  loadVaultState();
-  updateSyncStatusUI();
+  loadCachedRate();
   fetchLiveRate(false);
+  renderPhrases();
+  loadItemsState();
+  renderPackingList();
+  renderShopList('all');
+
+  loadDungeonState();
+  renderDungeonTower();
+  loadVaultState();
+  updateSyncStatusText();
+  initVaultFormMembers();
+  renderPublicVault();
+  renderPrivateVault();
 
   setClockTz(currentClockTz);
   setInterval(updateRpgClock, 1000);
 
-  var savedPlayer = loadPlayerId();
-  if (savedPlayer) {
-    loadItemsState();
-    selectPlayer(savedPlayer);
-  } else {
-    loadItemsState();
-    renderPackingList();
-    renderShopList('all');
-    renderDungeonTower();
+  var savedId = loadSavedPlayerId();
+  if (savedId) {
+    selectPlayer(savedId);
   }
 })();
 </script>
