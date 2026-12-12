@@ -324,25 +324,51 @@
     gap: 6px;
   }
 
-  /* ================= RPG LIVE CLOCK WIDGET ================= */
-  .rpg-clock-box {
-    background: #1f160d;
+  /* ================= UNIFIED RPG CLOCK & COUNTDOWN WIDGET ================= */
+  .rpg-time-hub {
+    background: linear-gradient(180deg, #291509 0%, #1f160d 100%);
     border: 3px solid var(--border-dark);
-    box-shadow: var(--pixel-shadow-sm), inset 0 0 0 2px #78350f;
-    padding: 8px 12px;
+    box-shadow: var(--pixel-shadow-sm), inset 0 0 0 2px #d97706;
+    padding: 10px 12px;
     margin-bottom: 12px;
     color: #fef3c7;
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rpg-tz-bar {
+    display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #451a03;
+  }
+
+  .rpg-tz-hint {
+    font-size: 11px;
+    color: #d6c7b2;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+
+  .rpg-time-top {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
     flex-wrap: wrap;
+    text-align: left;
   }
 
   .rpg-clock-left {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
     gap: 2px;
+    width: 100%;
   }
 
   .rpg-clock-date {
@@ -350,6 +376,7 @@
     color: #fbbf24;
     font-weight: bold;
     letter-spacing: 0.5px;
+    text-align: left;
   }
 
   .rpg-clock-time {
@@ -359,14 +386,16 @@
     text-shadow: 2px 2px 0 #78350f;
     letter-spacing: 1px;
     margin-top: 2px;
+    text-align: left;
   }
 
   .tz-switch-group {
     display: flex;
     gap: 4px;
     background: #2b2118;
-    padding: 3px;
+    padding: 2px;
     border: 2px solid #92400e;
+    margin-left: auto;
   }
 
   .tz-btn {
@@ -378,12 +407,88 @@
     font-weight: bold;
     padding: 4px 8px;
     cursor: pointer;
+    transition: background-color 0.1s, color 0.1s;
   }
 
   .tz-btn.active {
     background: #f59e0b;
     color: #1f160d;
     border-color: #fef08a;
+  }
+
+  .rpg-time-divider {
+    border-top: 2px dashed #78350f;
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .rpg-countdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+
+  .rpg-countdown-title {
+    font-size: 12px;
+    color: #fbbf24;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .rpg-countdown-target {
+    font-size: 11px;
+    background: #451a03;
+    border: 1px solid #d97706;
+    color: #fde68a;
+    padding: 1px 6px;
+    font-weight: bold;
+  }
+
+  .rpg-countdown-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 6px;
+    padding: 2px 0;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .cd-unit-group {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+
+  .cd-num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(14px, 3.6vw, 18px);
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #78350f;
+  }
+
+  .cd-label {
+    font-size: 12px;
+    color: #fcd34d;
+    font-weight: bold;
+  }
+
+  .cd-started-banner {
+    font-size: clamp(18px, 4.5vw, 22px);
+    font-weight: bold;
+    color: #4ade80;
+    text-shadow: 2px 2px 0 #052e16;
+    letter-spacing: 3px;
+    padding: 2px 0;
+    animation: idleBob 1.2s steps(2, end) infinite;
   }
 
   .status-panel {
@@ -1908,15 +2013,31 @@
 
     <div class="lobby-layout">
       <div style="display:flex; flex-direction:column;">
-        <!-- RPG Live Clock Widget (JST / TST) -->
-        <div class="rpg-clock-box" id="rpg-live-clock">
-          <div class="rpg-clock-left">
-            <div class="rpg-clock-date" id="rpg-clock-date">🇯🇵 大阪/日本 (UTC+9) • 載入中...</div>
-            <div class="rpg-clock-time" id="rpg-clock-time">--:--:--</div>
+        <!-- Unified RPG Live Clock & Departure Countdown Widget (JST / TST Synced) -->
+        <div class="rpg-time-hub" id="rpg-time-hub">
+          <div class="rpg-tz-bar">
+            <span class="rpg-tz-hint">🌐 顯示時區</span>
+            <div class="tz-switch-group">
+              <button type="button" class="tz-btn active" id="tz-btn-jst" onclick="setClockTz('Asia/Tokyo')">🇯🇵 日本 JST</button>
+              <button type="button" class="tz-btn" id="tz-btn-tst" onclick="setClockTz('Asia/Taipei')">🇹🇼 台灣 TST</button>
+            </div>
           </div>
-          <div class="tz-switch-group">
-            <button type="button" class="tz-btn active" id="tz-btn-jst" onclick="setClockTz('Asia/Tokyo')">🇯🇵 日本 JST</button>
-            <button type="button" class="tz-btn" id="tz-btn-tst" onclick="setClockTz('Asia/Taipei')">🇹🇼 台灣 TST</button>
+
+          <div class="rpg-time-top">
+            <div class="rpg-clock-left">
+              <div class="rpg-clock-date" id="rpg-clock-date">🇯🇵 大阪/日本 (UTC+9) • 載入中...</div>
+              <div class="rpg-clock-time" id="rpg-clock-time">--:--:--</div>
+            </div>
+          </div>
+
+          <div class="rpg-time-divider">
+            <div class="rpg-countdown-header">
+              <span class="rpg-countdown-title" id="rpg-cd-title">⏳ 距離啟程倒數</span>
+              <span class="rpg-countdown-target" id="rpg-cd-target">目標：2027/02/18 00:00 (JST 日本時間)</span>
+            </div>
+            <div class="rpg-countdown-display" id="rpg-cd-display">
+              載入中...
+            </div>
           </div>
         </div>
 
@@ -3055,6 +3176,7 @@ function setClockTz(tz) {
   if (jstBtn) jstBtn.classList.toggle('active', tz === 'Asia/Tokyo');
   if (tstBtn) tstBtn.classList.toggle('active', tz === 'Asia/Taipei');
   updateRpgClock();
+  updateRpgCountdown();
 }
 
 function updateRpgClock() {
@@ -4420,6 +4542,7 @@ function selectPlayer(id) {
   renderPackingList();
   renderShopList(currentShopFilter);
   renderLobby(id);
+  updateRpgCountdown();
   renderDungeonTower();
   initVaultFormMembers();
   renderPublicVault();
@@ -5913,6 +6036,56 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
+function getCountdownTargetInfo(playerId) {
+  // 俊諺、韋任、子濬 -> 2027/02/18 00:00
+  // 其他人 (柏傑、韻筑、品翰、Ruby) -> 2027/02/17 00:00
+  // 與上方即時時鐘共用 currentClockTz，切換時區時兩者同步連動
+  var isFeb18 = (playerId === 'junyan' || playerId === 'weiren' || playerId === 'zijun');
+  var datePart = isFeb18 ? '2027-02-18' : '2027-02-17';
+  var displayDate = isFeb18 ? '2027/02/18 00:00' : '2027/02/17 00:00';
+  var isJst = (currentClockTz === 'Asia/Tokyo');
+  var offsetStr = isJst ? '+09:00' : '+08:00';
+  var tzShort = isJst ? 'JST 日本時間' : 'TST 台灣時間';
+  return {
+    targetMs: new Date(datePart + 'T00:00:00' + offsetStr).getTime(),
+    label: '目標：' + displayDate + ' (' + tzShort + ')'
+  };
+}
+
+function updateRpgCountdown() {
+  var titleEl = document.getElementById('rpg-cd-title');
+  var targetEl = document.getElementById('rpg-cd-target');
+  var displayEl = document.getElementById('rpg-cd-display');
+  if (!titleEl || !targetEl || !displayEl) return;
+
+  var pid = currentPlayerId || loadSavedPlayerId() || 'junyan';
+  var member = PARTY_MEMBERS.filter(function(m) { return m.id === pid; })[0] || PARTY_MEMBERS[0];
+  var info = getCountdownTargetInfo(pid);
+
+  titleEl.textContent = '⏳ ' + member.name + ' 的出征倒數';
+  targetEl.textContent = info.label;
+
+  var diff = info.targetMs - Date.now();
+  if (diff <= 0) {
+    displayEl.innerHTML = '<div class="cd-started-banner">⚔️ 冒險開始 ⚔️</div>';
+    return;
+  }
+
+  var totalSec = Math.floor(diff / 1000);
+  var days = Math.floor(totalSec / 86400);
+  var hours = Math.floor((totalSec % 86400) / 3600);
+  var mins = Math.floor((totalSec % 3600) / 60);
+  var secs = totalSec % 60;
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  displayEl.innerHTML =
+    '<span class="cd-unit-group"><span class="cd-num">' + days + '</span><span class="cd-label">天</span></span>' +
+    '<span class="cd-unit-group"><span class="cd-num">' + pad2(hours) + '</span><span class="cd-label">時</span></span>' +
+    '<span class="cd-unit-group"><span class="cd-num">' + pad2(mins) + '</span><span class="cd-label">分</span></span>' +
+    '<span class="cd-unit-group"><span class="cd-num">' + pad2(secs) + '</span><span class="cd-label">秒</span></span>';
+}
+
 (function init() {
   loadCachedRate();
   fetchLiveRate(false);
@@ -5929,8 +6102,12 @@ document.addEventListener('keydown', function(e) {
   renderPublicVault();
   renderPrivateVault();
 
+
   setClockTz(currentClockTz);
-  setInterval(updateRpgClock, 1000);
+  setInterval(function() {
+    updateRpgClock();
+    updateRpgCountdown();
+  }, 1000);
 
   var savedId = loadSavedPlayerId();
   if (savedId) {
