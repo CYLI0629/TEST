@@ -2328,6 +2328,10 @@
           </div>
         </div>
 
+        <div id="pack-owner-banner" style="background:#fef3c7; border:2px solid #d97706; color:#92400e; padding:6px 10px; font-size:12px; font-weight:bold; margin-bottom:10px;">
+          🔒 個人專屬行李清單：僅存於此裝置本機並依角色獨立分開！
+        </div>
+
         <!-- Custom item quick add -->
         <div style="background: var(--bg-card); border: 2px solid var(--border-dim); padding: 10px; margin-bottom: 12px;">
           <div style="font-size: 13px; font-weight: bold; color: var(--accent-gold); margin-bottom: 6px;">➕ 新增個人自訂行李項目</div>
@@ -2347,6 +2351,29 @@
 
       <!-- TAB 2: SHOPPING RECOMMENDATIONS -->
       <div id="items-panel-shop" style="display: none;">
+        <div id="shop-owner-banner" style="background:#fef3c7; border:2px solid #d97706; color:#92400e; padding:6px 10px; font-size:12px; font-weight:bold; margin-bottom:10px;">
+          🔒 個人專屬清單：此頁面的「❤️ 必買」與「✅ 已購入」紀錄僅儲存在本機並依角色獨立分開！
+        </div>
+        <!-- Custom shopping item quick add -->
+        <div style="background: var(--bg-card); border: 2px solid var(--border-dim); padding: 10px; margin-bottom: 12px;">
+          <div style="font-size: 13px; font-weight: bold; color: var(--accent-gold); margin-bottom: 6px;">➕ 新增個人自訂必買項目</div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
+            <input type="text" class="px-input" id="custom-shop-name" placeholder="輸入想買的商品（如：Uniqlo 發熱衣）" style="font-size: 15px; padding: 6px 8px; flex: 1; min-width: 150px;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
+            <select id="custom-shop-cat" style="background:#fff; border:2px solid var(--border-dark); font-family:inherit; font-size:14px; padding:6px;">
+              <option value="snack">🍘 零食伴手禮</option>
+              <option value="drug">💊 藥妝美妝</option>
+              <option value="souvenir">🎁 紀念品雜貨</option>
+              <option value="food">🍜 美食名產</option>
+              <option value="other" selected>⚡ 其他好物</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <input type="text" class="px-input" id="custom-shop-stores" placeholder="購買地點（選填，如：心齋橋、Donki）" style="font-size: 14px; padding: 6px 8px; flex: 1; min-width: 140px;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
+            <input type="text" class="px-input" id="custom-shop-desc" placeholder="備註（選填，如：幫家人代購）" style="font-size: 14px; padding: 6px 8px; flex: 1; min-width: 140px;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
+            <button class="px-btn px-btn-gold px-btn-sm" onclick="addCustomShopItem()">新增</button>
+          </div>
+        </div>
+
         <div class="shop-cat-filter" id="shop-cat-filter">
           <button class="filter-chip active" onclick="filterShop('all', this)">全部推薦</button>
           <button class="filter-chip" onclick="filterShop('snack', this)">🍘 零食伴手禮</button>
@@ -3931,33 +3958,73 @@ var SHOP_ITEMS = [
 
 var packingCheckedMap = {};
 var customPackItems = [];
+var customShopItems = [];
 var wishlistMap = {};
 var purchasedMap = {};
 
+var SHOP_CAT_META = {
+  snack: {
+    label: '🍘 零食伴手禮',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" fill="#d97706"/><rect x="4" y="3" width="8" height="4" fill="#fef3c7"/><rect x="5" y="8" width="1" height="5" fill="#78350f"/><rect x="8" y="8" width="1" height="5" fill="#78350f"/><rect x="10" y="8" width="1" height="5" fill="#78350f"/></svg>'
+  },
+  drug: {
+    label: '💊 藥妝美妝',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="8" fill="#2563eb"/><rect x="3" y="5" width="10" height="6" fill="#ffffff"/><rect x="7" y="6" width="2" height="4" fill="#dc2626"/><rect x="6" y="7" width="4" height="2" fill="#dc2626"/></svg>'
+  },
+  souvenir: {
+    label: '🎁 紀念品雜貨',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6" fill="#facc15"/><rect x="6" y="6" width="1" height="2" fill="#111827"/><rect x="9" y="6" width="1" height="2" fill="#111827"/></svg>'
+  },
+  food: {
+    label: '🍜 美食名產',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="5" y="2" width="6" height="2" fill="#dc2626"/><rect x="4" y="4" width="8" height="10" fill="#f59e0b"/><rect x="5" y="6" width="6" height="6" fill="#fffbeb"/></svg>'
+  },
+  other: {
+    label: '⚡ 其他好物',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="4" y="3" width="8" height="10" fill="#2563eb"/><rect x="2" y="4" width="2" height="6" fill="#1d4ed8"/><rect x="12" y="4" width="2" height="6" fill="#1d4ed8"/><rect x="7" y="4" width="2" height="9" fill="#93c5fd"/></svg>'
+  }
+};
+
+function getActivePlayerKey() {
+  return currentPlayerId || loadSavedPlayerId() || 'default';
+}
+
 function loadItemsState() {
+  var pid = getActivePlayerKey();
+  packingCheckedMap = {};
+  customPackItems = [];
+  customShopItems = [];
+  wishlistMap = {};
+  purchasedMap = {};
   try {
-    var c = localStorage.getItem('kansai2027_pack_checked');
+    var c = localStorage.getItem('kansai2027_pack_checked_' + pid);
     if (c) packingCheckedMap = JSON.parse(c) || {};
   } catch (e) {}
   try {
-    var cust = localStorage.getItem('kansai2027_pack_custom');
+    var cust = localStorage.getItem('kansai2027_pack_custom_' + pid);
     if (cust) customPackItems = JSON.parse(cust) || [];
   } catch (e) {}
   try {
-    var w = localStorage.getItem('kansai2027_wishlist');
+    var scust = localStorage.getItem('kansai2027_shop_custom_' + pid);
+    if (scust) customShopItems = JSON.parse(scust) || [];
+  } catch (e) {}
+  try {
+    var w = localStorage.getItem('kansai2027_wishlist_' + pid);
     if (w) wishlistMap = JSON.parse(w) || {};
   } catch (e) {}
   try {
-    var p = localStorage.getItem('kansai2027_purchased');
+    var p = localStorage.getItem('kansai2027_purchased_' + pid);
     if (p) purchasedMap = JSON.parse(p) || {};
   } catch (e) {}
 }
 
 function saveItemsState() {
-  try { localStorage.setItem('kansai2027_pack_checked', JSON.stringify(packingCheckedMap)); } catch (e) {}
-  try { localStorage.setItem('kansai2027_pack_custom', JSON.stringify(customPackItems)); } catch (e) {}
-  try { localStorage.setItem('kansai2027_wishlist', JSON.stringify(wishlistMap)); } catch (e) {}
-  try { localStorage.setItem('kansai2027_purchased', JSON.stringify(purchasedMap)); } catch (e) {}
+  var pid = getActivePlayerKey();
+  try { localStorage.setItem('kansai2027_pack_checked_' + pid, JSON.stringify(packingCheckedMap)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_pack_custom_' + pid, JSON.stringify(customPackItems)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_shop_custom_' + pid, JSON.stringify(customShopItems)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_wishlist_' + pid, JSON.stringify(wishlistMap)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_purchased_' + pid, JSON.stringify(purchasedMap)); } catch (e) {}
 }
 
 function switchItemsTab(tab) {
@@ -3975,6 +4042,11 @@ function getBagBadgeHtml(bag) {
 }
 
 function renderPackingList() {
+  var packBanner = document.getElementById('pack-owner-banner');
+  if (packBanner) {
+    var pName = getMemberNameById(getActivePlayerKey());
+    packBanner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬行李清單（僅存於此裝置本機，切換其他角色不會共用）';
+  }
   var container = document.getElementById('packing-list-container');
   container.innerHTML = '';
 
@@ -4078,11 +4150,74 @@ function filterShop(cat, btnEl) {
   renderShopList(cat);
 }
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function addCustomShopItem() {
+  var nameInput = document.getElementById('custom-shop-name');
+  var catSelect = document.getElementById('custom-shop-cat');
+  var storesInput = document.getElementById('custom-shop-stores');
+  var descInput = document.getElementById('custom-shop-desc');
+
+  var name = nameInput.value.trim();
+  if (!name) {
+    showToast('請先輸入想買的商品名稱！');
+    return;
+  }
+  var cat = catSelect.value || 'other';
+  var meta = SHOP_CAT_META[cat] || SHOP_CAT_META.other;
+  var stores = storesInput.value.trim() || '大阪 / 京都當地店家';
+  var desc = descInput.value.trim() || '個人自訂必買項目';
+  var newId = 'scust_' + Date.now();
+
+  customShopItems.unshift({
+    id: newId,
+    cat: cat,
+    catLabel: meta.label,
+    name: name,
+    desc: desc,
+    stores: stores,
+    iconSvg: meta.iconSvg,
+    isCustom: true
+  });
+
+  // 自動標記為已加入必買清單
+  wishlistMap[newId] = true;
+
+  nameInput.value = '';
+  storesInput.value = '';
+  descInput.value = '';
+  saveItemsState();
+  renderShopList(currentShopFilter);
+  showToast('❤️ 已新增並加入個人必買清單！');
+}
+
+function deleteCustomShopItem(id) {
+  customShopItems = customShopItems.filter(function(i) { return i.id !== id; });
+  delete wishlistMap[id];
+  delete purchasedMap[id];
+  saveItemsState();
+  renderShopList(currentShopFilter);
+  showToast('已刪除自訂必買項目');
+}
+
 function renderShopList(filterCat) {
+  var banner = document.getElementById('shop-owner-banner');
+  if (banner) {
+    var pName = getMemberNameById(getActivePlayerKey());
+    banner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬必買清單（自訂項目、必買與已購入僅存於此裝置本機，切換其他角色不會共用）';
+  }
   var container = document.getElementById('shop-list-container');
   container.innerHTML = '';
 
-  var list = SHOP_ITEMS.filter(function(item) {
+  var allShopItems = customShopItems.concat(SHOP_ITEMS);
+
+  var list = allShopItems.filter(function(item) {
     if (filterCat === 'all') return true;
     if (filterCat === 'wishlist') return !!wishlistMap[item.id];
     if (filterCat === 'purchased') return !!purchasedMap[item.id];
@@ -4092,7 +4227,7 @@ function renderShopList(filterCat) {
   if (list.length === 0) {
     var emptyMsg = filterCat === 'purchased'
       ? '目前還沒有標記「✅ 已購入」的戰利品喔！買到後點擊按鈕即可記錄。'
-      : '目前此分類還沒有收藏項目喔！點擊「❤️ 加入必買」即可加入清單。';
+      : '目前此分類還沒有收藏項目喔！可在上方新增或點擊「❤️ 加入必買」。';
     container.innerHTML = '<div style="text-align:center; padding: 24px 12px; color: var(--text-muted); background: var(--bg-card); border: 2px dashed var(--border-dim);">' + emptyMsg + '</div>';
     return;
   }
@@ -4100,7 +4235,18 @@ function renderShopList(filterCat) {
   list.forEach(function(item) {
     var isWished = !!wishlistMap[item.id];
     var isBought = !!purchasedMap[item.id];
-    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.stores.split('/')[0].trim() + ' 大阪');
+    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.stores.split('/')[0].split(',')[0].trim() + ' 大阪');
+    var safeName = item.isCustom ? escapeHtml(item.name) : item.name;
+    var safeDesc = item.isCustom ? escapeHtml(item.desc) : item.desc;
+    var safeStores = item.isCustom ? escapeHtml(item.stores) : item.stores;
+
+    var customBadge = item.isCustom
+      ? '<span style="font-size:11px; font-weight:bold; padding:1px 5px; background:#dbeafe; color:#1d4ed8; border:1px solid #2563eb; margin-right:4px;">⭐ 自訂</span>'
+      : '';
+
+    var delBtnHtml = item.isCustom
+      ? '<button class="px-btn px-btn-sm" onclick="deleteCustomShopItem(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px; background:#fee2e2; color:#b91c1c;">🗑️ 刪除</button>'
+      : '';
 
     var card = document.createElement('div');
     card.className = 'shop-card' + (isBought ? ' purchased' : '');
@@ -4108,16 +4254,17 @@ function renderShopList(filterCat) {
       '<div class="shop-img-box">' + item.iconSvg + '</div>' +
       '<div class="shop-info">' +
         '<div class="shop-header-row">' +
-          '<span class="shop-name">' + (isBought ? '【已購入】' : '') + item.name + '</span>' +
+          '<span class="shop-name">' + customBadge + (isBought ? '【已購入】' : '') + safeName + '</span>' +
           '<span class="shop-cat-tag">' + item.catLabel + '</span>' +
         '</div>' +
-        '<div class="shop-desc">' + item.desc + '</div>' +
-        '<div class="shop-stores">🏪 <strong>購買地點：</strong>' + item.stores + '</div>' +
+        '<div class="shop-desc">' + safeDesc + '</div>' +
+        '<div class="shop-stores">🏪 <strong>購買地點：</strong>' + safeStores + '</div>' +
         '<div class="shop-actions">' +
           '<button class="bought-btn' + (isBought ? ' bought' : '') + '" onclick="toggleBought(\'' + item.id + '\')">' + (isBought ? '✅ 已購入 (GET!)' : '⬜ 標記已購入') + '</button>' +
           '<button class="wish-btn' + (isWished ? ' wished' : '') + '" onclick="toggleWish(\'' + item.id + '\')">' + (isWished ? '❤️ 已加入必買' : '🤍 加入必買') + '</button>' +
           (item.photoUrl ? '<button class="px-btn px-btn-gold px-btn-sm" onclick="openPhotoLightbox(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px;">🖼️ 看圖片</button>' : '') +
           '<a class="px-btn px-btn-blue px-btn-sm" href="' + mapUrl + '" target="_blank" rel="noopener" style="padding: 3px 8px; font-size: 12px;">📍 搜店家</a>' +
+          delBtnHtml +
         '</div>' +
       '</div>';
     container.appendChild(card);
@@ -4180,6 +4327,9 @@ function loadSavedPlayerId() {
 
 function selectPlayer(id) {
   savePlayerId(id);
+  loadItemsState();
+  renderPackingList();
+  renderShopList(currentShopFilter);
   renderLobby(id);
   renderDungeonTower();
   initVaultFormMembers();
