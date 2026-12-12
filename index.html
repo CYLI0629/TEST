@@ -1839,7 +1839,7 @@
 <div class="app-wrapper">
   <header class="title-banner">
     <span class="sub en-pixel">KANSAI QUEST 2027 • 02.18 - 02.24</span>
-    <h1>⚔️ 關西大冒險(BETA)</h1>
+    <h1>⚔️ 關西大冒險</h1>
   </header>
 
   <!-- No-JS Warning Banner (Auto-removed when browser runs JS) -->
@@ -2989,6 +2989,64 @@
   </div>
 </div>
 
+
+<!-- ================= EDIT PRIVATE EXPENSE MODAL ================= -->
+<div class="modal-overlay" id="edit-priv-modal" onclick="closeOnBackdrop(event, 'edit-priv-modal')" style="z-index: 1100;">
+  <div class="modal-window edit-modal-box">
+    <div class="modal-header">
+      <h3><span>✏️</span> 編輯個人私帳項目</h3>
+      <button class="close-btn" onclick="closeModal('edit-priv-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-priv-id">
+      <div class="vault-form-row">
+        <select class="vault-input-sm" id="edit-priv-cat" style="width:100%;">
+          <option value="🛍️ 購物戰利品">🛍️ 購物戰利品</option>
+          <option value="🍜 個人飲食">🍜 個人飲食</option>
+          <option value="💊 藥妝美妝">💊 藥妝美妝</option>
+          <option value="🎮 扭蛋娛樂">🎮 扭蛋娛樂</option>
+          <option value="🚃 個人交通">🚃 個人交通</option>
+          <option value="📦 其他">📦 其他</option>
+        </select>
+      </div>
+      <div class="vault-form-row">
+        <input type="text" class="vault-input-sm" id="edit-priv-title" placeholder="項目名稱（如：藥妝、扭蛋）" style="flex:1;">
+      </div>
+      <div class="vault-form-row" style="margin-bottom:14px;">
+        <select class="vault-input-sm" id="edit-priv-currency">
+          <option value="JPY">🇯🇵 日圓 (JPY)</option>
+          <option value="TWD">🇹🇼 台幣 (TWD)</option>
+        </select>
+        <input type="number" inputmode="decimal" class="vault-input-sm" id="edit-priv-amount" placeholder="金額" style="flex:1;">
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-sm" onclick="closeModal('edit-priv-modal')">取消</button>
+        <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="saveEditedPrivateExpense()">💾 儲存修改</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DELETE CONFIRMATION MODAL FOR PRIVATE EXPENSE ================= -->
+<div class="modal-overlay" id="confirm-del-priv-modal" onclick="closeOnBackdrop(event, 'confirm-del-priv-modal')" style="z-index: 1100;">
+  <div class="modal-window edit-modal-box" style="border-color: #dc2626;">
+    <div class="modal-header" style="background: #fee2e2; border-bottom-color: #dc2626;">
+      <h3 style="color: #991b1b;"><span>⚠️</span> 確認刪除此筆個人私帳？</h3>
+      <button class="close-btn" onclick="closeModal('confirm-del-priv-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:14px; color:var(--text-main); margin-bottom:10px;">
+        刪除後將無法復原，請確認以下個人私帳明細是否無誤：
+      </div>
+      <div id="confirm-del-priv-info" style="background:var(--bg-card); border:2px solid var(--border-dark); padding:12px; margin-bottom:14px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-sm" onclick="closeModal('confirm-del-priv-modal')">取消保留</button>
+        <button type="button" class="px-btn px-btn-sm" onclick="executeDeletePrivateExpense()" style="background:#dc2626; color:#fff; border-color:var(--border-dark);">🗑️ 確定刪除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="wip-modal" onclick="closeOnBackdrop(event, 'wip-modal')">
   <div class="modal-window wip-dialog">
     <div style="font-size: 36px; margin-bottom: 8px;">🚧</div>
@@ -3219,8 +3277,8 @@ var PARTY_MEMBERS = [
     role: '大阪首發騎士',
     group: 'osaka',
     groupLabel: '直飛大阪團',
-    outbound: '2026/2/18 (四) 09:20 星宇 JX822 (TPE → KIX)',
-    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    outbound: '2027/2/18 (四) 09:20 星宇 JX822 (TPE → KIX)',
+    inbound: '2027/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
     memo: '與韋任、子濬 2/18 一起從桃園直飛關西機場前往大阪基地！'
   },
   {
@@ -3230,8 +3288,8 @@ var PARTY_MEMBERS = [
     role: '東京遠征遊俠',
     group: 'tokyo',
     groupLabel: '東京先行團',
-    outbound: '2026/2/17 (三) 10:10 星宇 JX802 (TPE → NRT)',
-    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    outbound: '2027/2/17 (三) 10:10 星宇 JX802 (TPE → NRT)',
+    inbound: '2027/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
     memo: '2/17 先飛東京，2/18 與韻筑從東京會合一起移動前往大阪！'
   },
   {
@@ -3242,7 +3300,7 @@ var PARTY_MEMBERS = [
     group: 'tokyo',
     groupLabel: '東京先行團',
     outbound: '已在東京當地待機（2/18 與柏傑一同前往大阪）',
-    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    inbound: '2027/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
     memo: '本來就在東京，2/18 會跟柏傑一起搭乘新幹線/交通工具前往大阪基地！'
   },
   {
@@ -3252,8 +3310,8 @@ var PARTY_MEMBERS = [
     role: '神戶港灣領航員',
     group: 'kobe',
     groupLabel: '神戶先行團',
-    outbound: '2026/2/17 (三) 13:00 星宇 JX1834 (TPE → UKB 神戶)',
-    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    outbound: '2027/2/17 (三) 13:00 星宇 JX1834 (TPE → UKB 神戶)',
+    inbound: '2027/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
     memo: '2/17 先與 Ruby 飛抵神戶，2/18 下午再一起從神戶前往大阪會合！'
   },
   {
@@ -3263,8 +3321,8 @@ var PARTY_MEMBERS = [
     role: '神戶星光吟遊詩人',
     group: 'kobe',
     groupLabel: '神戶先行團',
-    outbound: '2026/2/17 (三) 13:00 星宇 JX1834 (TPE → UKB 神戶)',
-    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    outbound: '2027/2/17 (三) 13:00 星宇 JX1834 (TPE → UKB 神戶)',
+    inbound: '2027/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
     memo: '2/17 先與品翰飛抵神戶，2/18 下午再一起從神戶前往大阪會合！'
   },
   {
@@ -3274,8 +3332,8 @@ var PARTY_MEMBERS = [
     role: '大阪首發斥候',
     group: 'osaka',
     groupLabel: '直飛大阪團',
-    outbound: '2026/2/18 (四) 09:20 星宇 JX822 (TPE → KIX)',
-    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    outbound: '2027/2/18 (四) 09:20 星宇 JX822 (TPE → KIX)',
+    inbound: '2027/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
     memo: '與俊諺、子濬 2/18 一起從桃園直飛關西機場前往大阪基地！'
   },
   {
@@ -3285,8 +3343,8 @@ var PARTY_MEMBERS = [
     role: '大阪首發戰士',
     group: 'osaka',
     groupLabel: '直飛大阪團',
-    outbound: '2026/2/18 (四) 09:20 星宇 JX822 (TPE → KIX)',
-    inbound: '2026/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
+    outbound: '2027/2/18 (四) 09:20 星宇 JX822 (TPE → KIX)',
+    inbound: '2027/2/24 (三) 14:00 星宇 JX823 (KIX → TPE)',
     memo: '與俊諺、韋任 2/18 一起從桃園直飛關西機場前往大阪基地！'
   }
 ];
@@ -6246,7 +6304,87 @@ function addPrivateExpense() {
   showToast('已記錄到個人私帳！');
 }
 
+var pendingDeletePrivId = null;
+
+function openEditPrivateExpense(id) {
+  var target = privateExpenses.filter(function(x) { return x.id === id; })[0];
+  if (!target) return;
+
+  document.getElementById('edit-priv-id').value = target.id;
+  var catSel = document.getElementById('edit-priv-cat');
+  if (catSel) {
+    var hasCat = false;
+    for (var i = 0; i < catSel.options.length; i++) {
+      if (catSel.options[i].value === target.cat) { hasCat = true; break; }
+    }
+    if (!hasCat && target.cat) {
+      var opt = document.createElement('option');
+      opt.value = target.cat;
+      opt.textContent = target.cat;
+      catSel.appendChild(opt);
+    }
+    catSel.value = target.cat || '🛍️ 購物戰利品';
+  }
+  document.getElementById('edit-priv-title').value = target.title || '';
+  document.getElementById('edit-priv-currency').value = target.currency || 'JPY';
+  document.getElementById('edit-priv-amount').value = target.amount || '';
+  openModal('edit-priv-modal');
+}
+
+function saveEditedPrivateExpense() {
+  var id = document.getElementById('edit-priv-id').value;
+  var cat = document.getElementById('edit-priv-cat').value;
+  var title = document.getElementById('edit-priv-title').value.trim();
+  var currency = document.getElementById('edit-priv-currency').value;
+  var amount = parseFloat(document.getElementById('edit-priv-amount').value);
+
+  if (!title) { showToast('請輸入消費項目！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+
+  var targetIdx = -1;
+  for (var i = 0; i < privateExpenses.length; i++) {
+    if (privateExpenses[i].id === id) { targetIdx = i; break; }
+  }
+  if (targetIdx === -1) return;
+
+  privateExpenses[targetIdx] = {
+    id: id,
+    cat: cat,
+    title: title,
+    currency: currency,
+    amount: amount,
+    createdAt: privateExpenses[targetIdx].createdAt || new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+  };
+
+  saveVaultState();
+  renderPrivateVault();
+  closeModal('edit-priv-modal');
+  showToast('已更新個人私帳項目！');
+}
+
 function deletePrivateExpense(id) {
+  var target = privateExpenses.filter(function(x) { return x.id === id; })[0];
+  if (!target) return;
+
+  pendingDeletePrivId = id;
+  var sym = (target.currency === 'JPY') ? '¥' : 'NT$';
+  var infoBox = document.getElementById('confirm-del-priv-info');
+  if (infoBox) {
+    infoBox.innerHTML =
+      '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold; margin-bottom:4px;">' + escapeHtml(target.cat || '📦 其他') + '</div>' +
+      '<div style="font-size:17px; font-weight:bold; color:var(--text-main); margin-bottom:6px;">📌 ' + escapeHtml(target.title) + '</div>' +
+      '<div style="font-size:15px; font-weight:bold; color:#dc2626;">💰 金額：' + sym + Number(target.amount).toLocaleString() + '（' + target.currency + '）</div>' +
+      (target.createdAt ? '<div style="font-size:11px; color:var(--text-muted); margin-top:6px;">🕒 記錄時間：' + escapeHtml(target.createdAt) + '</div>' : '');
+  }
+  openModal('confirm-del-priv-modal');
+}
+
+function executeDeletePrivateExpense() {
+  var id = pendingDeletePrivId;
+  pendingDeletePrivId = null;
+  closeModal('confirm-del-priv-modal');
+  if (!id) return;
+
   privateExpenses = privateExpenses.filter(function(x) { return x.id !== id; });
   saveVaultState();
   renderPrivateVault();
@@ -6290,12 +6428,13 @@ function renderPrivateVault() {
     var sym = (item.currency === 'JPY') ? '¥' : 'NT$';
     return '<div class="expense-card">' +
       '<div style="flex:1; min-width:0;">' +
-        '<div style="font-size:12px; color:var(--accent-gold); font-weight:bold;">' + item.cat + ' • ' + (item.createdAt || '') + '</div>' +
-        '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + item.title + '</div>' +
+        '<div style="font-size:12px; color:var(--accent-gold); font-weight:bold;">' + escapeHtml(item.cat) + ' • ' + escapeHtml(item.createdAt || '') + '</div>' +
+        '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + escapeHtml(item.title) + '</div>' +
       '</div>' +
-      '<div style="display:flex; align-items:center; gap:8px;">' +
-        '<span style="font-size:16px; font-weight:bold; color:var(--text-main);">' + sym + Number(item.amount).toLocaleString() + '</span>' +
-        '<button class="px-btn px-btn-sm" onclick="deletePrivateExpense(\'' + item.id + '\')" style="padding:2px 6px; font-size:11px;">刪</button>' +
+      '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
+        '<span style="font-size:16px; font-weight:bold; color:var(--text-main); margin-right:2px;">' + sym + Number(item.amount).toLocaleString() + '</span>' +
+        '<button class="px-btn px-btn-blue px-btn-sm" onclick="openEditPrivateExpense(\'' + item.id + '\')" style="padding:3px 7px; font-size:12px;">改</button>' +
+        '<button class="px-btn px-btn-sm" onclick="deletePrivateExpense(\'' + item.id + '\')" style="padding:3px 7px; font-size:12px;">刪</button>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -6311,7 +6450,7 @@ document.addEventListener('keydown', function(e) {
       closeFlashcard();
       return;
     }
-    var modals = ['confirm-del-pub-modal', 'guild-modal', 'base-modal', 'currency-modal', 'translate-modal', 'items-modal', 'quest-modal', 'vault-modal', 'edit-pub-modal', 'wip-modal'];
+    var modals = ['confirm-del-pub-modal', 'confirm-del-priv-modal', 'edit-priv-modal', 'guild-modal', 'base-modal', 'currency-modal', 'translate-modal', 'items-modal', 'quest-modal', 'vault-modal', 'edit-pub-modal', 'wip-modal'];
     for (var i = 0; i < modals.length; i++) closeModal(modals[i]);
   }
 });
