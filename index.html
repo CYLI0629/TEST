@@ -2633,6 +2633,26 @@
   </div>
 </div>
 
+<!-- ================= DELETE CONFIRMATION MODAL FOR PUBLIC EXPENSE ================= -->
+<div class="modal-overlay" id="confirm-del-pub-modal" onclick="closeOnBackdrop(event, 'confirm-del-pub-modal')" style="z-index: 1100;">
+  <div class="modal-window edit-modal-box" style="border-color: #dc2626;">
+    <div class="modal-header" style="background: #fee2e2; border-bottom-color: #dc2626;">
+      <h3 style="color: #991b1b;"><span>⚠️</span> 確認刪除此筆公帳？</h3>
+      <button class="close-btn" onclick="closeModal('confirm-del-pub-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:14px; color:var(--text-main); margin-bottom:10px;">
+        刪除後將同步從雲端試算表移除，請確認以下明細是否無誤：
+      </div>
+      <div id="confirm-del-pub-info" style="background:var(--bg-card); border:2px solid var(--border-dark); padding:12px; margin-bottom:14px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-sm" onclick="closeModal('confirm-del-pub-modal')">取消保留</button>
+        <button type="button" class="px-btn px-btn-sm" id="confirm-del-pub-btn" onclick="executeDeletePublicExpense()" style="background:#dc2626; color:#fff; border-color:var(--border-dark);">🗑️ 確定刪除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="wip-modal" onclick="closeOnBackdrop(event, 'wip-modal')">
   <div class="modal-window wip-dialog">
     <div style="font-size: 36px; margin-bottom: 8px;">🚧</div>
@@ -3011,95 +3031,724 @@ var DEFAULT_PACKING_CATEGORIES = [
 
 var SHOP_ITEMS = [
   {
-    id: 's_bato',
-    cat: 'snack',
-    catLabel: '🍘 零食伴手禮',
-    name: 'Bâton d\'or 貴婦版 Pocky',
-    desc: '大阪梅田阪急百貨限定排隊名產，澄化奶油香氣超濃郁，送禮體面。',
-    stores: '阪急百貨 梅田本店 B1F / 高島屋大阪店',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" fill="#d97706"/><rect x="4" y="3" width="8" height="4" fill="#fef3c7"/><rect x="5" y="8" width="1" height="5" fill="#78350f"/><rect x="8" y="8" width="1" height="5" fill="#78350f"/><rect x="10" y="8" width="1" height="5" fill="#78350f"/></svg>'
+    id: "s_001",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Brulee Merize 烤布蕾塔",
+    desc: "阪神梅田本店限定人氣甜點，焦糖炙燒香氣與酥脆塔皮超迷人，排隊必買伴手禮。",
+    stores: "阪神梅田本店地下 1 樓",
+    photoUrl: "001.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><ellipse cx=\"8\" cy=\"10\" rx=\"6\" ry=\"3\" fill=\"#eab308\"/><rect x=\"2\" y=\"7\" width=\"12\" height=\"3\" fill=\"#fde047\"/><ellipse cx=\"8\" cy=\"7\" rx=\"6\" ry=\"3\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"2\" fill=\"#92400e\"/></svg>"
   },
   {
-    id: 's_551',
-    cat: 'food',
-    catLabel: '🍜 美食名產',
-    name: '551 HORAI 蓬萊豬肉包＆燒賣',
-    desc: '大阪靈魂美食！現蒸熱騰騰當宵夜超讚（注意：肉包不可帶回台灣，務必在日本吃完！）。',
-    stores: '難波本店 / 新大阪站 / 關西機場航廈',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" fill="#dc2626"/><circle cx="6" cy="8" r="2.5" fill="#fffbeb"/><circle cx="10" cy="8" r="2.5" fill="#fffbeb"/><rect x="5" y="6" width="2" height="1" fill="#f59e0b"/><rect x="9" y="6" width="2" height="1" fill="#f59e0b"/></svg>'
+    id: "s_002",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "鴨to蔥 泡麵",
+    desc: "東京上野名店「鴨to蔥」監製杯麵，鴨肉鮮甜湯頭搭配蔥香，超商宵夜首選。",
+    stores: "Lawson, 7-11, FamilyMart",
+    photoUrl: "002.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
   },
   {
-    id: 's_rikuro',
-    cat: 'snack',
-    catLabel: '🍘 零食伴手禮',
-    name: 'Rikuro 老爺爺起司蛋糕',
-    desc: '剛出爐會搖晃的空氣感起司蛋糕，底部有葡萄乾，冷熱都好吃。',
-    stores: '難波本店 / 大丸心齋橋店 / JR新大阪站',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><ellipse cx="8" cy="10" rx="6" ry="3" fill="#eab308"/><rect x="2" y="7" width="12" height="3" fill="#fde047"/><ellipse cx="8" cy="7" rx="6" ry="3" fill="#facc15"/><rect x="6" y="6" width="4" height="2" fill="#92400e"/></svg>'
+    id: "s_003",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Lawson 北海道生奶油Q彈生乳捲",
+    desc: "Lawson 招牌經典甜點，濃郁北海道鮮奶油搭配Q彈蛋糕體，幾乎每天都想吃一個。",
+    stores: "Lawson",
+    photoUrl: "003.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><ellipse cx=\"8\" cy=\"10\" rx=\"6\" ry=\"3\" fill=\"#eab308\"/><rect x=\"2\" y=\"7\" width=\"12\" height=\"3\" fill=\"#fde047\"/><ellipse cx=\"8\" cy=\"7\" rx=\"6\" ry=\"3\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"2\" fill=\"#92400e\"/></svg>"
   },
   {
-    id: 's_kyoto_matcha',
-    cat: 'snack',
-    catLabel: '🍘 零食伴手禮',
-    name: '京都北山 MALEBRANCHE 茶之菓',
-    desc: '濃厚宇治抹茶餅乾夾白巧克力，京都必買第一名伴手禮。',
-    stores: '京都車站伊勢丹 / 清水坂店 / 嵐山店',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="3" y="4" width="10" height="8" fill="#15803d"/><rect x="4" y="7" width="8" height="2" fill="#fffdf9"/><rect x="5" y="5" width="6" height="1" fill="#86efac"/></svg>'
+    id: "s_004",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Lawson premium 奶油蛋糕捲",
+    desc: "經典款厚實生乳捲，奶香醇厚不膩口，方便直接用湯匙挖著吃。",
+    stores: "Lawson",
+    photoUrl: "004.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><ellipse cx=\"8\" cy=\"10\" rx=\"6\" ry=\"3\" fill=\"#eab308\"/><rect x=\"2\" y=\"7\" width=\"12\" height=\"3\" fill=\"#fde047\"/><ellipse cx=\"8\" cy=\"7\" rx=\"6\" ry=\"3\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"2\" fill=\"#92400e\"/></svg>"
   },
   {
-    id: 's_eve',
-    cat: 'drug',
-    catLabel: '💊 藥妝美妝',
-    name: 'EVE 止痛藥 / 大正百保能感冒微粒',
-    desc: '台灣人赴日藥妝必補常備藥（注意海關每人每種藥品攜帶上限規定）。',
-    stores: '松本清 / 大國藥妝 / OS Drug（心齋橋・難波）',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="8" fill="#2563eb"/><rect x="3" y="5" width="10" height="6" fill="#ffffff"/><rect x="7" y="6" width="2" height="4" fill="#dc2626"/><rect x="6" y="7" width="4" height="2" fill="#dc2626"/></svg>'
+    id: "s_005",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Lawson 鮮奶油銅鑼燒",
+    desc: "鬆軟外皮夾入滿滿北海道鮮奶油與紅豆餡，日本超商高CP值下午茶。",
+    stores: "Lawson",
+    photoUrl: "005.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><ellipse cx=\"8\" cy=\"10\" rx=\"6\" ry=\"3\" fill=\"#eab308\"/><rect x=\"2\" y=\"7\" width=\"12\" height=\"3\" fill=\"#fde047\"/><ellipse cx=\"8\" cy=\"7\" rx=\"6\" ry=\"3\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"2\" fill=\"#92400e\"/></svg>"
   },
   {
-    id: 's_eyemask',
-    cat: 'drug',
-    catLabel: '💊 藥妝美妝',
-    name: '休足時間＆花王蒸氣眼罩',
-    desc: '每天暴走兩萬步後貼小腿的救星，建議第一天晚上就先買來回民宿貼！',
-    stores: '各大藥妝店 / 唐吉訶德（天下茶屋站周邊超市藥妝）',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="2" y="5" width="12" height="6" rx="2" fill="#f472b6"/><rect x="4" y="7" width="3" height="2" fill="#fff"/><rect x="9" y="7" width="3" height="2" fill="#fff"/></svg>'
+    id: "s_006",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Lawson 可麗露",
+    desc: "外殼微脆焦香、內裡濕潤Q彈，超商就能買到的道地法式小點心。",
+    stores: "Lawson",
+    photoUrl: "006.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><ellipse cx=\"8\" cy=\"10\" rx=\"6\" ry=\"3\" fill=\"#eab308\"/><rect x=\"2\" y=\"7\" width=\"12\" height=\"3\" fill=\"#fde047\"/><ellipse cx=\"8\" cy=\"7\" rx=\"6\" ry=\"3\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"2\" fill=\"#92400e\"/></svg>"
   },
   {
-    id: 's_usj',
-    cat: 'souvenir',
-    catLabel: '🎁 紀念品雜貨',
-    name: 'USJ 環球影城爆米花桶',
-    desc: '園區內各式可愛爆米花桶，等你來收集~',
-    stores: '日本環球影城園區內各主題商店',
-    photoUrl: 'star.jpg',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6" fill="#facc15"/><rect x="6" y="6" width="1" height="2" fill="#111827"/><rect x="9" y="6" width="1" height="2" fill="#111827"/></svg>'
+    id: "s_007",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "Lawson 炸雞君",
+    desc: "Lawson 國民炸物小點！一口大小多汁嫩雞，逛街嘴饞或配飲料必買。",
+    stores: "Lawson",
+    photoUrl: "007.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"10\" fill=\"#dc2626\"/><circle cx=\"6\" cy=\"8\" r=\"2.5\" fill=\"#fffbeb\"/><circle cx=\"10\" cy=\"8\" r=\"2.5\" fill=\"#fffbeb\"/><rect x=\"5\" y=\"6\" width=\"2\" height=\"1\" fill=\"#f59e0b\"/><rect x=\"9\" y=\"6\" width=\"2\" height=\"1\" fill=\"#f59e0b\"/></svg>"
   },
   {
-    id: 's_omamori',
-    cat: 'souvenir',
-    catLabel: '🎁 紀念品雜貨',
-    name: '勝尾寺達摩不倒翁 / 京都神社御守',
-    desc: '勝尾寺滿山遍野的迷你勝利達摩（抽籤詩達摩），帶回家擺桌上超可愛！',
-    stores: '箕面勝尾寺 / 清水寺 / 伏見稻荷大社',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#dc2626"/><rect x="5" y="4" width="6" height="4" fill="#fed7aa"/><rect x="5" y="5" width="2" height="2" fill="#111827"/><rect x="9" y="5" width="2" height="2" fill="#111827"/><rect x="6" y="10" width="4" height="2" fill="#facc15"/></svg>'
+    id: "s_008",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "全家 束縛牛乳",
+    desc: "超人氣濃醇鮮乳，奶香濃厚順口，早上配麵包或單喝都超讚。",
+    stores: "FamilyMart",
+    photoUrl: "008.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#2563eb\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#93c5fd\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"5\" fill=\"#ffffff\"/></svg>"
   },
   {
-    id: 's_ichiran',
-    cat: 'food',
-    catLabel: '🍜 美食名產',
-    name: '一蘭拉麵博多細麵禮盒（含秘傳辣粉）',
-    desc: '5入盒裝方便塞行李箱，回台灣半夜想吃拉麵自己煮還原度超高。',
-    stores: '一蘭拉麵道頓堀店 / 唐吉訶德 / 關西機場免稅店',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><path d="M2,7 H14 L12,13 H4 Z" fill="#18181b"/><rect x="3" y="6" width="10" height="2" fill="#fde047"/><circle cx="8" cy="6" r="1.5" fill="#dc2626"/></svg>'
+    id: "s_009",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "全家 FAMIMA CAFÉ 冰沙系列",
+    desc: "全家冷凍庫人氣商品，倒入咖啡機現加牛奶或咖啡攪拌，清涼消暑。",
+    stores: "FamilyMart",
+    photoUrl: "009.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#38bdf8\"/><rect x=\"5\" y=\"4\" width=\"6\" height=\"4\" fill=\"#e0f2fe\"/><rect x=\"7\" y=\"10\" width=\"2\" height=\"4\" fill=\"#d97706\"/></svg>"
   },
   {
-    id: 's_other_bag',
-    cat: 'other',
-    catLabel: '⚡ 其他好物',
-    name: '日本限定潮牌 / Montbell 機能服飾 / 扭蛋',
-    desc: '日本買 Montbell 羽絨衣與風衣價差超大！心齋橋與日本橋扭蛋機也必轉。',
-    stores: 'Montbell 難波店 / 梅田 LUCUA / 日本橋電電街',
-    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="4" y="3" width="8" height="10" fill="#2563eb"/><rect x="2" y="4" width="2" height="6" fill="#1d4ed8"/><rect x="12" y="4" width="2" height="6" fill="#1d4ed8"/><rect x="7" y="4" width="2" height="9" fill="#93c5fd"/></svg>'
+    id: "s_010",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "全家 炸雞排",
+    desc: "外皮酥脆、肉汁飽滿的經典超商炸雞排，宵夜罪惡美食代表。",
+    stores: "FamilyMart",
+    photoUrl: "010.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"10\" fill=\"#dc2626\"/><circle cx=\"6\" cy=\"8\" r=\"2.5\" fill=\"#fffbeb\"/><circle cx=\"10\" cy=\"8\" r=\"2.5\" fill=\"#fffbeb\"/><rect x=\"5\" y=\"6\" width=\"2\" height=\"1\" fill=\"#f59e0b\"/><rect x=\"9\" y=\"6\" width=\"2\" height=\"1\" fill=\"#f59e0b\"/></svg>"
+  },
+  {
+    id: "s_011",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "全家 水果乾",
+    desc: "保留果肉香氣與微酸甜口感，小包裝方便隨身攜帶解饞。",
+    stores: "FamilyMart",
+    photoUrl: "011.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#2563eb\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#93c5fd\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"5\" fill=\"#ffffff\"/></svg>"
+  },
+  {
+    id: "s_012",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "7-11 砂糖樹餅乾",
+    desc: "7-11 限定聯名人氣伴手禮，香濃奶霜夾心搭配酥脆穀物餅乾，送禮自用兩相宜。",
+    stores: "7-Eleven",
+    photoUrl: "012.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_013",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "7-11 堅果巧克力",
+    desc: "香脆堅果裹上濃郁可可，口感層次豐富，追劇或搭車小零食。",
+    stores: "7-Eleven",
+    photoUrl: "013.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_014",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "7-11 現打冰沙",
+    desc: "7-11 話題現打果昔/冰沙機，直接從冷凍櫃拿取放進機器現打超有趣。",
+    stores: "7-Eleven",
+    photoUrl: "014.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#38bdf8\"/><rect x=\"5\" y=\"4\" width=\"6\" height=\"4\" fill=\"#e0f2fe\"/><rect x=\"7\" y=\"10\" width=\"2\" height=\"4\" fill=\"#d97706\"/></svg>"
+  },
+  {
+    id: "s_015",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "7-11 砂肝炭火燒",
+    desc: "炭火香氣十足、口感彈牙有嚼勁，超適合當下酒菜或宵夜小點。",
+    stores: "7-Eleven",
+    photoUrl: "015.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_016",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "7-11 海帶蛤蜊拉麵",
+    desc: "湯頭充滿海帶與蛤蜊的鮮美海味，清爽不油膩的超商人氣杯麵。",
+    stores: "7-Eleven",
+    photoUrl: "016.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_017",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "7-11 中本蒙古拉麵 辛旨味噌",
+    desc: "名店「蒙古タンメン中本」聯名，濃郁味噌搭配過癮辣油，愛吃辣必買！",
+    stores: "7-Eleven",
+    photoUrl: "017.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_018",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "樂敦 眼藥水",
+    desc: "舒緩長時間看螢幕與逛街的眼睛疲勞，清涼感十足的日本藥妝常備款。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "018.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_019",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "樂敦 V5眼睛睡眠雙重保養素",
+    desc: "添加葉黃素等護眼成分，兼顧日常晶亮保養與夜間休息的機能保健品。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "019.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_020",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "Wakamodo若元錠",
+    desc: "日本家庭常備腸胃保健錠，幫助消化、調整腸胃機能，出國大吃大喝好幫手。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "020.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_021",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "大正感冒藥",
+    desc: "日本藥妝店必補經典綜合感冒藥（注意海關攜帶數量限制）。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "021.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_022",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "太田胃散",
+    desc: "日本經典漢方腸胃藥，吃太飽、胃脹氣或消化不良時超實用。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "022.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_023",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "龍角散",
+    desc: "潤喉舒緩喉嚨不適必備，獨立小包裝隨身攜帶超方便。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "023.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_024",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "休足時間 足底穴位舒爽按摩足貼",
+    desc: "關西暴走兩萬步救星！睡前貼在腳底與小腿，隔天雙腿瞬間復活。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "024.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_025",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "MINTIA涼糖",
+    desc: "超薄盒裝不佔空間，多種清涼水果與薄荷口味，隨時保持口氣清新。",
+    stores: "Lawson, 7-11, FamilyMart, Donki",
+    photoUrl: "025.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_026",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "小林製藥 Nodonuru 喉嚨噴劑",
+    desc: "長噴嘴設計可直接精準噴在喉嚨不適處，隨身攜帶防護必備。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "026.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_027",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "獅王 PAIR ACNE 痘痘藥膏",
+    desc: "日本藥妝人氣痘痘護理軟膏，質地清爽好吸收，外出突發冒痘急救用。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "027.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_028",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "池田模範堂 Muhi無比滴 蚊蟲叮咬止癢液",
+    desc: "海綿頭設計不沾手，清涼止癢效果快，居家旅行常備小物。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "028.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_029",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "DHC 速攻藍莓精華",
+    desc: "高濃度藍莓精華搭配葉黃素，快速吸收、適合長時間用眼的3C族群。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "029.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_030",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "quality 1st 面膜",
+    desc: "日本熱銷高保濕美容液面膜，敷完水潤透亮，冬天乾燥肌救星。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "030.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_031",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "獅王衣物去漬筆",
+    desc: "吃拉麵、燒肉不小心噴到衣服的急救神器！隨身放包包超安心。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "031.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_032",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "LuLuLun 面膜",
+    desc: "日本國民級日常保濕面膜，多片盒裝高CP值，每天敷也不心疼。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "032.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_033",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "LOXONIN EX 痠痛貼布",
+    desc: "針對肩頸與腰背痠痛的強效鎮痛貼布，逛街搬戰利品後的舒緩好物。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "033.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_034",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "TRANSINO White C 美白錠",
+    desc: "日本藥妝人氣維他命C亮白保健錠，日常保養與曬後修護推薦。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "034.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"8\" fill=\"#2563eb\"/><rect x=\"3\" y=\"5\" width=\"10\" height=\"6\" fill=\"#ffffff\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"4\" fill=\"#dc2626\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"2\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    id: "s_035",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "Biore草本木質洗手慕斯",
+    desc: "療癒草本木質香氣搭配綿密泡沫，洗手同時享受森林般清新感。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "035.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_036",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "第一三共 藥用護齒牙膏",
+    desc: "針對牙齦護理與預防牙周不適的藥用牙膏，回購率超高。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "036.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_037",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "Hamigakido藥用清新牙膏",
+    desc: "主打深層清潔與長效口氣清新，日本藥妝店熱門話題牙膏。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "037.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_038",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "7-11 炸熱狗",
+    desc: "7-11 櫃台熱食區經典炸熱狗，外酥內嫩、刷上番茄醬與黃芥末超對味。",
+    stores: "7-Eleven",
+    photoUrl: "038.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"10\" fill=\"#dc2626\"/><circle cx=\"6\" cy=\"8\" r=\"2.5\" fill=\"#fffbeb\"/><circle cx=\"10\" cy=\"8\" r=\"2.5\" fill=\"#fffbeb\"/><rect x=\"5\" y=\"6\" width=\"2\" height=\"1\" fill=\"#f59e0b\"/><rect x=\"9\" y=\"6\" width=\"2\" height=\"1\" fill=\"#f59e0b\"/></svg>"
+  },
+  {
+    id: "s_039",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "桃子水/白葡萄水",
+    desc: "日本販賣機與超商必喝果汁水，果香清爽甜度適中，每天都要來一瓶。",
+    stores: "Lawson, 7-11, FamilyMart, Donki",
+    photoUrl: "039.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#2563eb\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#93c5fd\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"5\" fill=\"#ffffff\"/></svg>"
+  },
+  {
+    id: "s_040",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "固力果 果實冰",
+    desc: "一顆顆圓滾滾的濃縮果汁冰球，外層微脆、內餡像冰沙般綿密。",
+    stores: "Lawson, 7-11, FamilyMart",
+    photoUrl: "040.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#38bdf8\"/><rect x=\"5\" y=\"4\" width=\"6\" height=\"4\" fill=\"#e0f2fe\"/><rect x=\"7\" y=\"10\" width=\"2\" height=\"4\" fill=\"#d97706\"/></svg>"
+  },
+  {
+    id: "s_041",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "森永 餅乾雪糕三明治",
+    desc: "香酥餅乾夾著濃郁香草冰淇淋與巧克力脆片，口感超滿足。",
+    stores: "Lawson, 7-11, FamilyMart",
+    photoUrl: "041.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#38bdf8\"/><rect x=\"5\" y=\"4\" width=\"6\" height=\"4\" fill=\"#e0f2fe\"/><rect x=\"7\" y=\"10\" width=\"2\" height=\"4\" fill=\"#d97706\"/></svg>"
+  },
+  {
+    id: "s_042",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "OHAYO焦糖烤布蕾冰淇淋 原味/巧克力",
+    desc: "超商神級甜點冰品！表面有真正焦糖脆片，苦甜焦糖與濃郁奶香完美結合。",
+    stores: "Lawson, 7-11, FamilyMart, Donki",
+    photoUrl: "042.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#38bdf8\"/><rect x=\"5\" y=\"4\" width=\"6\" height=\"4\" fill=\"#e0f2fe\"/><rect x=\"7\" y=\"10\" width=\"2\" height=\"4\" fill=\"#d97706\"/></svg>"
+  },
+  {
+    id: "s_043",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "OHAYO No.1布丁",
+    desc: "日本銷售冠軍級別鮮奶布丁，滑順綿密、蛋奶香氣十足。",
+    stores: "Lawson, 7-11, FamilyMart, Donki",
+    photoUrl: "043.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#38bdf8\"/><rect x=\"5\" y=\"4\" width=\"6\" height=\"4\" fill=\"#e0f2fe\"/><rect x=\"7\" y=\"10\" width=\"2\" height=\"4\" fill=\"#d97706\"/></svg>"
+  },
+  {
+    id: "s_044",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Haagen-Dazs 哈根達斯",
+    desc: "日本限定口味種類超豐富，價格比台灣親民許多，每天飯後必吃！",
+    stores: "Lawson, 7-11, FamilyMart",
+    photoUrl: "044.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#38bdf8\"/><rect x=\"5\" y=\"4\" width=\"6\" height=\"4\" fill=\"#e0f2fe\"/><rect x=\"7\" y=\"10\" width=\"2\" height=\"4\" fill=\"#d97706\"/></svg>"
+  },
+  {
+    id: "s_045",
+    cat: "other",
+    catLabel: "⚡ 其他好物",
+    name: "3Coins 真空行李壓縮袋 & 迷你壓縮器",
+    desc: "戰利品塞爆行李箱救星！搭配迷你電動抽氣泵，幾秒就能把厚衣物壓扁。",
+    stores: "3Coins",
+    photoUrl: "045.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
+  },
+  {
+    id: "s_046",
+    cat: "other",
+    catLabel: "⚡ 其他好物",
+    name: "3Coins 半透明收納袋 L & LL",
+    desc: "大容量半透明網格收納袋，分類裝衣物與戰利品一目了然，便宜又耐用。",
+    stores: "3Coins",
+    photoUrl: "046.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
+  },
+  {
+    id: "s_047",
+    cat: "other",
+    catLabel: "⚡ 其他好物",
+    name: "3Coins 防潑水可折疊行李袋",
+    desc: "可直接套在行李箱拉桿上的輕量折疊旅行袋，回程托運擴充容量神器。",
+    stores: "3Coins",
+    photoUrl: "047.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
+  },
+  {
+    id: "s_048",
+    cat: "other",
+    catLabel: "⚡ 其他好物",
+    name: "3Coins 行李束帶",
+    desc: "高CP值旅行行李束帶，固定行李箱並增加辨識度，不怕在轉盤拿錯箱子。",
+    stores: "3Coins",
+    photoUrl: "048.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
+  },
+  {
+    id: "s_049",
+    cat: "other",
+    catLabel: "⚡ 其他好物",
+    name: "3Coins 1盒6用微波爐調理",
+    desc: "集結多種料理功能的微波爐調理盒，日本平價生活雜貨巧思好物。",
+    stores: "3Coins",
+    photoUrl: "049.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
+  },
+  {
+    id: "s_050",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 馬力歐能量手環",
+    desc: "進入超級任天堂世界必備！可感應敲磚塊收集金幣，園區互動體驗滿分。",
+    stores: "環球影城",
+    photoUrl: "050.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
+  },
+  {
+    id: "s_051",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 哈利波特貓頭鷹",
+    desc: "可固定在肩膀上的嘿美貓頭鷹玩偶，哈利波特園區拍照打卡超吸睛。",
+    stores: "環球影城",
+    photoUrl: "051.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
+  },
+  {
+    id: "s_052",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 無敵星星、問號鑰匙圈",
+    desc: "經典瑪利歐無敵星星與問號磚塊造型吊飾，掛在背包或當伴手禮超可愛。",
+    stores: "環球影城",
+    photoUrl: "052.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
+  },
+  {
+    id: "s_053",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 哈利波特魔杖",
+    desc: "活米村施法互動必備魔杖！在園區指定地點揮動魔杖就能觸發魔法特效。",
+    stores: "環球影城",
+    photoUrl: "053.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
+  },
+  {
+    id: "s_054",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "桃屋 奶油蒜片",
+    desc: "香脆蒜片浸泡在特調奶油香油中，配牛排、炒飯或拌麵都瞬間升級。",
+    stores: "Donki",
+    photoUrl: "054.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
+  },
+  {
+    id: "s_055",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "蛋黃醬油包",
+    desc: "淋在熱騰騰白飯上就能享受濃郁蛋黃醬油拌飯風味，懶人料理神器。",
+    stores: "Donki",
+    photoUrl: "055.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
+  },
+  {
+    id: "s_056",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "雞皮餅乾",
+    desc: "唐吉訶德超人氣下酒零食，卡滋卡滋超酥脆雞皮餅乾，越吃越涮嘴。",
+    stores: "Donki",
+    photoUrl: "056.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_057",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Pablo 起司塔夾心餅乾",
+    desc: "將大阪名物起司塔變成方便攜帶的夾心餅乾，起司香氣濃郁。",
+    stores: "Donki",
+    photoUrl: "057.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_058",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "LeTAO 大吉嶺紅茶巧克力夾心餅乾",
+    desc: "小樽洋菓子名店 LeTAO 出品，大吉嶺紅茶香氣與濃郁巧克力完美融合。",
+    stores: "關西機場免稅店",
+    photoUrl: "058.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_059",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "京都辣油香鬆",
+    desc: "京都人氣排隊伴手禮，香辣不嗆的九條蔥辣油香鬆，配飯或拌麵超下飯。",
+    stores: "二年坂, 錦市場, 關西機場免稅店",
+    photoUrl: "059.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
+  },
+  {
+    id: "s_060",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "PISTA&TOKYO 開心果三明治",
+    desc: "開心果控必買！香濃開心果奶油夾心搭配酥脆餅乾，機場免稅店熱門禮盒。",
+    stores: "關西機場免稅店",
+    photoUrl: "060.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_061",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "Osaka Takara 帝王蟹脆餅",
+    desc: "充滿濃郁蟹肉鮮味的薄脆仙貝，鹹香酥脆，關西機場伴手禮好選擇。",
+    stores: "關西機場免稅店",
+    photoUrl: "061.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_062",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "ROYCE 巧克力",
+    desc: "北海道經典生巧克力與洋芋片巧克力，入關後免稅店必帶伴手禮（可加購保冷袋）。",
+    stores: "關西機場免稅店",
+    photoUrl: "062.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_063",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "New York Perfect Cheese 起司奶油脆餅",
+    desc: "金色包裝超有質感！酥脆貓舌餅夾入香濃起司與白巧克力，機場秒殺名產。",
+    stores: "關西機場免稅店",
+    photoUrl: "063.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"2\" width=\"10\" height=\"12\" fill=\"#d97706\"/><rect x=\"4\" y=\"3\" width=\"8\" height=\"4\" fill=\"#fef3c7\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"5\" fill=\"#78350f\"/></svg>"
+  },
+  {
+    id: "s_064",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "獺祭二割三分",
+    desc: "日本清酒代表名作「獺祭 純米大吟釀 磨き二割三分」，機場免稅店入手價格超划算。",
+    stores: "關西機場免稅店",
+    photoUrl: "064.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"7\" y=\"1\" width=\"2\" height=\"4\" fill=\"#1e293b\"/><rect x=\"5\" y=\"5\" width=\"6\" height=\"9\" fill=\"#0f172a\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"5\" fill=\"#fef3c7\"/></svg>"
+  },
+  {
+    id: "s_065",
+    cat: "snack",
+    catLabel: "🍘 零食伴手禮",
+    name: "久保田 萬壽",
+    desc: "新潟名門朝日酒造頂級純米大吟釀，口感細膩滑順，送禮或收藏首選。",
+    stores: "關西機場免稅店",
+    photoUrl: "065.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"7\" y=\"1\" width=\"2\" height=\"4\" fill=\"#1e293b\"/><rect x=\"5\" y=\"5\" width=\"6\" height=\"9\" fill=\"#0f172a\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"5\" fill=\"#fef3c7\"/></svg>"
+  },
+  {
+    id: "s_066",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "Yuskin 乳霜",
+    desc: "日本經典修護乳霜，滋潤乾燥龜裂的雙手與腳跟，冬天赴日護手必備。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "066.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_067",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "堀西HORINISHI萬能香料調味粉",
+    desc: "日本露營界傳說級萬能香料粉，撒在烤肉、炸物或炒菜上都超百搭。",
+    stores: "各大藥妝店, Donki",
+    photoUrl: "067.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
+  },
+  {
+    id: "s_068",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "鹽昆布",
+    desc: "日式料理萬用提鮮神器，配白飯、拌高麗菜或做茶泡飯都超美味。",
+    stores: "Donki",
+    photoUrl: "068.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
+  },
+  {
+    id: "s_069",
+    cat: "food",
+    catLabel: "🍜 美食名產",
+    name: "唐吉訶德海苔酥",
+    desc: "唐吉訶德熱銷海苔芝麻香鬆，香氣十足、酥脆下飯，大小朋友都愛。",
+    stores: "Donki",
+    photoUrl: "069.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"5\" y=\"2\" width=\"6\" height=\"2\" fill=\"#dc2626\"/><rect x=\"4\" y=\"4\" width=\"8\" height=\"10\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"6\" fill=\"#fffbeb\"/></svg>"
+  },
+  {
+    id: "s_070",
+    cat: "drug",
+    catLabel: "💊 藥妝美妝",
+    name: "無印良品指甲滋養油",
+    desc: "無印良品斷貨王！筆型刷頭設計方便塗抹指緣，滋潤乾燥指緣超有效。",
+    stores: "無印良品",
+    photoUrl: "070.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#f472b6\"/><rect x=\"4\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/><rect x=\"9\" y=\"7\" width=\"3\" height=\"2\" fill=\"#fff\"/></svg>"
+  },
+  {
+    id: "s_071",
+    cat: "other",
+    catLabel: "⚡ 其他好物",
+    name: "睡眠噴霧",
+    desc: "無印良品人氣香氛噴霧，睡前噴在枕頭上營造放鬆舒眠的療癒氛圍。",
+    stores: "無印良品",
+    photoUrl: "071.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"4\" y=\"3\" width=\"8\" height=\"10\" fill=\"#2563eb\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"12\" y=\"4\" width=\"2\" height=\"6\" fill=\"#1d4ed8\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"9\" fill=\"#93c5fd\"/></svg>"
+  },
+  {
+    id: "s_072",
+    cat: "souvenir",
+    catLabel: "🎁 紀念品雜貨",
+    name: "環球影城 爆米花桶",
+    desc: "環球影城限定造型爆米花桶，背在身上逛園區超拉風，回家還能當收納擺飾。",
+    stores: "環球影城",
+    photoUrl: "072.jpg",
+    iconSvg: "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
   }
 ];
 
@@ -4046,61 +4695,61 @@ function updateEditPubExactSum() {
 }
 
 function initVaultFormMembers() {
-  var payerSel = document.getElementById('pub-payer');
-  if (payerSel) {
-    payerSel.innerHTML = PARTY_MEMBERS.map(function(m) {
-      var sel = (m.id === currentPlayerId) ? ' selected' : '';
-      return '<option value="' + m.id + '"' + sel + '>' + m.name + ' 先墊付</option>';
-    }).join('');
-  }
-  var exactBox = document.getElementById('pub-exact-inputs');
-  if (exactBox) {
-    exactBox.innerHTML = PARTY_MEMBERS.map(function(m) {
-      return '<div style="display:flex; align-items:center; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:3px 6px;">' +
-        '<span style="font-size:13px; font-weight:bold; min-width:46px;">' + m.name + '</span>' +
-        '<input type="number" inputmode="decimal" id="pub-exact-' + m.id + '" placeholder="0" oninput="updatePubExactSum()" style="width:100%; border:1px solid var(--border-dark); padding:3px 5px; font-family:inherit; font-size:14px;">' +
+  var payerSelect = document.getElementById('pub-payer');
+  var chipsWrap = document.getElementById('pub-split-chips');
+  var exactWrap = document.getElementById('pub-exact-inputs');
+  if (!payerSelect || !chipsWrap) return;
+
+  payerSelect.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var sel = (m.id === (currentPlayerId || 'junyan')) ? ' selected' : '';
+    return '<option value="' + m.id + '"' + sel + '>💳 ' + m.name + ' 先墊付</option>';
+  }).join('');
+
+  chipsWrap.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var isSel = selectedSplitIds.indexOf(m.id) !== -1;
+    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleSplitMember(\'' + m.id + '\')">' +
+      (isSel ? '✓ ' : '') + m.name +
+    '</span>';
+  }).join('');
+
+  if (exactWrap) {
+    exactWrap.innerHTML = PARTY_MEMBERS.map(function(m) {
+      return '<div style="display:flex; align-items:center; justify-content:space-between; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:4px 6px;">' +
+        '<span style="font-size:13px; font-weight:bold;">' + m.name + '</span>' +
+        '<input type="number" inputmode="decimal" id="pub-exact-' + m.id + '" class="vault-input-sm" placeholder="0" style="width:78px; padding:3px 6px; font-size:14px; text-align:right;" oninput="updatePubExactSum()">' +
       '</div>';
     }).join('');
   }
-  var amtInp = document.getElementById('pub-amount');
-  if (amtInp && !amtInp.dataset.boundExact) {
-    amtInp.dataset.boundExact = '1';
-    amtInp.addEventListener('input', function() {
+  var amtInput = document.getElementById('pub-amount');
+  if (amtInput) {
+    amtInput.oninput = function() {
       if (pubSplitMode === 'exact') updatePubExactSum();
-    });
+    };
   }
-  renderSplitMemberChips();
-}
-
-function renderSplitMemberChips() {
-  var box = document.getElementById('pub-split-chips');
-  if (!box) return;
-  box.innerHTML = PARTY_MEMBERS.map(function(m) {
-    var active = selectedSplitIds.indexOf(m.id) !== -1;
-    return '<span class="split-chip' + (active ? ' selected' : '') + '" onclick="toggleSplitMember(\'' + m.id + '\')">' +
-      (active ? '✓ ' : '') + m.name +
-    '</span>';
-  }).join('');
 }
 
 function toggleSplitMember(id) {
   var idx = selectedSplitIds.indexOf(id);
-  if (idx === -1) {
-    selectedSplitIds.push(id);
-  } else {
+  if (idx !== -1) {
+    if (selectedSplitIds.length <= 1) {
+      showToast('至少需要 1 位分攤成員！');
+      return;
+    }
     selectedSplitIds.splice(idx, 1);
+  } else {
+    selectedSplitIds.push(id);
   }
-  renderSplitMemberChips();
+  initVaultFormMembers();
 }
 
 function selectAllSplitMembers() {
   selectedSplitIds = PARTY_MEMBERS.map(function(m) { return m.id; });
-  renderSplitMemberChips();
+  initVaultFormMembers();
 }
 
 function getMemberNameById(id) {
-  var found = PARTY_MEMBERS.filter(function(m) { return m.id === id; })[0];
-  return found ? found.name : id;
+  var m = PARTY_MEMBERS.filter(function(x) { return x.id === id; })[0];
+  return m ? m.name : id;
 }
 
 function addPublicExpense() {
@@ -4109,63 +4758,120 @@ function addPublicExpense() {
   var amount = parseFloat(document.getElementById('pub-amount').value);
   var payer = document.getElementById('pub-payer').value;
 
-  if (!title) { showToast('請輸入消費項目名稱！'); return; }
-  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確的金額！'); return; }
+  if (!title) { showToast('請輸入項目名稱！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
 
   var item = {
-    id: 'pub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    id: 'pub_' + Date.now(),
     title: title,
     currency: currency,
     amount: amount,
     payer: payer,
     splitMode: pubSplitMode,
+    splitBetween: selectedSplitIds.slice(),
+    exactSplits: null,
     createdAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
   };
 
   if (pubSplitMode === 'exact') {
     var exactMap = {};
-    var sum = 0;
     var activeIds = [];
+    var sum = 0;
     PARTY_MEMBERS.forEach(function(m) {
       var inp = document.getElementById('pub-exact-' + m.id);
       var v = inp ? parseFloat(inp.value) : 0;
       if (!isNaN(v) && v > 0) {
         exactMap[m.id] = v;
-        sum += v;
         activeIds.push(m.id);
+        sum += v;
       }
     });
-    if (activeIds.length === 0) { showToast('請至少輸入一位成員的消費金額！'); return; }
+    if (activeIds.length === 0) {
+      showToast('請至少輸入 1 位成員的消費金額！');
+      return;
+    }
     if (Math.abs(sum - amount) > 0.01) {
       showToast('各成員金額總和 (' + sum + ') 與總金額 (' + amount + ') 不符！');
       return;
     }
     item.exactSplits = exactMap;
     item.splitBetween = activeIds;
-    PARTY_MEMBERS.forEach(function(m) {
-      var inp = document.getElementById('pub-exact-' + m.id);
-      if (inp) inp.value = '';
-    });
-    updatePubExactSum();
-  } else {
-    if (selectedSplitIds.length === 0) { showToast('請至少選擇 1 位分攤成員！'); return; }
-    item.splitBetween = selectedSplitIds.slice();
   }
 
   publicExpenses.unshift(item);
   saveVaultState();
-  document.getElementById('pub-title').value = '';
-  document.getElementById('pub-amount').value = '';
   renderPublicVault();
 
+  document.getElementById('pub-title').value = '';
+  document.getElementById('pub-amount').value = '';
+  PARTY_MEMBERS.forEach(function(m) {
+    var inp = document.getElementById('pub-exact-' + m.id);
+    if (inp) inp.value = '';
+  });
+  updatePubExactSum();
+
   if (gasWebAppUrl) {
-    pushExpenseToGas(item);
+    var statusEl = document.getElementById('vault-sync-status');
+    if (statusEl) statusEl.textContent = '⏳ 正在寫入 Google 試算表...';
+    fetch(gasWebAppUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'add', item: item })
+    })
+    .then(function() {
+      showToast('已送出至雲端公帳！');
+      setTimeout(function() { syncPublicExpenses(false); }, 1000);
+    })
+    .catch(function() {
+      showToast('已存本機，但雲端連線失敗');
+    });
   } else {
-    showToast('已記錄到本機公帳！');
+    showToast('已記錄公帳（僅暫存本機）');
   }
 }
 
+var pendingDeletePubId = null;
+
 function deletePublicExpense(id) {
+  var target = publicExpenses.filter(function(x) { return x.id === id; })[0];
+  if (!target) return;
+
+  pendingDeletePubId = id;
+  var sym = (target.currency === 'JPY') ? '¥' : 'NT$';
+  var payerName = getMemberNameById(target.payer);
+  var splitInfoHtml = '';
+
+  if (target.splitMode === 'exact' && target.exactSplits) {
+    var pairs = PARTY_MEMBERS.filter(function(m) { return parseFloat(target.exactSplits[m.id]) > 0; })
+      .map(function(m) { return m.name + ' ' + sym + Number(target.exactSplits[m.id]).toLocaleString(); });
+    splitInfoHtml = '🧮 <strong>分攤方式（各付各的）：</strong>' + (pairs.length > 0 ? pairs.join('、') : '無');
+  } else {
+    var splitters = (target.splitBetween && target.splitBetween.length > 0) ? target.splitBetween : [target.payer];
+    var splitNames = splitters.map(getMemberNameById).join('、');
+    var perShare = Math.round((parseFloat(target.amount) || 0) / splitters.length);
+    splitInfoHtml = '👥 <strong>分攤成員（' + splitters.length + '人平分，每人約 ' + sym + perShare.toLocaleString() + '）：</strong>' + splitNames;
+  }
+
+  var infoBox = document.getElementById('confirm-del-pub-info');
+  if (infoBox) {
+    infoBox.innerHTML =
+      '<div style="font-size:17px; font-weight:bold; color:var(--text-main); margin-bottom:6px;">📌 ' + target.title + '</div>' +
+      '<div style="font-size:15px; font-weight:bold; color:#dc2626; margin-bottom:6px;">💰 金額：' + sym + Number(target.amount).toLocaleString() + '（' + target.currency + '）</div>' +
+      '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold; margin-bottom:6px;">💳 先墊付人：' + payerName + '</div>' +
+      '<div style="font-size:13px; color:var(--text-main); line-height:1.45;">' + splitInfoHtml + '</div>' +
+      (target.createdAt ? '<div style="font-size:11px; color:var(--text-muted); margin-top:6px;">🕒 記錄時間：' + target.createdAt + '</div>' : '');
+  }
+
+  openModal('confirm-del-pub-modal');
+}
+
+function executeDeletePublicExpense() {
+  var id = pendingDeletePubId;
+  pendingDeletePubId = null;
+  closeModal('confirm-del-pub-modal');
+  if (!id) return;
+
   var target = publicExpenses.filter(function(x) { return x.id === id; })[0];
   if (!target) return;
 
@@ -4196,71 +4902,76 @@ function deletePublicExpense(id) {
 
 var editSelectedSplitIds = [];
 
-function openEditPublicModal(id) {
-  var item = publicExpenses.filter(function(x) { return x.id === id; })[0];
-  if (!item) return;
+function openEditPublicExpense(id) {
+  var target = publicExpenses.filter(function(x) { return x.id === id; })[0];
+  if (!target) return;
 
-  document.getElementById('edit-pub-id').value = item.id;
-  document.getElementById('edit-pub-title').value = item.title;
-  document.getElementById('edit-pub-currency').value = item.currency;
-  document.getElementById('edit-pub-amount').value = item.amount;
+  document.getElementById('edit-pub-id').value = target.id;
+  document.getElementById('edit-pub-title').value = target.title || '';
+  document.getElementById('edit-pub-currency').value = target.currency || 'JPY';
+  document.getElementById('edit-pub-amount').value = target.amount || '';
 
   var payerSel = document.getElementById('edit-pub-payer');
   payerSel.innerHTML = PARTY_MEMBERS.map(function(m) {
-    var sel = (m.id === item.payer) ? ' selected' : '';
-    return '<option value="' + m.id + '"' + sel + '>' + m.name + ' 先墊付</option>';
+    var sel = (m.id === target.payer) ? ' selected' : '';
+    return '<option value="' + m.id + '"' + sel + '>💳 ' + m.name + ' 先墊付</option>';
   }).join('');
 
-  var exactBox = document.getElementById('edit-pub-exact-inputs');
-  var exMap = item.exactSplits || {};
-  exactBox.innerHTML = PARTY_MEMBERS.map(function(m) {
-    var val = exMap[m.id] ? exMap[m.id] : '';
-    return '<div style="display:flex; align-items:center; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:3px 6px;">' +
-      '<span style="font-size:13px; font-weight:bold; min-width:46px;">' + m.name + '</span>' +
-      '<input type="number" inputmode="decimal" id="edit-pub-exact-' + m.id + '" value="' + val + '" placeholder="0" oninput="updateEditPubExactSum()" style="width:100%; border:1px solid var(--border-dark); padding:3px 5px; font-family:inherit; font-size:14px;">' +
-    '</div>';
-  }).join('');
+  editSelectedSplitIds = (target.splitBetween && target.splitBetween.length > 0)
+    ? target.splitBetween.slice()
+    : [target.payer];
 
+  renderEditSplitChips();
+
+  var exactWrap = document.getElementById('edit-pub-exact-inputs');
+  if (exactWrap) {
+    exactWrap.innerHTML = PARTY_MEMBERS.map(function(m) {
+      var val = (target.exactSplits && target.exactSplits[m.id] > 0) ? target.exactSplits[m.id] : '';
+      return '<div style="display:flex; align-items:center; justify-content:space-between; gap:4px; background:var(--bg-card); border:1px solid var(--border-dim); padding:4px 6px;">' +
+        '<span style="font-size:13px; font-weight:bold;">' + m.name + '</span>' +
+        '<input type="number" inputmode="decimal" id="edit-pub-exact-' + m.id + '" value="' + val + '" class="vault-input-sm" placeholder="0" style="width:78px; padding:3px 6px; font-size:14px; text-align:right;" oninput="updateEditPubExactSum()">' +
+      '</div>';
+    }).join('');
+  }
   var editAmtInp = document.getElementById('edit-pub-amount');
-  if (editAmtInp && !editAmtInp.dataset.boundExact) {
-    editAmtInp.dataset.boundExact = '1';
-    editAmtInp.addEventListener('input', function() {
+  if (editAmtInp) {
+    editAmtInp.oninput = function() {
       if (editPubSplitMode === 'exact') updateEditPubExactSum();
-    });
+    };
   }
 
-  editSelectedSplitIds = (item.splitBetween && item.splitBetween.length > 0)
-    ? item.splitBetween.slice()
-    : PARTY_MEMBERS.map(function(m) { return m.id; });
-  renderEditSplitMemberChips();
-
-  var mode = (item.splitMode === 'exact' && item.exactSplits) ? 'exact' : 'equal';
-  setEditPubSplitMode(mode);
-
+  setEditPubSplitMode(target.splitMode === 'exact' ? 'exact' : 'equal');
   openModal('edit-pub-modal');
 }
 
-function renderEditSplitMemberChips() {
-  var box = document.getElementById('edit-pub-split-chips');
-  if (!box) return;
-  box.innerHTML = PARTY_MEMBERS.map(function(m) {
-    var active = editSelectedSplitIds.indexOf(m.id) !== -1;
-    return '<span class="split-chip' + (active ? ' selected' : '') + '" onclick="toggleEditSplitMember(\'' + m.id + '\')">' +
-      (active ? '✓ ' : '') + m.name +
+function renderEditSplitChips() {
+  var chipsWrap = document.getElementById('edit-pub-split-chips');
+  if (!chipsWrap) return;
+  chipsWrap.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var isSel = editSelectedSplitIds.indexOf(m.id) !== -1;
+    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleEditSplitMember(\'' + m.id + '\')">' +
+      (isSel ? '✓ ' : '') + m.name +
     '</span>';
   }).join('');
 }
 
 function toggleEditSplitMember(id) {
   var idx = editSelectedSplitIds.indexOf(id);
-  if (idx === -1) editSelectedSplitIds.push(id);
-  else editSelectedSplitIds.splice(idx, 1);
-  renderEditSplitMemberChips();
+  if (idx !== -1) {
+    if (editSelectedSplitIds.length <= 1) {
+      showToast('至少需要 1 位分攤成員！');
+      return;
+    }
+    editSelectedSplitIds.splice(idx, 1);
+  } else {
+    editSelectedSplitIds.push(id);
+  }
+  renderEditSplitChips();
 }
 
 function selectAllEditSplitMembers() {
   editSelectedSplitIds = PARTY_MEMBERS.map(function(m) { return m.id; });
-  renderEditSplitMemberChips();
+  renderEditSplitChips();
 }
 
 function saveEditedPublicExpense() {
@@ -4270,124 +4981,108 @@ function saveEditedPublicExpense() {
   var amount = parseFloat(document.getElementById('edit-pub-amount').value);
   var payer = document.getElementById('edit-pub-payer').value;
 
-  if (!title) { showToast('請輸入消費項目名稱！'); return; }
-  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確的金額！'); return; }
+  if (!title) { showToast('請輸入項目名稱！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
 
-  var item = publicExpenses.filter(function(x) { return x.id === id; })[0];
-  if (!item) return;
+  var targetIdx = -1;
+  for (var i = 0; i < publicExpenses.length; i++) {
+    if (publicExpenses[i].id === id) { targetIdx = i; break; }
+  }
+  if (targetIdx === -1) return;
 
+  var exactMap = null;
+  var splitBetweenList = editSelectedSplitIds.slice();
   if (editPubSplitMode === 'exact') {
-    var exactMap = {};
+    exactMap = {};
+    splitBetweenList = [];
     var sum = 0;
-    var activeIds = [];
     PARTY_MEMBERS.forEach(function(m) {
       var inp = document.getElementById('edit-pub-exact-' + m.id);
       var v = inp ? parseFloat(inp.value) : 0;
       if (!isNaN(v) && v > 0) {
         exactMap[m.id] = v;
+        splitBetweenList.push(m.id);
         sum += v;
-        activeIds.push(m.id);
       }
     });
-    if (activeIds.length === 0) { showToast('請至少輸入一位成員的消費金額！'); return; }
+    if (splitBetweenList.length === 0) {
+      showToast('請至少輸入 1 位成員的消費金額！');
+      return;
+    }
     if (Math.abs(sum - amount) > 0.01) {
       showToast('各成員金額總和 (' + sum + ') 與總金額 (' + amount + ') 不符！');
       return;
     }
-    item.splitMode = 'exact';
-    item.exactSplits = exactMap;
-    item.splitBetween = activeIds;
-  } else {
-    if (editSelectedSplitIds.length === 0) { showToast('請至少選擇 1 位分攤成員！'); return; }
-    item.splitMode = 'equal';
-    delete item.exactSplits;
-    item.splitBetween = editSelectedSplitIds.slice();
   }
 
-  item.title = title;
-  item.currency = currency;
-  item.amount = amount;
-  item.payer = payer;
-  item.updatedAt = new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  var updatedItem = {
+    id: id,
+    title: title,
+    currency: currency,
+    amount: amount,
+    payer: payer,
+    splitMode: editPubSplitMode,
+    splitBetween: splitBetweenList,
+    exactSplits: exactMap,
+    createdAt: publicExpenses[targetIdx].createdAt || new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+  };
 
+  publicExpenses[targetIdx] = updatedItem;
   saveVaultState();
   renderPublicVault();
   closeModal('edit-pub-modal');
 
   if (gasWebAppUrl) {
     var statusEl = document.getElementById('vault-sync-status');
-    if (statusEl) statusEl.textContent = '⏳ 正在將修改同步至 Google 雲端...';
+    if (statusEl) statusEl.textContent = '⏳ 正在同步修改至 Google 試算表...';
     fetch(gasWebAppUrl, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'update', item: item })
+      body: JSON.stringify({ action: 'update', item: updatedItem })
     })
     .then(function() {
-      showToast('已更新並同步至雲端！');
+      showToast('修改已同步至雲端公帳！');
       setTimeout(function() { syncPublicExpenses(false); }, 1000);
     })
     .catch(function() {
-      showToast('本機已更新，但雲端同步失敗');
+      showToast('本機已修改，但雲端連線失敗');
     });
   } else {
-    showToast('已儲存修改！');
+    showToast('已更新公帳項目！');
   }
 }
 
-function pushExpenseToGas(item) {
-  if (!gasWebAppUrl) return;
-  var statusEl = document.getElementById('vault-sync-status');
-  if (statusEl) statusEl.textContent = '⏳ 正在寫入 Google 試算表...';
-
-  fetch(gasWebAppUrl, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ action: 'add', item: item })
-  })
-  .then(function() {
-    showToast('已上傳至雲端試算表！');
-    setTimeout(function() { syncPublicExpenses(false); }, 1200);
-  })
-  .catch(function() {
-    showToast('雲端上傳失敗，已暫存本機');
-    updateSyncStatusText();
-  });
-}
-
-function syncPublicExpenses(manualTrigger) {
+function syncPublicExpenses(manual) {
   if (!gasWebAppUrl) {
-    if (manualTrigger) showToast('請先點「⚙️ 雲端設定」貼上 GAS 網址');
-    renderPublicVault();
+    if (manual) showToast('請先點擊「⚙️ 雲端設定」貼上網址');
     return;
   }
   var statusEl = document.getElementById('vault-sync-status');
-  if (statusEl) statusEl.textContent = '⏳ 從雲端讀取最新公帳中...';
+  statusEl.textContent = '⏳ 同步雲端資料中...';
 
-  fetch(gasWebAppUrl + '?t=' + Date.now())
+  fetch(gasWebAppUrl)
     .then(function(res) { return res.json(); })
     .then(function(data) {
       if (data && Array.isArray(data.items)) {
-        publicExpenses = data.items.filter(function(x) {
-          return x && !x.deleted && x.title && parseFloat(x.amount) > 0;
-        });
+        publicExpenses = data.items.filter(function(x) { return x && !x.deleted; });
         saveVaultState();
         renderPublicVault();
-        var nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
-        if (statusEl) statusEl.textContent = '🟢 雲端同步成功 (' + nowStr + ' 更新)';
-        if (manualTrigger) showToast('已與 Google 試算表同步完成！');
+        var t = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+        statusEl.textContent = '🟢 已與 Google 試算表同步 (' + t + ')';
+        if (manual) showToast('雲端同步完成！共 ' + publicExpenses.length + ' 筆');
       }
     })
     .catch(function() {
-      if (statusEl) statusEl.textContent = '🟡 雲端連線異常（顯示本機快取）';
-      renderPublicVault();
+      statusEl.textContent = '🔴 雲端讀取失敗（已顯示本機快取）';
     });
 }
 
 function renderPublicVault() {
   var listEl = document.getElementById('pub-expense-list');
   var settleEl = document.getElementById('pub-settlement-list');
+  var totalTwdEl = document.getElementById('pub-total-twd');
+  var myNetEl = document.getElementById('pub-my-net');
   if (!listEl || !settleEl) return;
 
   var rate = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
@@ -4395,85 +5090,84 @@ function renderPublicVault() {
 
   var netJpy = {};
   var netTwd = {};
-  PARTY_MEMBERS.forEach(function(m) {
-    netJpy[m.id] = 0;
-    netTwd[m.id] = 0;
-  });
+  PARTY_MEMBERS.forEach(function(m) { netJpy[m.id] = 0; netTwd[m.id] = 0; });
 
   publicExpenses.forEach(function(item) {
     var amt = parseFloat(item.amount) || 0;
     var splitters = (item.splitBetween && item.splitBetween.length > 0) ? item.splitBetween : [item.payer];
-    var isExact = (item.splitMode === 'exact' && item.exactSplits);
 
     if (item.currency === 'JPY') {
       totalTwd += amt * rate;
       if (netJpy[item.payer] !== undefined) netJpy[item.payer] += amt;
-      if (isExact) {
+      if (item.splitMode === 'exact' && item.exactSplits) {
         PARTY_MEMBERS.forEach(function(m) {
-          var sub = parseFloat(item.exactSplits[m.id]) || 0;
-          if (sub > 0 && netJpy[m.id] !== undefined) netJpy[m.id] -= sub;
+          var v = parseFloat(item.exactSplits[m.id]) || 0;
+          if (v > 0 && netJpy[m.id] !== undefined) netJpy[m.id] -= v;
         });
       } else {
         var shareJpy = amt / splitters.length;
-        splitters.forEach(function(sid) {
-          if (netJpy[sid] !== undefined) netJpy[sid] -= shareJpy;
-        });
+        splitters.forEach(function(uid) { if (netJpy[uid] !== undefined) netJpy[uid] -= shareJpy; });
       }
     } else {
       totalTwd += amt;
       if (netTwd[item.payer] !== undefined) netTwd[item.payer] += amt;
-      if (isExact) {
+      if (item.splitMode === 'exact' && item.exactSplits) {
         PARTY_MEMBERS.forEach(function(m) {
-          var sub = parseFloat(item.exactSplits[m.id]) || 0;
-          if (sub > 0 && netTwd[m.id] !== undefined) netTwd[m.id] -= sub;
+          var v = parseFloat(item.exactSplits[m.id]) || 0;
+          if (v > 0 && netTwd[m.id] !== undefined) netTwd[m.id] -= v;
         });
       } else {
         var shareTwd = amt / splitters.length;
-        splitters.forEach(function(sid) {
-          if (netTwd[sid] !== undefined) netTwd[sid] -= shareTwd;
-        });
+        splitters.forEach(function(uid) { if (netTwd[uid] !== undefined) netTwd[uid] -= shareTwd; });
       }
     }
   });
 
-  document.getElementById('pub-total-twd').textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
+  totalTwdEl.textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
 
-  var myId = currentPlayerId || 'junyan';
-  var myNetCombinedTwd = Math.round((netJpy[myId] || 0) * rate + (netTwd[myId] || 0));
-  var myNetEl = document.getElementById('pub-my-net');
-  if (myNetCombinedTwd > 0) {
-    myNetEl.textContent = '+NT$ ' + myNetCombinedTwd.toLocaleString() + ' (應收)';
+  var me = currentPlayerId || 'junyan';
+  var myCombinedTwd = Math.round((netJpy[me] || 0) * rate + (netTwd[me] || 0));
+  if (myCombinedTwd >= 0) {
+    myNetEl.textContent = '+NT$ ' + myCombinedTwd.toLocaleString() + ' (應收)';
     myNetEl.style.color = 'var(--accent-green)';
-  } else if (myNetCombinedTwd < 0) {
-    myNetEl.textContent = '-NT$ ' + Math.abs(myNetCombinedTwd).toLocaleString() + ' (應付)';
-    myNetEl.style.color = 'var(--accent-red)';
   } else {
-    myNetEl.textContent = 'NT$ 0 (已結清)';
-    myNetEl.style.color = 'var(--text-main)';
+    myNetEl.textContent = '-NT$ ' + Math.abs(myCombinedTwd).toLocaleString() + ' (應付)';
+    myNetEl.style.color = 'var(--accent-red)';
   }
 
   var settleRateEl = document.getElementById('settle-rate-input');
-  var settleRate = (settleRateEl && parseFloat(settleRateEl.value) > 0) ? parseFloat(settleRateEl.value) : rate;
+  var activeSettleRate = (settleRateEl && parseFloat(settleRateEl.value) > 0)
+    ? parseFloat(settleRateEl.value)
+    : rate;
+  if (settleRateEl && !settleRateEl.value) {
+    settleRateEl.value = activeSettleRate.toFixed(4);
+  }
 
   settleEl.innerHTML = PARTY_MEMBERS.map(function(m) {
     var j = Math.round(netJpy[m.id]);
     var t = Math.round(netTwd[m.id]);
-    var combinedTwd = Math.round((netJpy[m.id] || 0) * settleRate + (netTwd[m.id] || 0));
+    var mergedTwd = Math.round((netJpy[m.id] || 0) * activeSettleRate + (netTwd[m.id] || 0));
 
-    var detailParts = [];
-    if (j !== 0) detailParts.push((j > 0 ? '+¥' : '-¥') + Math.abs(j).toLocaleString());
-    if (t !== 0) detailParts.push((t > 0 ? '+NT$' : '-NT$') + Math.abs(t).toLocaleString());
-    var detailStr = detailParts.length > 0 ? ' <span style="font-size:12px; color:var(--text-muted);">(' + detailParts.join(' / ') + ')</span>' : '';
-
-    var statusHtml = '';
-    if (combinedTwd > 0) {
-      statusHtml = '<span style="color:var(--accent-green); font-weight:bold;">應收 NT$ ' + combinedTwd.toLocaleString() + detailStr + '</span>';
-    } else if (combinedTwd < 0) {
-      statusHtml = '<span style="color:var(--accent-red); font-weight:bold;">應付 NT$ ' + Math.abs(combinedTwd).toLocaleString() + detailStr + '</span>';
+    var statusText = '';
+    if (mergedTwd > 0) {
+      statusText = '<span style="color:var(--accent-green);">應收 NT$ ' + mergedTwd.toLocaleString() + '</span>';
+    } else if (mergedTwd < 0) {
+      statusText = '<span style="color:var(--accent-red);">應付 NT$ ' + Math.abs(mergedTwd).toLocaleString() + '</span>';
     } else {
-      statusHtml = '<span style="color:var(--text-muted);">已兩清 (NT$ 0)</span>';
+      statusText = '<span style="color:var(--text-muted);">已結清 (0)</span>';
     }
-    return '<div class="settlement-line"><strong>' + m.name + '</strong><span>' + statusHtml + '</span></div>';
+
+    var rawDetail = [];
+    if (j !== 0) rawDetail.push((j > 0 ? '+' : '') + '¥' + j.toLocaleString());
+    if (t !== 0) rawDetail.push((t > 0 ? '+' : '') + 'NT$' + t.toLocaleString());
+    var subDetailHtml = rawDetail.length > 0
+      ? ' <span style="font-size:11px; color:var(--text-muted); font-weight:normal;">(' + rawDetail.join(' / ') + ')</span>'
+      : '';
+
+    return '<div class="settlement-line">' +
+      '<span><strong>' + m.name + '</strong>' + subDetailHtml + '</span>' +
+      '<span style="font-weight:bold;">' + statusText + '</span>' +
+    '</div>';
   }).join('');
 
   var smartPanel = document.getElementById('smart-settlement-panel');
@@ -4482,47 +5176,47 @@ function renderPublicVault() {
   }
 
   if (publicExpenses.length === 0) {
-    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); border:2px dashed var(--border-dim);">目前還沒有公帳紀錄，快記下第一筆吧！</div>';
+    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">目前還沒有公帳紀錄，快來記下第一筆吧！</div>';
     return;
   }
 
   listEl.innerHTML = publicExpenses.map(function(item) {
     var sym = (item.currency === 'JPY') ? '¥' : 'NT$';
-    var splitNames = (item.splitBetween || []).map(getMemberNameById).join('、');
+    var splitters = (item.splitBetween && item.splitBetween.length > 0) ? item.splitBetween : [item.payer];
     var splitDetailHtml = '';
     if (item.splitMode === 'exact' && item.exactSplits) {
       var pairs = PARTY_MEMBERS.filter(function(m) { return parseFloat(item.exactSplits[m.id]) > 0; })
         .map(function(m) { return m.name + ' ' + sym + Number(item.exactSplits[m.id]).toLocaleString(); });
       splitDetailHtml = '🧮 各付各的：' + pairs.join('、');
     } else {
-      splitDetailHtml = '👥 分攤 (' + (item.splitBetween || []).length + '人)：' + splitNames;
+      var splitNames = splitters.map(getMemberNameById).join('、');
+      var perShare = Math.round((parseFloat(item.amount) || 0) / splitters.length);
+      splitDetailHtml = '👥 分攤 (' + splitters.length + '人，每人約 ' + sym + perShare.toLocaleString() + ')：' + splitNames;
     }
-
     return '<div class="expense-card">' +
       '<div style="flex:1; min-width:0;">' +
         '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + item.title + '</div>' +
         '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold;">💳 ' + getMemberNameById(item.payer) + ' 墊付 ' + sym + Number(item.amount).toLocaleString() + '</div>' +
         '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">' + splitDetailHtml + '</div>' +
-        '<div style="font-size:11px; color:var(--text-muted);">🕒 ' + (item.createdAt || '') + (item.updatedAt ? ' (已編輯)' : '') + '</div>' +
       '</div>' +
-      '<div style="display:flex; flex-direction:column; gap:4px; flex-shrink:0;">' +
-        '<button class="px-btn px-btn-sm" onclick="openEditPublicModal(\'' + item.id + '\')" style="padding:3px 7px; font-size:11px;">✏️</button>' +
-        '<button class="px-btn px-btn-sm" onclick="deletePublicExpense(\'' + item.id + '\')" style="padding:3px 7px; font-size:11px; color:#dc2626;">🗑️</button>' +
+      '<div style="display:flex; gap:6px; flex-shrink:0;">' +
+        '<button class="px-btn px-btn-blue px-btn-sm" onclick="openEditPublicExpense(\'' + item.id + '\')" style="padding:3px 7px; font-size:12px;">改</button>' +
+        '<button class="px-btn px-btn-sm" onclick="deletePublicExpense(\'' + item.id + '\')" style="padding:3px 7px; font-size:12px;">刪</button>' +
       '</div>' +
     '</div>';
   }).join('');
 }
 
-var lastSmartTransfers = [];
+var lastSmartSettlementText = '';
 
 function toggleSmartSettlement() {
   var panel = document.getElementById('smart-settlement-panel');
   if (!panel) return;
   if (panel.style.display === 'none') {
-    var rateInp = document.getElementById('settle-rate-input');
-    if (rateInp && !rateInp.value) {
-      var curR = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
-      rateInp.value = curR.toFixed(4);
+    var rateInput = document.getElementById('settle-rate-input');
+    var globalRate = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
+    if (rateInput && (!rateInput.value || parseFloat(rateInput.value) <= 0)) {
+      rateInput.value = globalRate.toFixed(4);
     }
     panel.style.display = 'block';
     renderSmartSettlement();
@@ -4531,110 +5225,111 @@ function toggleSmartSettlement() {
   }
 }
 
-function computeMinimumTransfers(rate) {
-  var netMap = {};
-  PARTY_MEMBERS.forEach(function(m) { netMap[m.id] = 0; });
+function computeOptimalTransactions() {
+  var rateInput = document.getElementById('settle-rate-input');
+  var rate = (rateInput && parseFloat(rateInput.value) > 0)
+    ? parseFloat(rateInput.value)
+    : (parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205);
+
+  var netJpy = {};
+  var netTwd = {};
+  PARTY_MEMBERS.forEach(function(m) { netJpy[m.id] = 0; netTwd[m.id] = 0; });
 
   publicExpenses.forEach(function(item) {
     var amt = parseFloat(item.amount) || 0;
-    var twdAmt = (item.currency === 'JPY') ? (amt * rate) : amt;
     var splitters = (item.splitBetween && item.splitBetween.length > 0) ? item.splitBetween : [item.payer];
-    var isExact = (item.splitMode === 'exact' && item.exactSplits);
-
-    if (netMap[item.payer] !== undefined) netMap[item.payer] += twdAmt;
-
-    if (isExact) {
-      PARTY_MEMBERS.forEach(function(m) {
-        var sub = parseFloat(item.exactSplits[m.id]) || 0;
-        if (sub > 0 && netMap[m.id] !== undefined) {
-          var subTwd = (item.currency === 'JPY') ? (sub * rate) : sub;
-          netMap[m.id] -= subTwd;
-        }
-      });
+    if (item.currency === 'JPY') {
+      if (netJpy[item.payer] !== undefined) netJpy[item.payer] += amt;
+      if (item.splitMode === 'exact' && item.exactSplits) {
+        PARTY_MEMBERS.forEach(function(m) {
+          var v = parseFloat(item.exactSplits[m.id]) || 0;
+          if (v > 0 && netJpy[m.id] !== undefined) netJpy[m.id] -= v;
+        });
+      } else {
+        var sJpy = amt / splitters.length;
+        splitters.forEach(function(uid) { if (netJpy[uid] !== undefined) netJpy[uid] -= sJpy; });
+      }
     } else {
-      var share = twdAmt / splitters.length;
-      splitters.forEach(function(sid) {
-        if (netMap[sid] !== undefined) netMap[sid] -= share;
-      });
+      if (netTwd[item.payer] !== undefined) netTwd[item.payer] += amt;
+      if (item.splitMode === 'exact' && item.exactSplits) {
+        PARTY_MEMBERS.forEach(function(m) {
+          var v = parseFloat(item.exactSplits[m.id]) || 0;
+          if (v > 0 && netTwd[m.id] !== undefined) netTwd[m.id] -= v;
+        });
+      } else {
+        var sTwd = amt / splitters.length;
+        splitters.forEach(function(uid) { if (netTwd[uid] !== undefined) netTwd[uid] -= sTwd; });
+      }
     }
   });
 
   var debtors = [];
   var creditors = [];
   PARTY_MEMBERS.forEach(function(m) {
-    var rounded = Math.round(netMap[m.id]);
-    if (rounded < -1) debtors.push({ id: m.id, name: m.name, amt: -rounded });
-    else if (rounded > 1) creditors.push({ id: m.id, name: m.name, amt: rounded });
+    var totalTwd = Math.round((netJpy[m.id] || 0) * rate + (netTwd[m.id] || 0));
+    if (totalTwd < 0) {
+      debtors.push({ id: m.id, name: m.name, amt: -totalTwd });
+    } else if (totalTwd > 0) {
+      creditors.push({ id: m.id, name: m.name, amt: totalTwd });
+    }
   });
 
   debtors.sort(function(a, b) { return b.amt - a.amt; });
   creditors.sort(function(a, b) { return b.amt - a.amt; });
 
-  var transfers = [];
-  var i = 0, j = 0;
+  var txs = [];
+  var i = 0;
+  var j = 0;
   while (i < debtors.length && j < creditors.length) {
     var d = debtors[i];
     var c = creditors[j];
     var pay = Math.min(d.amt, c.amt);
     if (pay > 0) {
-      transfers.push({ from: d.name, to: c.name, amount: pay });
+      txs.push({ from: d.name, to: c.name, amount: pay });
     }
     d.amt -= pay;
     c.amt -= pay;
-    if (d.amt <= 1) i++;
-    if (c.amt <= 1) j++;
+    if (d.amt <= 0) i++;
+    if (c.amt <= 0) j++;
   }
-  return transfers;
+
+  return { rate: rate, txs: txs };
 }
 
 function renderSmartSettlement() {
-  var rateInp = document.getElementById('settle-rate-input');
-  var rate = parseFloat(rateInp ? rateInp.value : 0) || currentRate || 0.205;
-  var transfers = computeMinimumTransfers(rate);
-  lastSmartTransfers = transfers;
-
   var summaryEl = document.getElementById('smart-settlement-summary');
-  var listEl = document.getElementById('smart-settlement-tx-list');
-  if (!summaryEl || !listEl) return;
+  var txListEl = document.getElementById('smart-settlement-tx-list');
+  if (!summaryEl || !txListEl) return;
 
-  if (transfers.length === 0) {
-    summaryEl.textContent = '✨ 所有成員目前收支平衡，不需要任何轉帳！';
-    listEl.innerHTML = '';
+  var res = computeOptimalTransactions();
+  var txs = res.txs;
+
+  if (txs.length === 0) {
+    summaryEl.textContent = '🎉 目前全員帳目已完全平衡，無需任何轉帳！';
+    txListEl.innerHTML = '';
+    lastSmartSettlementText = '🎉 關西大冒險公會公帳已完全結清，無需轉帳！';
     return;
   }
 
-  summaryEl.textContent = '⚡ 演算法已將多筆複雜墊付抵銷，全團只需以下 ' + transfers.length + ' 筆轉帳即可完全結清：';
-  listEl.innerHTML = transfers.map(function(tx, idx) {
-    return '<div style="background:#ffffff; border:2px solid #15803d; padding:7px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
-      '<div style="font-size:14px;">' +
-        '<span style="background:#dcfce7; color:#15803d; font-weight:bold; padding:1px 5px; border:1px solid #16a34a; margin-right:6px;">#' + (idx + 1) + '</span>' +
-        '<strong style="color:#b91c1c;">' + tx.from + '</strong>' +
-        ' <span style="color:var(--text-muted);">➔ 轉給</span> ' +
-        '<strong style="color:#15803d;">' + tx.to + '</strong>' +
-      '</div>' +
-      '<div style="font-size:15px; font-weight:bold; color:#1f160d; white-space:nowrap;">NT$ ' + tx.amount.toLocaleString() + '</div>' +
+  summaryEl.textContent = '✨ 已合併日幣與台幣帳目，僅需 ' + txs.length + ' 筆轉帳即可全團結清：';
+  txListEl.innerHTML = txs.map(function(t, idx) {
+    return '<div style="background:#fff; border:2px solid #16a34a; padding:6px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; font-size:14px;">' +
+      '<span><strong>' + (idx + 1) + '. ' + t.from + '</strong> ➡️ 轉給 <strong>' + t.to + '</strong></span>' +
+      '<span style="font-weight:bold; color:#15803d; font-size:15px;">NT$ ' + t.amount.toLocaleString() + '</span>' +
     '</div>';
   }).join('');
+
+  var lines = ['⚖️ 【關西大冒險 2027】公會最簡轉帳結算單', '💱 計算匯率：1 JPY = ' + res.rate.toFixed(4) + ' TWD', ''];
+  txs.forEach(function(t, idx) {
+    lines.push((idx + 1) + '. ' + t.from + ' ➔ 轉給 ' + t.to + '：NT$ ' + t.amount.toLocaleString());
+  });
+  lastSmartSettlementText = lines.join('\n');
 }
 
 function copySmartSettlement() {
-  var rateInp = document.getElementById('settle-rate-input');
-  var rate = parseFloat(rateInp ? rateInp.value : 0) || currentRate || 0.205;
-  if (!lastSmartTransfers || lastSmartTransfers.length === 0) {
-    showToast('目前沒有需要轉帳的項目喔！');
-    return;
-  }
-  var lines = [
-    '⚔️【關西大冒險 2027】公會金庫最終結算單',
-    '💱 結算匯率：1 JPY = ' + rate.toFixed(4) + ' TWD',
-    '━━━━━━━━━━━━━━'
-  ];
-  lastSmartTransfers.forEach(function(tx, idx) {
-    lines.push((idx + 1) + '. ' + tx.from + ' ➔ 轉給 ' + tx.to + '：NT$ ' + tx.amount.toLocaleString());
-  });
-  lines.push('━━━━━━━━━━━━━━');
-  lines.push('（轉帳完成後請在群組回報 ✅）');
-  copyText(lines.join('\n'));
+  if (!lastSmartSettlementText) renderSmartSettlement();
+  copyText(lastSmartSettlementText);
+  showToast('已複製結算轉帳清單，可直接貼到 LINE 群組！');
 }
 
 function addPrivateExpense() {
@@ -4643,7 +5338,7 @@ function addPrivateExpense() {
   var currency = document.getElementById('priv-currency').value;
   var amount = parseFloat(document.getElementById('priv-amount').value);
 
-  if (!title) { showToast('請輸入項目名稱！'); return; }
+  if (!title) { showToast('請輸入消費項目！'); return; }
   if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
 
   privateExpenses.unshift({
@@ -4654,43 +5349,46 @@ function addPrivateExpense() {
     amount: amount,
     createdAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
   });
+
   saveVaultState();
+  renderPrivateVault();
   document.getElementById('priv-title').value = '';
   document.getElementById('priv-amount').value = '';
-  renderPrivateVault();
-  showToast('已記錄到你的私密帳本！');
+  showToast('已記錄到個人私帳！');
 }
 
 function deletePrivateExpense(id) {
   privateExpenses = privateExpenses.filter(function(x) { return x.id !== id; });
   saveVaultState();
   renderPrivateVault();
-  showToast('已刪除該筆私帳紀錄');
+  showToast('已刪除該筆私帳');
 }
 
 function renderPrivateVault() {
   var listEl = document.getElementById('priv-expense-list');
+  var jpyEl = document.getElementById('priv-total-jpy');
+  var twdEl = document.getElementById('priv-total-twd');
   if (!listEl) return;
 
   var rate = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
   var sumJpy = 0;
-  var sumTwdTotal = 0;
+  var sumCombinedTwd = 0;
 
   privateExpenses.forEach(function(item) {
     var amt = parseFloat(item.amount) || 0;
     if (item.currency === 'JPY') {
       sumJpy += amt;
-      sumTwdTotal += amt * rate;
+      sumCombinedTwd += amt * rate;
     } else {
-      sumTwdTotal += amt;
+      sumCombinedTwd += amt;
     }
   });
 
-  document.getElementById('priv-total-jpy').textContent = '¥ ' + Math.round(sumJpy).toLocaleString();
-  document.getElementById('priv-total-twd').textContent = 'NT$ ' + Math.round(sumTwdTotal).toLocaleString();
+  jpyEl.textContent = '¥ ' + Math.round(sumJpy).toLocaleString();
+  twdEl.textContent = 'NT$ ' + Math.round(sumCombinedTwd).toLocaleString();
 
   if (privateExpenses.length === 0) {
-    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); border:2px dashed var(--border-dim);">目前還沒有個人私帳紀錄（僅保存在本機）</div>';
+    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">目前還沒有個人私帳紀錄喔！</div>';
     return;
   }
 
@@ -4698,13 +5396,12 @@ function renderPrivateVault() {
     var sym = (item.currency === 'JPY') ? '¥' : 'NT$';
     return '<div class="expense-card">' +
       '<div style="flex:1; min-width:0;">' +
-        '<div style="font-size:12px; color:var(--accent-gold); font-weight:bold;">' + item.cat + '</div>' +
+        '<div style="font-size:12px; color:var(--accent-gold); font-weight:bold;">' + item.cat + ' • ' + (item.createdAt || '') + '</div>' +
         '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + item.title + '</div>' +
-        '<div style="font-size:11px; color:var(--text-muted);">🕒 ' + (item.createdAt || '') + '</div>' +
       '</div>' +
       '<div style="display:flex; align-items:center; gap:8px;">' +
-        '<strong style="font-size:16px; color:var(--text-main);">' + sym + Number(item.amount).toLocaleString() + '</strong>' +
-        '<button class="px-btn px-btn-sm" onclick="deletePrivateExpense(\'' + item.id + '\')" style="padding:3px 7px; font-size:11px; color:#dc2626;">🗑️</button>' +
+        '<span style="font-size:16px; font-weight:bold; color:var(--text-main);">' + sym + Number(item.amount).toLocaleString() + '</span>' +
+        '<button class="px-btn px-btn-sm" onclick="deletePrivateExpense(\'' + item.id + '\')" style="padding:2px 6px; font-size:11px;">刪</button>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -4712,33 +5409,41 @@ function renderPrivateVault() {
 
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
-    closePhotoLightbox();
-    closeFlashcard();
-    var modals = ['guild-modal', 'base-modal', 'currency-modal', 'translate-modal', 'items-modal', 'quest-modal', 'vault-modal', 'edit-pub-modal', 'wip-modal'];
+    if (document.getElementById('photo-lightbox').classList.contains('active')) {
+      closePhotoLightbox();
+      return;
+    }
+    if (document.getElementById('flashcard-overlay').classList.contains('active')) {
+      closeFlashcard();
+      return;
+    }
+    var modals = ['confirm-del-pub-modal', 'guild-modal', 'base-modal', 'currency-modal', 'translate-modal', 'items-modal', 'quest-modal', 'vault-modal', 'edit-pub-modal', 'wip-modal'];
     for (var i = 0; i < modals.length; i++) closeModal(modals[i]);
   }
 });
 
 (function init() {
-  setClockTz(currentClockTz);
-  setInterval(updateRpgClock, 1000);
+  loadCachedRate();
+  fetchLiveRate(false);
+  renderPhrases();
   loadItemsState();
-  loadDungeonState();
-  loadVaultState();
-  updateSyncStatusText();
   renderPackingList();
   renderShopList('all');
+
+  loadDungeonState();
   renderDungeonTower();
+  loadVaultState();
+  updateSyncStatusText();
   initVaultFormMembers();
   renderPublicVault();
   renderPrivateVault();
-  renderPhrases();
-  loadCachedRate();
-  fetchLiveRate(false);
 
-  var savedPlayer = loadSavedPlayerId();
-  if (savedPlayer) {
-    selectPlayer(savedPlayer);
+  setClockTz(currentClockTz);
+  setInterval(updateRpgClock, 1000);
+
+  var savedId = loadSavedPlayerId();
+  if (savedId) {
+    selectPlayer(savedId);
   }
 })();
 </script>
