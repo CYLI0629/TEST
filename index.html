@@ -2381,6 +2381,78 @@
         </div>
       </div>
 
+
+      <div class="addr-box" id="base-pass-card" style="border-color: #d97706; background: #fffbeb;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+          <div style="font-size: 14px; color: #92400e; font-weight: bold;">🔑 入住通行證（大門密碼 ＆ 屋內 Wi-Fi）</div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="px-btn px-btn-gold px-btn-sm" id="base-pass-edit-btn" onclick="toggleBasePassEdit(true)" style="padding:3px 9px; font-size:12px;">✏️ 編輯通行證</button>
+          </div>
+        </div>
+
+        <!-- 檢視模式 -->
+        <div id="base-pass-view">
+          <div style="display:grid; grid-template-columns:1fr; gap:8px;">
+            <div style="background:#fff; border:2px solid var(--border-dim); padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:11px; color:var(--text-muted); font-weight:bold;">🚪 民宿大門 / 鑰匙盒密碼</div>
+                <div id="base-door-code-disp" style="font-size:17px; font-weight:bold; color:var(--text-main); word-break:break-all; margin-top:2px;">尚未填寫（點擊右上角編輯）</div>
+              </div>
+              <button type="button" class="px-btn px-btn-sm" id="copy-door-btn" onclick="copyBasePassField('doorCode')" style="padding:4px 8px; font-size:12px; display:none;">📋 複製</button>
+            </div>
+
+            <div style="background:#fff; border:2px solid var(--border-dim); padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:11px; color:var(--text-muted); font-weight:bold;">📶 屋內 Wi-Fi 名稱 (SSID)</div>
+                <div id="base-wifi-ssid-disp" style="font-size:16px; font-weight:bold; color:var(--text-main); word-break:break-all; margin-top:2px;">尚未填寫（點擊右上角編輯）</div>
+              </div>
+              <button type="button" class="px-btn px-btn-sm" id="copy-ssid-btn" onclick="copyBasePassField('wifiSsid')" style="padding:4px 8px; font-size:12px; display:none;">📋 複製</button>
+            </div>
+
+            <div style="background:#fff; border:2px solid var(--border-dim); padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:11px; color:var(--text-muted); font-weight:bold;">🔐 屋內 Wi-Fi 密碼</div>
+                <div id="base-wifi-pass-disp" style="font-size:17px; font-weight:bold; color:var(--text-main); word-break:break-all; margin-top:2px;">尚未填寫（點擊右上角編輯）</div>
+              </div>
+              <button type="button" class="px-btn px-btn-sm" id="copy-wifipass-btn" onclick="copyBasePassField('wifiPass')" style="padding:4px 8px; font-size:12px; display:none;">📋 複製</button>
+            </div>
+
+            <div id="base-pass-note-wrap" style="display:none; background:#fef3c7; border:1px dashed #d97706; padding:7px 10px; font-size:13px; color:#78350f;">
+              <strong>📝 入住補充備註：</strong><span id="base-pass-note-disp"></span>
+            </div>
+          </div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">
+            💡 出發前收到房東入住指南後，點「✏️ 編輯通行證」輸入即可自動儲存在本機，到當地免翻訊息一鍵複製！
+          </div>
+        </div>
+
+        <!-- 編輯模式 -->
+        <div id="base-pass-form" style="display:none;">
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div>
+              <label for="base-door-code-input" style="display:block; font-size:12px; font-weight:bold; color:#92400e; margin-bottom:3px;">🚪 民宿大門 / 鑰匙盒密碼</label>
+              <input type="text" class="vault-input-sm" id="base-door-code-input" placeholder="例如：#1234 或 鑰匙盒密碼 5678" style="width:100%;">
+            </div>
+            <div>
+              <label for="base-wifi-ssid-input" style="display:block; font-size:12px; font-weight:bold; color:#92400e; margin-bottom:3px;">📶 屋內 Wi-Fi 名稱 (SSID)</label>
+              <input type="text" class="vault-input-sm" id="base-wifi-ssid-input" placeholder="例如：YuzuHouse_5G" style="width:100%;">
+            </div>
+            <div>
+              <label for="base-wifi-pass-input" style="display:block; font-size:12px; font-weight:bold; color:#92400e; margin-bottom:3px;">🔐 屋內 Wi-Fi 密碼</label>
+              <input type="text" class="vault-input-sm" id="base-wifi-pass-input" placeholder="輸入 Wi-Fi 密碼..." style="width:100%;">
+            </div>
+            <div>
+              <label for="base-pass-note-input" style="display:block; font-size:12px; font-weight:bold; color:#92400e; margin-bottom:3px;">📝 補充備註（選填，如：16:00後可入住、信箱位置）</label>
+              <input type="text" class="vault-input-sm" id="base-pass-note-input" placeholder="例如：16:00 後自助入住，鑰匙盒在玄關左側" style="width:100%;">
+            </div>
+            <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+              <button type="button" class="px-btn px-btn-sm" onclick="toggleBasePassEdit(false)">取消</button>
+              <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="saveBasePassInfo()">💾 儲存通行證</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="spec-grid">
         <div class="spec-item">📅 <strong>入住</strong>：2027/02/18</div>
         <div class="spec-item">📅 <strong>退房</strong>：2027/02/24 (6晚)</div>
@@ -2436,7 +2508,10 @@
         <input type="number" inputmode="decimal" class="px-input" id="twd-input" placeholder="台幣換算結果..." oninput="convertFromTwd()">
       </div>
       <div class="calc-group" style="margin-top: 14px; padding-top: 12px; border-top: 2px dashed var(--border-dim);">
-        <label style="font-size: 13px; color: var(--text-muted);">⚙️ 計算匯率（1 JPY = ? TWD，可手動微調刷卡匯率）</label>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+          <label for="rate-input" style="font-size: 13px; color: var(--text-muted); margin-bottom:0;">⚙️ 計算匯率（1 JPY = ? TWD，可手動微調）</label>
+          <span style="font-size: 11px; color: var(--accent-green); font-weight: bold;">🔗 已與公會金庫連動</span>
+        </div>
         <input type="number" step="0.0001" inputmode="decimal" class="px-input" id="rate-input" style="font-size: 17px; padding: 7px 10px;" oninput="onRateManualChange()">
       </div>
     </div>
@@ -2528,6 +2603,7 @@
         <div id="shop-owner-banner" style="background:#fef3c7; border:2px solid #d97706; color:#92400e; padding:6px 10px; font-size:12px; font-weight:bold; margin-bottom:10px;">
           🔒 個人專屬清單：此頁面的「❤️ 必買」與「✅ 已購入」紀錄僅儲存在本機並依角色獨立分開！
         </div>
+        <div id="shop-storage-meter" class="storage-meter-box" style="background:var(--bg-card); border:2px solid var(--border-dark); padding:7px 10px; margin-bottom:10px;"></div>
         <!-- Custom shopping item quick add -->
         <div style="background: var(--bg-card); border: 2px solid var(--border-dim); padding: 10px; margin-bottom: 12px;">
           <div style="font-size: 13px; font-weight: bold; color: var(--accent-gold); margin-bottom: 6px;">➕ 新增個人自訂必買項目</div>
@@ -2588,6 +2664,7 @@
       <div id="atlas-owner-banner" style="background:#fef3c7; border:2px solid #d97706; color:#92400e; padding:6px 10px; font-size:12px; font-weight:bold; margin-bottom:10px;">
         🔒 個人專屬地圖圖鑑：此頁面的「❤️ 必逛」與「✅ 已逛」紀錄僅儲存在本機並依角色獨立分開！
       </div>
+      <div id="atlas-storage-meter" class="storage-meter-box" style="background:var(--bg-card); border:2px solid var(--border-dark); padding:7px 10px; margin-bottom:10px;"></div>
 
       <!-- Custom atlas item quick add -->
       <div style="background: var(--bg-card); border: 2px solid var(--border-dim); padding: 10px; margin-bottom: 12px;">
@@ -2982,19 +3059,26 @@
             <span style="font-size:14px; font-weight:bold; color:var(--accent-green);">🧮 公會自動拆帳結算（日幣折算台幣合併結清）</span>
             <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="toggleSmartSettlement()" style="padding:4px 10px; font-size:13px;">⚡ 一鍵計算最簡轉帳</button>
           </div>
+
+          <!-- Linked Live Rate Bar (Auto-synced from Gold Exchange, editable anytime) -->
+          <div style="background:#ffffff; border:2px solid #86efac; padding:6px 9px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div style="font-size:13px; font-weight:bold; color:#14532d; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+              <span>💱 結算匯率：1 JPY =</span>
+              <input type="number" step="0.0001" inputmode="decimal" id="settle-rate-input" class="vault-input-sm" style="width:82px; padding:2px 6px; font-size:14px; font-weight:bold; text-align:right;" oninput="onSettleRateManualChange()">
+              <span>TWD</span>
+              <span id="vault-rate-badge" style="font-size:11px; background:#dcfce7; color:#15803d; border:1px solid #16a34a; padding:1px 5px;">🔗 即時匯率連動中</span>
+            </div>
+            <button type="button" class="px-btn px-btn-sm" onclick="syncVaultWithLiveRate(true)" style="padding:2px 7px; font-size:11px;" title="重新帶入最新即時匯率">🔄 帶入最新匯率</button>
+          </div>
+
           <div id="pub-settlement-list"></div>
 
           <!-- Smart Min-Transfer Settlement Result -->
           <div id="smart-settlement-panel" style="display:none; margin-top:10px; padding-top:10px; border-top:2px dashed #16a34a;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-              <div style="font-size:13px; font-weight:bold; color:#14532d;">
-                💱 結算匯率：1 JPY = 
-                <input type="number" step="0.0001" inputmode="decimal" id="settle-rate-input" class="vault-input-sm" style="width:76px; padding:2px 6px; font-size:13px; text-align:right;" oninput="renderSmartSettlement()">
-                TWD
-              </div>
+              <div id="smart-settlement-summary" style="font-size:12px; font-weight:bold; color:#166534;"></div>
               <button type="button" class="px-btn px-btn-blue px-btn-sm" onclick="copySmartSettlement()" style="padding:3px 8px; font-size:12px;">📋 複製貼到 LINE</button>
             </div>
-            <div id="smart-settlement-summary" style="font-size:12px; color:#166534; margin-bottom:6px;"></div>
             <div id="smart-settlement-tx-list"></div>
           </div>
         </div>
@@ -3307,6 +3391,22 @@
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="px-btn px-btn-sm" onclick="closeModal('confirm-del-atlas-modal')">取消保留</button>
         <button type="button" class="px-btn px-btn-sm" onclick="executeDeleteCustomAtlasItem()" style="background:#dc2626; color:#fff; border-color:var(--border-dark);">🗑️ 確定刪除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LOCAL STORAGE 90% WARNING MODAL ================= -->
+<div class="modal-overlay" id="storage-warn-modal" onclick="closeOnBackdrop(event, 'storage-warn-modal')" style="z-index: 3600;">
+  <div class="modal-window edit-modal-box" style="border-color: #dc2626; box-shadow: 0 0 0 3px #facc15, 6px 6px 0 #000;">
+    <div class="modal-header" style="background: #fee2e2; border-bottom-color: #dc2626;">
+      <h3 style="color: #991b1b;"><span>🚨</span> 本機儲存空間即將爆滿！</h3>
+      <button class="close-btn" onclick="closeModal('storage-warn-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div id="storage-warn-body" style="font-size:14px; color:var(--text-main); line-height:1.55; margin-bottom:14px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="closeModal('storage-warn-modal')">我知道了 (OK)</button>
       </div>
     </div>
   </div>
@@ -4765,6 +4865,7 @@ function saveItemsState() {
   }
   try { localStorage.setItem('kansai2027_wishlist_' + pid, JSON.stringify(wishlistMap)); } catch (e) {}
   try { localStorage.setItem('kansai2027_purchased_' + pid, JSON.stringify(purchasedMap)); } catch (e) {}
+  updateStorageMeters(true);
 }
 
 function switchItemsTab(tab) {
@@ -4902,6 +5003,110 @@ function escapeHtml(str) {
 
 var pendingCustomShopPhotoDataUrl = '';
 
+var STORAGE_QUOTA_BYTES = 5 * 1024 * 1024; // Safari 5MB strict localStorage limit
+var lastStorageWarnPct = 0;
+
+function getLocalStorageUsageInfo() {
+  var totalBytes = 0;
+  var photoBytes = 0;
+  var customPhotoCount = 0;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!k) continue;
+      var v = localStorage.getItem(k) || '';
+      // Safari stores DOMString in UTF-16 (2 bytes per char)
+      var itemBytes = (k.length + v.length) * 2;
+      totalBytes += itemBytes;
+      if (k.indexOf('kansai2027_shop_custom_') === 0 || k.indexOf('kansai2027_atlas_custom_') === 0) {
+        try {
+          var arr = JSON.parse(v);
+          if (Array.isArray(arr)) {
+            arr.forEach(function(entry) {
+              if (entry && entry.photoUrl && entry.photoUrl.indexOf('data:image') === 0) {
+                photoBytes += entry.photoUrl.length * 2;
+                customPhotoCount++;
+              }
+            });
+          }
+        } catch (err) {}
+      }
+    }
+  } catch (e) {}
+
+  var pct = Math.min(100, Math.round((totalBytes / STORAGE_QUOTA_BYTES) * 1000) / 10);
+  var usedMB = (totalBytes / (1024 * 1024)).toFixed(2);
+  var photoMB = (photoBytes / (1024 * 1024)).toFixed(2);
+  return {
+    totalBytes: totalBytes,
+    photoBytes: photoBytes,
+    customPhotoCount: customPhotoCount,
+    pct: pct,
+    usedMB: usedMB,
+    photoMB: photoMB
+  };
+}
+
+function updateStorageMeters(checkWarn) {
+  var info = getLocalStorageUsageInfo();
+  var barColor = '#16a34a';
+  var badgeText = '充裕';
+  var badgeStyle = 'background:#dcfce7; color:#15803d; border:1px solid #16a34a;';
+  if (info.pct >= 90) {
+    barColor = '#dc2626';
+    badgeText = '危險 ≥90%';
+    badgeStyle = 'background:#fee2e2; color:#b91c1c; border:1px solid #dc2626;';
+  } else if (info.pct >= 70) {
+    barColor = '#d97706';
+    badgeText = '注意';
+    badgeStyle = 'background:#fef3c7; color:#92400e; border:1px solid #d97706;';
+  }
+
+  var htmlStr =
+    '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12px; font-weight:bold; margin-bottom:4px; flex-wrap:wrap;">' +
+      '<span>💾 本機空間使用率：' + info.pct.toFixed(1) + '% <span style="color:var(--text-muted); font-weight:normal;">(' + info.usedMB + ' MB / 5.00 MB)</span></span>' +
+      '<span style="font-size:11px; padding:1px 6px; ' + badgeStyle + '">' + badgeText + '</span>' +
+    '</div>' +
+    '<div style="height:8px; background:#e5dccb; border:1px solid var(--border-dark); overflow:hidden;">' +
+      '<div style="height:100%; width:' + Math.min(100, info.pct) + '%; background:' + barColor + '; transition:width 0.25s;"></div>' +
+    '</div>' +
+    '<div style="font-size:11px; color:var(--text-muted); margin-top:4px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">' +
+      '<span>📷 已存自訂照片：' + info.customPhotoCount + ' 張（約 ' + info.photoMB + ' MB，480px 省空間壓縮）</span>' +
+      '<span>🛡️ 達 90% 自動預警</span>' +
+    '</div>';
+
+  var shopMeter = document.getElementById('shop-storage-meter');
+  if (shopMeter) shopMeter.innerHTML = htmlStr;
+  var atlasMeter = document.getElementById('atlas-storage-meter');
+  if (atlasMeter) atlasMeter.innerHTML = htmlStr;
+
+  if (checkWarn && info.pct >= 90) {
+    if (lastStorageWarnPct < 90 || info.pct > lastStorageWarnPct + 0.5) {
+      lastStorageWarnPct = info.pct;
+      showStorageWarningModal(info);
+    }
+  } else if (info.pct < 90) {
+    lastStorageWarnPct = info.pct;
+  }
+}
+
+function showStorageWarningModal(info) {
+  var warnBody = document.getElementById('storage-warn-body');
+  if (!warnBody) return;
+  warnBody.innerHTML =
+    '<div style="background:#fef2f2; border:2px solid #dc2626; padding:10px; margin-bottom:10px; font-weight:bold; color:#991b1b;">' +
+      '⚠️ 目前瀏覽器本機儲存空間已使用 <strong>' + info.pct.toFixed(1) + '%</strong>（' + info.usedMB + ' MB / 5.00 MB 上限）！' +
+    '</div>' +
+    '<div style="margin-bottom:8px;">' +
+      '由於 Safari 對單一網頁的本機空間嚴格限制為 <strong>5 MB</strong>，若空間完全爆滿，將會導致後續的<strong>「公會金庫記帳、行李勾選、必買／景點標記」無法正常儲存</strong>。' +
+    '</div>' +
+    '<div style="background:#fffbeb; border:2px solid #d97706; padding:9px 10px; font-size:13px; color:#78350f;">' +
+      '<strong>💡 建議清理方式：</strong><br>' +
+      '請前往「必買推薦圖鑑」或「地圖圖鑑」，點擊自訂項目的<strong>「✏️ 編輯」</strong>移除部分照片（保留文字項目），或刪除不再需要的舊自訂照片，即可立刻釋放大量空間！' +
+    '</div>';
+  openModal('storage-warn-modal');
+}
+
 function compressImageToDataUrl(file, maxDim, quality, callback) {
   var reader = new FileReader();
   reader.onload = function(e) {
@@ -4941,7 +5146,7 @@ function handleCustomShopPhotoSelect(inputEl) {
   if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
   var file = inputEl.files[0];
   showToast('⏳ 正在壓縮處理照片...');
-  compressImageToDataUrl(file, 720, 0.72, function(dataUrl) {
+  compressImageToDataUrl(file, 480, 0.60, function(dataUrl) {
     if (!dataUrl) {
       showToast('⚠️ 圖片讀取失敗，請換一張試試');
       return;
@@ -5013,7 +5218,7 @@ function handleEditShopPhotoSelect(inputEl) {
   if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
   var file = inputEl.files[0];
   showToast('⏳ 正在壓縮處理照片...');
-  compressImageToDataUrl(file, 720, 0.72, function(dataUrl) {
+  compressImageToDataUrl(file, 480, 0.60, function(dataUrl) {
     if (!dataUrl) {
       showToast('⚠️ 圖片讀取失敗，請換一張試試');
       return;
@@ -6494,6 +6699,7 @@ function saveAtlasState() {
   }
   try { localStorage.setItem('kansai2027_atlas_mustgo_' + pid, JSON.stringify(atlasMustGoMap)); } catch (e) {}
   try { localStorage.setItem('kansai2027_atlas_visited_' + pid, JSON.stringify(atlasVisitedMap)); } catch (e) {}
+  updateStorageMeters(true);
 }
 
 var pendingCustomAtlasPhotoDataUrl = '';
@@ -6502,7 +6708,7 @@ function handleCustomAtlasPhotoSelect(inputEl) {
   if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
   var file = inputEl.files[0];
   showToast('⏳ 正在壓縮處理照片...');
-  compressImageToDataUrl(file, 720, 0.72, function(dataUrl) {
+  compressImageToDataUrl(file, 480, 0.60, function(dataUrl) {
     if (!dataUrl) {
       showToast('⚠️ 圖片讀取失敗，請換一張試試');
       return;
@@ -6572,7 +6778,7 @@ function handleEditAtlasPhotoSelect(inputEl) {
   if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
   var file = inputEl.files[0];
   showToast('⏳ 正在壓縮處理照片...');
-  compressImageToDataUrl(file, 720, 0.72, function(dataUrl) {
+  compressImageToDataUrl(file, 480, 0.60, function(dataUrl) {
     if (!dataUrl) {
       showToast('⚠️ 圖片讀取失敗，請換一張試試');
       return;
@@ -6969,45 +7175,127 @@ function filterGuild(group, btnEl) {
 }
 
 var currentRate = 0.205;
+var liveFetchedRate = 0.205;
+var isVaultRateManualOverride = false;
+
+function updateVaultRateBadge(isManual) {
+  var badge = document.getElementById('vault-rate-badge');
+  if (!badge) return;
+  if (isManual) {
+    badge.textContent = '✏️ 自訂匯率';
+    badge.style.background = '#fef3c7';
+    badge.style.color = '#92400e';
+    badge.style.borderColor = '#d97706';
+  } else {
+    badge.textContent = '🔗 即時匯率連動中';
+    badge.style.background = '#dcfce7';
+    badge.style.color = '#15803d';
+    badge.style.borderColor = '#16a34a';
+  }
+}
+
+function getEffectiveVaultRate() {
+  var settleRateEl = document.getElementById('settle-rate-input');
+  if (settleRateEl) {
+    var v = parseFloat(settleRateEl.value);
+    if (!isNaN(v) && v > 0) return v;
+  }
+  var globalRateEl = document.getElementById('rate-input');
+  if (globalRateEl) {
+    var gv = parseFloat(globalRateEl.value);
+    if (!isNaN(gv) && gv > 0) return gv;
+  }
+  return currentRate || 0.205;
+}
+
+function syncVaultWithLiveRate(manualClick) {
+  isVaultRateManualOverride = false;
+  var targetRate = liveFetchedRate || currentRate || 0.205;
+  currentRate = targetRate;
+  var rateEl = document.getElementById('rate-input');
+  if (rateEl) rateEl.value = targetRate.toFixed(4);
+  var settleRateEl = document.getElementById('settle-rate-input');
+  if (settleRateEl) settleRateEl.value = targetRate.toFixed(4);
+  updateVaultRateBadge(false);
+  convertFromJpy();
+  renderPublicVault();
+  renderPrivateVault();
+  if (manualClick) {
+    fetchLiveRate(true);
+  }
+}
+
+function onSettleRateManualChange() {
+  var settleRateEl = document.getElementById('settle-rate-input');
+  if (!settleRateEl) return;
+  var val = parseFloat(settleRateEl.value);
+  if (!isNaN(val) && val > 0) {
+    isVaultRateManualOverride = true;
+    updateVaultRateBadge(true);
+    renderPublicVault();
+    renderPrivateVault();
+  }
+}
 
 function loadCachedRate() {
   try {
     var cached = localStorage.getItem('osaka2027_jpy_rate');
     var cachedTime = localStorage.getItem('osaka2027_jpy_rate_time');
     if (cached) {
-      currentRate = parseFloat(cached);
-      document.getElementById('rate-input').value = currentRate.toFixed(4);
-      document.getElementById('rate-info-text').textContent = '📦 離線快取匯率：1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD (' + (cachedTime || '') + ')';
-      return;
+      var parsed = parseFloat(cached);
+      if (!isNaN(parsed) && parsed > 0) {
+        currentRate = parsed;
+        liveFetchedRate = parsed;
+        document.getElementById('rate-input').value = currentRate.toFixed(4);
+        var settleRateEl = document.getElementById('settle-rate-input');
+        if (settleRateEl) settleRateEl.value = currentRate.toFixed(4);
+        document.getElementById('rate-info-text').textContent = '📦 離線快取匯率：1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD (' + (cachedTime || '') + ')';
+        updateVaultRateBadge(false);
+        return;
+      }
     }
   } catch (e) {}
   document.getElementById('rate-input').value = currentRate.toFixed(4);
+  var settleRateElDefault = document.getElementById('settle-rate-input');
+  if (settleRateElDefault) settleRateElDefault.value = currentRate.toFixed(4);
+  updateVaultRateBadge(false);
 }
 
 function fetchLiveRate(manualTrigger) {
   var statusEl = document.getElementById('rate-info-text');
-  if (manualTrigger) statusEl.textContent = '⏳ 同步最新匯率中...';
+  if (manualTrigger && statusEl) statusEl.textContent = '⏳ 同步最新匯率中...';
 
   fetch('https://open.er-api.com/v6/latest/JPY')
     .then(function(res) { return res.json(); })
     .then(function(data) {
       if (data && data.rates && data.rates.TWD) {
-        currentRate = data.rates.TWD;
-        document.getElementById('rate-input').value = currentRate.toFixed(4);
+        liveFetchedRate = data.rates.TWD;
+        currentRate = liveFetchedRate;
+        var rateEl = document.getElementById('rate-input');
+        if (rateEl) rateEl.value = currentRate.toFixed(4);
         var settleRateEl = document.getElementById('settle-rate-input');
-        if (settleRateEl) settleRateEl.value = currentRate.toFixed(4);
+        if (settleRateEl && !isVaultRateManualOverride) {
+          settleRateEl.value = currentRate.toFixed(4);
+          updateVaultRateBadge(false);
+        }
         var nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
-        statusEl.textContent = '🟢 即時匯率：1 JPY = ' + currentRate.toFixed(4) + ' TWD (' + nowStr + ' 更新)';
+        if (statusEl) {
+          statusEl.textContent = '🟢 即時匯率：1 JPY = ' + currentRate.toFixed(4) + ' TWD (' + nowStr + ' 更新)';
+        }
         try {
           localStorage.setItem('osaka2027_jpy_rate', currentRate.toString());
           localStorage.setItem('osaka2027_jpy_rate_time', nowStr);
         } catch (e) {}
         convertFromJpy();
-        if (manualTrigger) showToast('已更新最新即時匯率！');
+        renderPublicVault();
+        renderPrivateVault();
+        if (manualTrigger) showToast('已更新最新即時匯率：' + currentRate.toFixed(4) + '！');
       }
     })
     .catch(function() {
-      statusEl.textContent = '🟡 離線備援匯率：1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD';
+      if (statusEl) {
+        statusEl.textContent = '🟡 離線備援匯率：1 JPY ≈ ' + currentRate.toFixed(4) + ' TWD';
+      }
     });
 }
 
@@ -7041,6 +7329,12 @@ function onRateManualChange() {
   if (!isNaN(rate) && rate > 0) {
     currentRate = rate;
     convertFromJpy();
+    var settleRateEl = document.getElementById('settle-rate-input');
+    if (settleRateEl && !isVaultRateManualOverride) {
+      settleRateEl.value = rate.toFixed(4);
+    }
+    renderPublicVault();
+    renderPrivateVault();
   }
 }
 
@@ -7083,6 +7377,9 @@ function openModal(id) {
   if (id === 'currency-modal') {
     clearCurrencyInputs(true);
   }
+  if (id === 'items-modal' || id === 'atlas-modal') {
+    updateStorageMeters(false);
+  }
   var overlay = document.getElementById(id);
   overlay.classList.add('active');
   var win = overlay.querySelector('.modal-window');
@@ -7090,6 +7387,11 @@ function openModal(id) {
     win._updateBackTopBtn();
   }
   if (id === 'vault-modal') {
+    if (!isVaultRateManualOverride) {
+      fetchLiveRate(false);
+    }
+    renderPublicVault();
+    renderPrivateVault();
     syncPublicExpenses(false);
   }
 }
@@ -8087,27 +8389,23 @@ function renderPublicVault() {
   var myNetEl = document.getElementById('pub-my-net');
   if (!listEl || !settleEl) return;
 
-  var rate = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
-  var totalTwd = 0;
+  var settleRateEl = document.getElementById('settle-rate-input');
+  var activeSettleRate = getEffectiveVaultRate();
+  if (settleRateEl && !settleRateEl.value) {
+    settleRateEl.value = activeSettleRate.toFixed(4);
+  }
 
+  var totalTwd = 0;
   publicExpenses.forEach(function(item) {
     var amt = parseFloat(item.amount) || 0;
     if (item.currency === 'JPY') {
-      totalTwd += amt * rate;
+      totalTwd += amt * activeSettleRate;
     } else {
       totalTwd += amt;
     }
   });
 
   totalTwdEl.textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
-
-  var settleRateEl = document.getElementById('settle-rate-input');
-  var activeSettleRate = (settleRateEl && parseFloat(settleRateEl.value) > 0)
-    ? parseFloat(settleRateEl.value)
-    : rate;
-  if (settleRateEl && !settleRateEl.value) {
-    settleRateEl.value = activeSettleRate.toFixed(4);
-  }
 
   var calc = calculateBalancedMemberNets(activeSettleRate);
   var netJpy = calc.netJpy;
@@ -8195,9 +8493,9 @@ function toggleSmartSettlement() {
   if (!panel) return;
   if (panel.style.display === 'none') {
     var rateInput = document.getElementById('settle-rate-input');
-    var globalRate = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
+    var activeRate = getEffectiveVaultRate();
     if (rateInput && (!rateInput.value || parseFloat(rateInput.value) <= 0)) {
-      rateInput.value = globalRate.toFixed(4);
+      rateInput.value = activeRate.toFixed(4);
     }
     panel.style.display = 'block';
     renderSmartSettlement();
@@ -8207,10 +8505,7 @@ function toggleSmartSettlement() {
 }
 
 function computeOptimalTransactions() {
-  var rateInput = document.getElementById('settle-rate-input');
-  var rate = (rateInput && parseFloat(rateInput.value) > 0)
-    ? parseFloat(rateInput.value)
-    : (parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205);
+  var rate = getEffectiveVaultRate();
 
   var calc = calculateBalancedMemberNets(rate);
   var debtors = [];
@@ -8423,7 +8718,7 @@ function renderPrivateVault() {
   var twdEl = document.getElementById('priv-total-twd');
   if (!listEl) return;
 
-  var rate = parseFloat(document.getElementById('rate-input').value) || currentRate || 0.205;
+  var rate = getEffectiveVaultRate();
   var sumJpy = 0;
   var sumCombinedTwd = 0;
 
@@ -8526,6 +8821,127 @@ function updateRpgCountdown() {
     '<span class="cd-unit-group"><span class="cd-num">' + pad2(secs) + '</span><span class="cd-label">秒</span></span>';
 }
 
+
+// ================= BASE PASS CARD (DOOR CODE & WI-FI) =================
+var BASE_PASS_STORAGE_KEY = 'kansai2027_base_pass_v1';
+var basePassData = {
+  doorCode: '',
+  wifiSsid: '',
+  wifiPass: '',
+  note: ''
+};
+
+function loadBasePassInfo() {
+  try {
+    var raw = localStorage.getItem(BASE_PASS_STORAGE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        basePassData.doorCode = parsed.doorCode || '';
+        basePassData.wifiSsid = parsed.wifiSsid || '';
+        basePassData.wifiPass = parsed.wifiPass || '';
+        basePassData.note = parsed.note || '';
+      }
+    }
+  } catch (e) {}
+}
+
+function renderBasePassCard() {
+  var doorDisp = document.getElementById('base-door-code-disp');
+  var ssidDisp = document.getElementById('base-wifi-ssid-disp');
+  var passDisp = document.getElementById('base-wifi-pass-disp');
+  var noteWrap = document.getElementById('base-pass-note-wrap');
+  var noteDisp = document.getElementById('base-pass-note-disp');
+  var copyDoorBtn = document.getElementById('copy-door-btn');
+  var copySsidBtn = document.getElementById('copy-ssid-btn');
+  var copyPassBtn = document.getElementById('copy-wifipass-btn');
+  if (!doorDisp || !ssidDisp || !passDisp) return;
+
+  if (basePassData.doorCode) {
+    doorDisp.textContent = basePassData.doorCode;
+    doorDisp.style.color = 'var(--text-main)';
+    if (copyDoorBtn) copyDoorBtn.style.display = 'inline-flex';
+  } else {
+    doorDisp.textContent = '尚未填寫（點擊右上角編輯）';
+    doorDisp.style.color = 'var(--text-muted)';
+    if (copyDoorBtn) copyDoorBtn.style.display = 'none';
+  }
+
+  if (basePassData.wifiSsid) {
+    ssidDisp.textContent = basePassData.wifiSsid;
+    ssidDisp.style.color = 'var(--text-main)';
+    if (copySsidBtn) copySsidBtn.style.display = 'inline-flex';
+  } else {
+    ssidDisp.textContent = '尚未填寫（點擊右上角編輯）';
+    ssidDisp.style.color = 'var(--text-muted)';
+    if (copySsidBtn) copySsidBtn.style.display = 'none';
+  }
+
+  if (basePassData.wifiPass) {
+    passDisp.textContent = basePassData.wifiPass;
+    passDisp.style.color = 'var(--text-main)';
+    if (copyPassBtn) copyPassBtn.style.display = 'inline-flex';
+  } else {
+    passDisp.textContent = '尚未填寫（點擊右上角編輯）';
+    passDisp.style.color = 'var(--text-muted)';
+    if (copyPassBtn) copyPassBtn.style.display = 'none';
+  }
+
+  if (noteWrap && noteDisp) {
+    if (basePassData.note) {
+      noteDisp.textContent = basePassData.note;
+      noteWrap.style.display = 'block';
+    } else {
+      noteWrap.style.display = 'none';
+    }
+  }
+}
+
+function toggleBasePassEdit(isEditing) {
+  var viewEl = document.getElementById('base-pass-view');
+  var formEl = document.getElementById('base-pass-form');
+  var editBtn = document.getElementById('base-pass-edit-btn');
+  if (!viewEl || !formEl) return;
+
+  if (isEditing) {
+    document.getElementById('base-door-code-input').value = basePassData.doorCode || '';
+    document.getElementById('base-wifi-ssid-input').value = basePassData.wifiSsid || '';
+    document.getElementById('base-wifi-pass-input').value = basePassData.wifiPass || '';
+    document.getElementById('base-pass-note-input').value = basePassData.note || '';
+    viewEl.style.display = 'none';
+    formEl.style.display = 'block';
+    if (editBtn) editBtn.style.display = 'none';
+  } else {
+    viewEl.style.display = 'block';
+    formEl.style.display = 'none';
+    if (editBtn) editBtn.style.display = 'inline-flex';
+  }
+}
+
+function saveBasePassInfo() {
+  basePassData.doorCode = (document.getElementById('base-door-code-input').value || '').trim();
+  basePassData.wifiSsid = (document.getElementById('base-wifi-ssid-input').value || '').trim();
+  basePassData.wifiPass = (document.getElementById('base-wifi-pass-input').value || '').trim();
+  basePassData.note = (document.getElementById('base-pass-note-input').value || '').trim();
+
+  try {
+    localStorage.setItem(BASE_PASS_STORAGE_KEY, JSON.stringify(basePassData));
+  } catch (e) {}
+
+  renderBasePassCard();
+  toggleBasePassEdit(false);
+  showToast('🔑 已儲存入住通行證資訊！');
+}
+
+function copyBasePassField(field) {
+  var val = basePassData[field] || '';
+  if (!val) {
+    showToast('尚未填寫內容喔！');
+    return;
+  }
+  copyText(val);
+}
+
 (function init() {
   loadCachedRate();
   fetchLiveRate(false);
@@ -8535,6 +8951,10 @@ function updateRpgCountdown() {
   renderShopList('all');
   loadAtlasState();
   renderAtlasList();
+  updateStorageMeters(false);
+
+  loadBasePassInfo();
+  renderBasePassCard();
 
   loadDungeonState();
   renderDungeonTower();
