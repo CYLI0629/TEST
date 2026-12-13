@@ -2605,6 +2605,7 @@
             <option value="京都">⛩️ 京都</option>
             <option value="大阪/京都">🌏 大阪/京都</option>
             <option value="關西機場">✈️ 關西機場</option>
+            <option value="其他">📍 其他</option>
           </select>
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
@@ -2643,6 +2644,7 @@
         <button class="filter-chip" onclick="filterAtlasRegion('osaka', this)">🏯 大阪</button>
         <button class="filter-chip" onclick="filterAtlasRegion('kyoto', this)">⛩️ 京都</button>
         <button class="filter-chip" onclick="filterAtlasRegion('airport', this)">✈️ 關西機場</button>
+        <button class="filter-chip" onclick="filterAtlasRegion('other', this)">📍 其他</button>
       </div>
 
       <div id="atlas-count-bar" style="font-size: 12px; color: var(--text-muted); font-weight: bold; margin-bottom: 8px;"></div>
@@ -3262,6 +3264,7 @@
           <option value="京都">⛩️ 京都</option>
           <option value="大阪/京都">🌏 大阪/京都</option>
           <option value="關西機場">✈️ 關西機場</option>
+          <option value="其他">📍 其他</option>
         </select>
       </div>
       <div class="vault-form-row">
@@ -6769,6 +6772,11 @@ function renderAtlasList() {
     if (currentAtlasRegionFilter === 'osaka' && item.region.indexOf('大阪') === -1) return false;
     if (currentAtlasRegionFilter === 'kyoto' && item.region.indexOf('京都') === -1) return false;
     if (currentAtlasRegionFilter === 'airport' && item.region.indexOf('關西機場') === -1) return false;
+    if (currentAtlasRegionFilter === 'other') {
+      var regStr = item.region || '';
+      var isOtherReg = (regStr === '其他') || (regStr.indexOf('大阪') === -1 && regStr.indexOf('京都') === -1 && regStr.indexOf('關西機場') === -1);
+      if (!isOtherReg) return false;
+    }
 
     if (currentAtlasSearch) {
       var hay = (item.name + ' ' + item.region + ' ' + item.desc + ' ' + item.catLabel).toLowerCase();
