@@ -2112,8 +2112,8 @@
             </button>
 
             <!-- Row 2: Left = 地圖圖鑑 | Right = 基地情報 -->
-            <button class="menu-btn wip" onclick="openWip('地圖圖鑑（景點與美食介紹）')">
-              <div class="menu-btn-top"><span class="menu-icon">📖</span><span class="tag-wip">LOCKED</span></div>
+            <button class="menu-btn ready" onclick="openModal('atlas-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">📖</span><span class="tag-ready">OPEN</span></div>
               <span class="menu-title">地圖圖鑑</span>
               <span class="menu-desc">必吃美食、環球影城與景點攻略</span>
             </button>
@@ -2575,6 +2575,46 @@
   </div>
 </div>
 
+
+
+<!-- ================= MAP ATLAS MODAL (地圖圖鑑) ================= -->
+<div class="modal-overlay" id="atlas-modal" onclick="closeOnBackdrop(event, 'atlas-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>📖</span> 關西地圖圖鑑</h3>
+      <button class="close-btn" onclick="closeModal('atlas-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div id="atlas-owner-banner" style="background:#fef3c7; border:2px solid #d97706; color:#92400e; padding:6px 10px; font-size:12px; font-weight:bold; margin-bottom:10px;">
+        🔒 個人專屬地圖圖鑑：此頁面的「❤️ 必逛」與「✅ 已逛」紀錄僅儲存在本機並依角色獨立分開！
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <input type="text" class="px-input" id="atlas-search-input" placeholder="🔍 搜尋景點、店家或地區（如：黑門、京都、拉麵）..." style="font-size: 15px; padding: 7px 10px;" oninput="onAtlasSearchInput()">
+      </div>
+
+      <div class="shop-cat-filter" id="atlas-cat-filter" style="margin-bottom: 8px;">
+        <button class="filter-chip active" onclick="filterAtlasCat('all', this)">全部 (120)</button>
+        <button class="filter-chip" onclick="filterAtlasCat('spot', this)">🏯 旅遊景點</button>
+        <button class="filter-chip" onclick="filterAtlasCat('food', this)">🍜 美食店家</button>
+        <button class="filter-chip" onclick="filterAtlasCat('shop', this)">🛍️ 必逛店家</button>
+        <button class="filter-chip" onclick="filterAtlasCat('other', this)">✨ 其他推薦</button>
+        <button class="filter-chip" onclick="filterAtlasCat('mustgo', this)">❤️ 我的必逛清單</button>
+        <button class="filter-chip" onclick="filterAtlasCat('visited', this)">✅ 已逛踩點</button>
+      </div>
+
+      <div class="shop-cat-filter" id="atlas-region-filter">
+        <button class="filter-chip active" onclick="filterAtlasRegion('all', this)">🌏 全地區</button>
+        <button class="filter-chip" onclick="filterAtlasRegion('osaka', this)">🏯 大阪</button>
+        <button class="filter-chip" onclick="filterAtlasRegion('kyoto', this)">⛩️ 京都</button>
+        <button class="filter-chip" onclick="filterAtlasRegion('airport', this)">✈️ 關西機場</button>
+      </div>
+
+      <div id="atlas-count-bar" style="font-size: 12px; color: var(--text-muted); font-weight: bold; margin-bottom: 8px;"></div>
+      <div id="atlas-list-container"></div>
+    </div>
+  </div>
+</div>
 
 <!-- ================= MAIN QUEST DRAGON QUEST OVERWORLD MODAL ================= -->
 <div class="modal-overlay" id="quest-modal" onclick="closeOnBackdrop(event, 'quest-modal')">
@@ -5057,9 +5097,12 @@ function renderShopList(filterCat) {
 function openPhotoLightbox(itemId) {
   var allShopItems = customShopItems.concat(SHOP_ITEMS);
   var item = allShopItems.filter(function(i) { return i.id === itemId; })[0];
+  if (!item && typeof ATLAS_ITEMS !== 'undefined') {
+    item = ATLAS_ITEMS.filter(function(i) { return i.id === itemId; })[0];
+  }
   if (!item || !item.photoUrl) return;
   document.getElementById('photo-lightbox-img').src = item.photoUrl;
-  document.getElementById('photo-lightbox-caption').textContent = item.name;
+  document.getElementById('photo-lightbox-caption').textContent = item.name + (item.region ? '（' + item.region + '）' : '');
   document.getElementById('photo-lightbox').classList.add('active');
 }
 
@@ -5082,6 +5125,1365 @@ function toggleBought(id) {
   showToast(purchasedMap[id] ? '✅ 戰利品 GET！已標記為已購入' : '已取消「已購入」標記');
 }
 
+
+
+// ================= MAP ATLAS (地圖圖鑑) =================
+var ATLAS_ITEMS = [
+  {
+    "id": "m_001",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "環球影城USJ",
+    "region": "大阪",
+    "desc": "關西必衝世界級主題樂園！必玩超級任天堂世界、哈利波特魔法世界與飛天翼龍，建議提早入園並抽園區整理券。",
+    "photoUrl": "M001.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_002",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "勝尾寺",
+    "region": "大阪",
+    "desc": "大阪箕面市知名勝運古剎，滿山遍野的紅色勝利達摩不倒翁超壯觀，適合求事業與好運並購買達摩籤詩。",
+    "photoUrl": "M002.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_003",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "心齋橋",
+    "region": "大阪",
+    "desc": "大阪最繁華的購物與美食心臟地帶，必拍道頓堀固力果跑跑人看板，藥妝店、百貨與潮流服飾林立。",
+    "photoUrl": "M003.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_004",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "黑門市場",
+    "region": "大阪",
+    "desc": "號稱「大阪人的廚房」，匯集新鮮生魚片、現烤和牛串、炙燒大干貝與海膽，邊走邊吃超滿足。",
+    "photoUrl": "M004.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_005",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "木津市場",
+    "region": "大阪",
+    "desc": "擁有三百年歷史的在地批發市場，清晨前來能品嚐超高CP值海鮮丼與新鮮水產，觀光客比黑門市場更少。",
+    "photoUrl": "M005.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_006",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "難波八阪神社",
+    "region": "大阪",
+    "desc": "以巨大張口獅子殿聞名的話題神社，象徵吸走厄運並招來好運與金運，是大阪極具震撼力的打卡地標。",
+    "photoUrl": "M006.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_007",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "大阪城",
+    "region": "大阪",
+    "desc": "日本三大名城之一，金碧輝煌的天守閣搭配護城河與公園綠意，登頂可俯瞰大阪市區壯麗景色。",
+    "photoUrl": "M007.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_008",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "通天閣",
+    "region": "大阪",
+    "desc": "新世界商圈的復古地標展望台，周邊充滿昭和懷舊風情與道地炸串店，還可體驗刺激的巨大溜滑梯。",
+    "photoUrl": "M008.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_009",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "HARUKAS 300 展望台",
+    "region": "大阪",
+    "desc": "位於日本超高摩天大樓「阿倍野HARUKAS」58至60樓的360度全景展望台，白天遠眺淡路島、夜晚賞百萬夜景。",
+    "photoUrl": "M009.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_010",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "伏見稻荷大社",
+    "region": "京都",
+    "desc": "以綿延不絕的朱紅色「千本鳥居」聞名全球，供奉商業繁盛之神，可愛的狐狸繪馬也是必看亮點。",
+    "photoUrl": "M010.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_011",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "清水寺",
+    "region": "京都",
+    "desc": "京都最具代表性的世界遺產古剎，由懸空木造「清水舞台」遠眺京都市景與四季美景，還能於音羽之瀧祈願。",
+    "photoUrl": "M011.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_012",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "二年坂",
+    "region": "京都",
+    "desc": "通往清水寺的古色古香石板坡道，兩旁保留傳統町家建築，聚集京都特色伴手禮、抹茶甜點與和風小店。",
+    "photoUrl": "M012.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_013",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "三年坂(產寧坂)",
+    "region": "京都",
+    "desc": "與二年坂相連的經典歷史保護街道，石階與木造老屋交織濃厚京都風情，適合悠閒散步拍照。",
+    "photoUrl": "M013.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_014",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "下鴨神社",
+    "region": "京都",
+    "desc": "京都最古老的世界遺產神社之一，被翠綠「糺之森」環繞，以結緣與美麗祈願聞名，獨特的蕾絲御守極具人氣。",
+    "photoUrl": "M014.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_015",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "錦市場",
+    "region": "京都",
+    "desc": "擁有四百年歷史的「京都廚房」，長達數百公尺的商店街匯集玉子燒、醃漬物、豆乳甜甜圈與海鮮串燒。",
+    "photoUrl": "M015.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_016",
+    "cat": "spot",
+    "catLabel": "🏯 旅遊景點",
+    "name": "TeamLab 京都",
+    "region": "京都",
+    "desc": "京都最新沉浸式數位藝術美術館，結合光影互動與空間藝術體驗，打造如夢似幻的感官奇幻世界。",
+    "photoUrl": "M016.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"2\" fill=\"#dc2626\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"1\" fill=\"#dc2626\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"9\" fill=\"#b91c1c\"/></svg>"
+  },
+  {
+    "id": "m_017",
+    "cat": "other",
+    "catLabel": "✨ 其他推薦",
+    "name": "Burlesque Osaka",
+    "region": "大阪",
+    "desc": "大阪超人氣華麗歌舞表演秀俱樂部，結合熱力舞蹈、燈光特效與娛樂互動，體驗大阪夜生活的魅力。",
+    "photoUrl": "M017.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
+  },
+  {
+    "id": "m_018",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "牛舌的檸檬",
+    "region": "大阪",
+    "desc": "東京新宿排隊名店進軍大阪！主打超厚切炭烤牛舌定食，外脆內嫩多汁，搭配山藥泥與麥飯讓人一口接一口。",
+    "photoUrl": "M018.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_019",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Shake Shack",
+    "region": "大阪/京都",
+    "desc": "紐約人氣精品漢堡品牌，招牌牛肉堡多汁紮實，搭配現炸波浪薯條與濃郁奶昔，逛街歇腳好選擇。",
+    "photoUrl": "M019.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_020",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "北極星蛋包飯",
+    "region": "大阪",
+    "desc": "創業於1922年的日式蛋包飯發源老店，滑嫩蛋皮包裹番茄雞肉炒飯與秘製醬汁，昭和風情本店氣氛滿點。",
+    "photoUrl": "M020.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_021",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "蟹道樂",
+    "region": "大阪",
+    "desc": "道頓堀巨大可動螃蟹招牌地標！提供松葉蟹、帝王蟹刺身、炭烤蟹腳與蟹肉釜飯等全蟹宴料理。",
+    "photoUrl": "M021.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_022",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Narutoya 蔬菜串燒",
+    "region": "大阪",
+    "desc": "主打新鮮時蔬與豬五花肉捲串燒的居酒屋，創意蔬菜串燒爽口不膩，氣氛熱絡非常適合三五好友小酌聚餐。",
+    "photoUrl": "M022.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_023",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Harijyu 壽喜燒",
+    "region": "大阪",
+    "desc": "大阪百年黑毛和牛老字號名店，嚴選頂級牛肉搭配關西風醇厚壽喜燒醬汁，入口即化的極致美味。",
+    "photoUrl": "M023.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_024",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "OSORA Cafe",
+    "region": "大阪",
+    "desc": "以季節水果三明治與華麗水果聖代聞名的文青咖啡廳，嚴選日本產鮮甜水果搭配清爽鮮奶油，顏值與美味兼具。",
+    "photoUrl": "M024.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_025",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "OSA Coffee",
+    "region": "大阪",
+    "desc": "中崎町人氣質感咖啡館，提供手沖精品咖啡與可愛飛機餅乾造型拿鐵，空間簡約好拍。",
+    "photoUrl": "M025.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_026",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "たこ萬 關東煮",
+    "region": "大阪",
+    "desc": "大阪老字號關東煮名店，高湯清甜入味，大根、牛筋與特製豆腐吸飽湯汁，暖胃又道地。",
+    "photoUrl": "M026.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_027",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Harbs",
+    "region": "大阪/京都",
+    "desc": "日本超人氣千層蛋糕名店，招牌「水果千層蛋糕」層層鋪滿新鮮草莓、奇異果與香蕉，奶油清爽不甜膩。",
+    "photoUrl": "M027.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_028",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "千房大阪燒",
+    "region": "大阪",
+    "desc": "創立於1973年的大阪燒代表名店，外皮微酥內裡鬆軟高麗菜餡料滿滿，店員現場鐵板淋美乃滋超療癒。",
+    "photoUrl": "M028.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_029",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "會津屋 章魚燒",
+    "region": "大阪",
+    "desc": "昭和8年創立的元祖章魚燒老店，主打不淋醬汁直接品嚐和風高湯原味的「元祖章魚燒」，外軟內嫩風味獨特。",
+    "photoUrl": "M029.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_030",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Hozenji Yamakazu 鰻魚飯",
+    "region": "大阪",
+    "desc": "隱身法善寺橫丁旁的炭火鰻魚飯專賣店，現烤鰻魚外皮微焦酥脆、肉質肥美細嫩，搭配秘傳蒲燒醬汁香氣撲鼻。",
+    "photoUrl": "M030.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_031",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "燒肉力丸",
+    "region": "大阪",
+    "desc": "大阪高CP值國產牛燒肉吃到飽名店，厚切牛排、橫膈膜與多種內臟選擇豐富，肉食控大滿足。",
+    "photoUrl": "M031.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_032",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "麥x雞 拉麵",
+    "region": "大阪",
+    "desc": "主打濃郁雞白湯與小麥香氣麵條的質感拉麵店，湯頭滑順醇厚搭配舒肥雞叉燒，擺盤精緻。",
+    "photoUrl": "M032.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_033",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "串炸達摩",
+    "region": "大阪",
+    "desc": "大阪新世界發源的串炸名店，金黃酥脆薄麵衣包裹牛肉、蝦子與蘆筍，搭配秘製醬汁超涮嘴（記得醬汁不能沾第二次）。",
+    "photoUrl": "M033.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_034",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Makino 天婦羅",
+    "region": "大阪",
+    "desc": "現點現炸的高人氣天婦羅專賣店，師傅在吧台前分批送上剛起鍋的酥脆炸蝦與半熟玉子天婦羅，熱騰騰超美味。",
+    "photoUrl": "M034.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_035",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "黑門三平",
+    "region": "大阪-黑門市場",
+    "desc": "黑門市場老字號水產專賣店，櫃檯擺滿現切黑鮪魚大腹、海膽與鮭魚卵丼，內用座位寬敞方便大啖海鮮。",
+    "photoUrl": "M035.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_036",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "鮮魚 魚豊",
+    "region": "大阪-黑門市場",
+    "desc": "黑門市場人氣現烤海鮮攤位，主打超大顆炭烤北海道干貝、奶油烤帝王蟹腳與現開生蠔，鮮甜多汁。",
+    "photoUrl": "M036.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_037",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "鮪魚屋 黑銀",
+    "region": "大阪-黑門市場",
+    "desc": "黑門市場專業黑鮪魚專賣店，提供現切鮪魚大腹、中腹生魚片與奢華鮪魚三色丼，油脂豐厚入口即化。",
+    "photoUrl": "M037.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_038",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "石橋食品 關東煮",
+    "region": "大阪-黑門市場",
+    "desc": "黑門市場創業數十年的關東煮老店，使用特製昆布柴魚高湯慢燉，蘿蔔、牛筋與魚漿製品入味十足。",
+    "photoUrl": "M038.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_039",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "高橋食品",
+    "region": "大阪-黑門市場",
+    "desc": "黑門市場百年手工豆腐老店，濃醇無糖現磨豆漿是排隊必喝招牌，豆香濃郁滑順，逛市場解渴首選。",
+    "photoUrl": "M039.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_040",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "三都屋 和菓子",
+    "region": "大阪-黑門市場",
+    "desc": "黑門市場傳統日式和菓子老舖，每日手工現做草莓大福、紅豆麻糬與三色糰子，外皮Q軟內餡綿密不甜膩。",
+    "photoUrl": "M040.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_041",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "木津市場海鮮丼專門店",
+    "region": "大阪-木津市場",
+    "desc": "木津市場內超人氣海鮮丼食堂，滿滿鋪上新鮮海膽、鮭魚卵、甜蝦與當季生魚片，用料豪邁價格實惠。",
+    "photoUrl": "M041.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_042",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "木津壽司",
+    "region": "大阪-木津市場",
+    "desc": "木津市場口碑極佳的握壽司名店，每日清晨直送新鮮漁獲，壽司醋飯與厚切魚料比例絕佳，飽足感十足。",
+    "photoUrl": "M042.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_043",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "魚宗水產",
+    "region": "大阪-木津市場",
+    "desc": "木津市場內經營超過80年的水產老店，販售各式鮮美海產、現開貝類與特選生魚片，深受在地饕客喜愛。",
+    "photoUrl": "M043.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_044",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "博多 華味鳥",
+    "region": "大阪",
+    "desc": "來自九州博多的水炊雞肉鍋名店，乳白色膠原蛋白雞湯濃郁鮮美，搭配軟嫩華味鳥雞肉與手工雞肉丸超暖身。",
+    "photoUrl": "M044.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_045",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "道頓堀酒場くれおーる",
+    "region": "大阪",
+    "desc": "道頓堀熱鬧的章魚燒與鐵板料理居酒屋，一次品嚐現煎章魚燒、大阪燒、炒麵與冰涼生啤酒，宵夜聚會好去處。",
+    "photoUrl": "M045.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_046",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "鐵板酒館",
+    "region": "大阪",
+    "desc": "大阪道地鐵板居酒屋，現點現煎的和牛牛排、海鮮鐵板燒與下酒小菜香氣四溢，適合晚上小酌聊天。",
+    "photoUrl": "M046.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_047",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "燒肉 神戶あぶり牧場",
+    "region": "大阪",
+    "desc": "主打嚴選神戶牛與黑毛和牛的炭火燒肉店，肉質油花分布均勻，炭火炙燒後肉汁爆發，性價比極高。",
+    "photoUrl": "M047.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_048",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Craft Burger co. - Kitahorie",
+    "region": "大阪",
+    "desc": "位於北堀江的人氣美式手工漢堡店，100%純牛肉漢堡排厚實多汁，搭配自製麵包與香濃起司風味絕佳。",
+    "photoUrl": "M048.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_049",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "矢場豬排",
+    "region": "大阪",
+    "desc": "名古屋發源的超人氣味噌豬排專門店，酥脆炸豬排淋上濃郁甘甜的秘傳紅味噌醬汁，配白飯超下飯。",
+    "photoUrl": "M049.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_050",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "炸豬排 Nagikatsu",
+    "region": "大阪",
+    "desc": "大阪預約困難級極品炸豬排名店，低溫慢炸出粉嫩軟嫩的厚切豬排，麵衣輕盈酥脆，肉汁鮮甜令人驚艷。",
+    "photoUrl": "M050.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_051",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "三嶋亭 本店",
+    "region": "京都",
+    "desc": "京都明治6年創立的頂級和牛壽喜燒老舖，由專人桌邊以白砂糖與秘傳醬汁煎烤A5黑毛和牛，堪稱京都必吃傳奇。",
+    "photoUrl": "M051.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_052",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Kaidashi Men Kitada 拉麵",
+    "region": "京都",
+    "desc": "京都車站附近高評價貝類高湯拉麵，以蛤蜊、扇貝與帆立貝熬製的清澈鮮甜湯頭，搭配細麵與叉燒清爽不膩。",
+    "photoUrl": "M052.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_053",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "先斗町涮涮鍋",
+    "region": "京都",
+    "desc": "位於京都風情小巷「先斗町」的涮涮鍋名店，在充滿京都韻味的町家建築中享用頂級和牛與京野菜涮涮鍋。",
+    "photoUrl": "M053.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_054",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Gion Duck Rice",
+    "region": "京都",
+    "desc": "祇園超人氣文青鴨肉丼專賣店，粉嫩軟嫩的紀州鴨胸鋪滿白飯，可依喜好搭配山椒、柚子胡椒與高湯茶泡飯三吃。",
+    "photoUrl": "M054.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_055",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Gion Duck Noodle",
+    "region": "京都",
+    "desc": "隱身祇園小巷的創意鴨肉沾麵與拉麵店，全符號菜單充滿趣味，湯頭融合鴨肉精華與莓果香氣，風味獨樹一格。",
+    "photoUrl": "M055.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_056",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "三木雞卵",
+    "region": "京都-錦市場",
+    "desc": "錦市場百年京風高湯玉子燒老店，使用利尻昆布與柴魚高湯層層煎製，口感軟嫩多汁、蛋香醇厚。",
+    "photoUrl": "M056.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_057",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "櫂 KAI",
+    "region": "京都-錦市場",
+    "desc": "錦市場知名章魚小丸子串燒名店，整隻小章魚塞入鵪鶉蛋的「章魚蛋」是必拍必吃的經典名物。",
+    "photoUrl": "M057.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_058",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "豆乳甜甜圈こんなもんじゃ",
+    "region": "京都-錦市場",
+    "desc": "錦市場人氣豆乳甜點老店，現炸迷你豆乳甜甜圈外酥內軟、豆香十足，趁熱吃一口一個剛剛好。",
+    "photoUrl": "M058.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_059",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "錦 魚力",
+    "region": "京都-錦市場",
+    "desc": "錦市場創業超過百年的烤魚與海味老店，招牌串烤海鰻、香魚與各式京風烤海鮮香氣四溢，是邊走邊吃經典。",
+    "photoUrl": "M059.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_060",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "鱧秀 錦本店",
+    "region": "京都-錦市場",
+    "desc": "錦市場海鰻（鱧魚）料理專賣老舖，現炸海鰻天婦羅與炭烤海鰻串外酥內嫩，展現京都傳統飲食文化。",
+    "photoUrl": "M060.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_061",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "壽喜燒いろは北店",
+    "region": "京都",
+    "desc": "位於先斗町的京都老字號壽喜燒名店，保留傳統日式榻榻米包廂氛圍，嚴選和牛搭配關西風壽喜燒經典美味。",
+    "photoUrl": "M061.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_062",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "烤點心與紅茶之店 Grenier",
+    "region": "大阪",
+    "desc": "北濱與心齋橋話題甜點名店，招牌「布蕾千層酥（Mille-feuille）」現點現擠卡士達並炙燒焦糖，外酥內滑超邪惡。",
+    "photoUrl": "M062.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_063",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Kindal",
+    "region": "大阪",
+    "desc": "日本知名二手精品與設計師潮牌選物店，店內品項豐富、保存狀況極佳且可退稅，服飾控挖寶聖地。",
+    "photoUrl": "M063.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_064",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "F/CE. 旗艦店",
+    "region": "大阪",
+    "desc": "日本機能時尚品牌 F/CE. 大阪旗艦店，主打高機能都市戶外服飾與超耐用彈道尼龍後背包，設計感十足。",
+    "photoUrl": "M064.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_065",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "三宅一生",
+    "region": "大阪-心齋橋PARCO 1F",
+    "desc": "位於心齋橋PARCO 1樓的日本設計大師品牌，經典 BAO BAO 幾何菱格包與 HOMME PLISSÉ 褶皺男裝款式齊全。",
+    "photoUrl": "M065.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_066",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Human Made",
+    "region": "大阪-心齋橋PARCO 1F",
+    "desc": "NIGO 主理的超人氣街頭潮牌，心齋橋PARCO 1樓門市常有大阪限定愛心與鴨子圖案T恤、配件，潮人必朝聖。",
+    "photoUrl": "M066.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_067",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "atmos",
+    "region": "大阪/京都",
+    "desc": "日本知名球鞋潮流選物店，匯集各大運動品牌限定聯名鞋款與街頭服飾，球鞋迷必逛。",
+    "photoUrl": "M067.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_068",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Billy's",
+    "region": "大阪-橘子街",
+    "desc": "坐落於南堀江橘子街的日本高質感球鞋名所，店裝時尚且常有獨家限定配色鞋款發售。",
+    "photoUrl": "M068.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_069",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Supreme",
+    "region": "大阪-橘子街",
+    "desc": "全球街頭潮流指標品牌大阪門市，位於南堀江橘子街，每週新品發售與經典 Box Logo 單品吸引無數潮人。",
+    "photoUrl": "M069.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_070",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "THE H.W.DOG",
+    "region": "大阪-橘子街",
+    "desc": "日本頂級手工復古帽飾品牌，堅持昭和時代傳統工藝製帽，帽簷標誌性紙標設計極具辨識度與質感。",
+    "photoUrl": "M070.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_071",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "CONZ 心斎橋",
+    "region": "大阪-心齋橋",
+    "desc": "聚集眾多日本新銳設計師品牌的時尚選物店，選品剪裁俐落前衛，適合尋找日系高質感穿搭單品。",
+    "photoUrl": "M071.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_072",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "NANGA SHOP OSAKA",
+    "region": "大阪",
+    "desc": "日本頂級羽絨與戶外露營品牌大阪直營店，高品質睡袋與日製防風羽絨外套深受戶外玩家推崇。",
+    "photoUrl": "M072.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_073",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "BEAMS",
+    "region": "大阪/京都",
+    "desc": "日本國民級時尚選物百貨，從日系休閒男裝、女裝到生活雜貨與限定聯名應有盡有，好逛又好買。",
+    "photoUrl": "M073.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_074",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Porter Yoshida",
+    "region": "大阪/京都",
+    "desc": "日本吉田包（YOSHIDA & CO.）旗艦店，經典 TANKER 系列與職人手工包款齊全，耐用度與質感滿分。",
+    "photoUrl": "M074.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_075",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Freak's Store",
+    "region": "大阪/京都",
+    "desc": "主打美式復古休閒風格的人氣選物店，高CP值自有品牌服飾與豐富戶外選品，年輕族群最愛。",
+    "photoUrl": "M075.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_076",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "KAPITAL",
+    "region": "大阪/京都",
+    "desc": "岡山丹寧工藝起家的日本殿堂級復古品牌，招牌笑臉圖騰、刺子繡與拼布牛仔單品極具收藏價值。",
+    "photoUrl": "M076.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_077",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Lemaire",
+    "region": "大阪",
+    "desc": "法國極簡奢華時裝品牌，以溫潤大地色系、流暢剪裁與經典可頌包聞名，展現低調高級感。",
+    "photoUrl": "M077.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_078",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "CONVERSE TOKYO",
+    "region": "大阪",
+    "desc": "日本限定支線品牌，融合東京街頭美學與美式復古元素，星星標誌服飾與包款設計簡約百搭。",
+    "photoUrl": "M078.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_079",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Blue Bottle X Human Made",
+    "region": "京都",
+    "desc": "藍瓶咖啡與 Human Made 攜手打造的京都人氣聯名店，除了精品手沖咖啡，還有獨家愛心聯名杯具與周邊。",
+    "photoUrl": "M079.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_080",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Graphpaper",
+    "region": "京都",
+    "desc": "日本知名設計師南貴之主理的極簡廓形品牌，寬鬆俐落的剪裁與頂級布料質感在京都店展現無遺。",
+    "photoUrl": "M080.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_081",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "Le Labo",
+    "region": "京都/關西機場",
+    "desc": "紐約手工小眾香氛品牌，提供現場新鮮調配香水與客製化姓名標籤服務，京都町家店氛圍更是絕美。",
+    "photoUrl": "M081.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_082",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "阪急男士大阪店",
+    "region": "大阪",
+    "desc": "關西最大規模男士時尚專門百貨，匯集國際一線精品、日本設計師品牌與紳士配件，男裝購物天堂。",
+    "photoUrl": "M082.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_083",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "GRAND GREEN OSAKA：梅北公園",
+    "region": "大阪",
+    "desc": "大阪梅田最新地標級都市公園與商業複合設施，大片綠地結合設計建築、咖啡廳與選物店，愜意又時尚。",
+    "photoUrl": "M083.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_084",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "HEP FIVE 摩天輪",
+    "region": "大阪",
+    "desc": "梅田地標紅色屋頂摩天輪與年輕潮流商場，搭乘摩天輪可俯瞰大阪市區夜景，館內服飾雜貨超好逛。",
+    "photoUrl": "M084.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_085",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "GRAND FRONT 大阪",
+    "region": "大阪",
+    "desc": "直通JR大阪站的巨型複合式購物中心，分成南館與北館，集結流行服飾、生活雜貨與景觀餐廳。",
+    "photoUrl": "M085.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_086",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "LUCUA",
+    "region": "大阪",
+    "desc": "梅田人氣時尚購物百貨（含 LUCUA 與 LUCUA 1100），品牌年輕多元、美食街選擇豐富，交通超便利。",
+    "photoUrl": "M086.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_087",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "京都 新風館",
+    "region": "京都",
+    "desc": "由建築大師隈研吾參與改造的京都歷史紅磚建築商場，結合特色選物店、咖啡館與文創空間，文青必訪。",
+    "photoUrl": "M087.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_088",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "四條河原町",
+    "region": "京都",
+    "desc": "京都最熱鬧的核心商業十字路口，百貨公司、藥妝店、伴手禮與百年老舖林立，逛街購物中心點。",
+    "photoUrl": "M088.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_089",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "新京極商店街",
+    "region": "京都",
+    "desc": "緊鄰四條河原町的有頂棚傳統商店街，雨天也能輕鬆逛街，匯集平價服飾、藥妝、扭蛋店與古著店。",
+    "photoUrl": "M089.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_090",
+    "cat": "other",
+    "catLabel": "✨ 其他推薦",
+    "name": "飛田新地",
+    "region": "大阪",
+    "desc": "大阪西成區保留大正昭和時代木造建築風貌的歷史街區，夜幕低垂時燈籠亮起展現獨特時代氛圍（請注意當地禁止攝影規定）。",
+    "photoUrl": "M090.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
+  },
+  {
+    "id": "m_091",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "力丸 爐端燒 漁火",
+    "region": "大阪",
+    "desc": "大阪人氣爐端燒居酒屋，師傅在圍爐旁現烤新鮮海鮮與串燒，並用長木槳將料理遞給客人，氣氛熱鬧又道地。",
+    "photoUrl": "M091.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_092",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "麦と麺助",
+    "region": "大阪",
+    "desc": "大阪梅田超人氣排隊拉麵名店，金色貝類清湯與濃厚雞白湯拉麵雙招牌皆表現驚豔，叉燒與湯頭層次極佳。",
+    "photoUrl": "M092.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_093",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "千代松勝蓋飯",
+    "region": "大阪",
+    "desc": "以高達5公分超厚切豬排蓋飯震撼社群的排隊名店，低溫烹調的厚切豬排軟嫩多汁，份量十足超有視覺衝擊。",
+    "photoUrl": "M093.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_094",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "野口太郎 拉麵",
+    "region": "大阪",
+    "desc": "北新地米其林星級主廚監製的貝類高湯拉麵，湯頭鮮美醇厚並點綴松露油香氣，餐後還附贈美味小甜點。",
+    "photoUrl": "M094.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_095",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "忍鬨 燒肉",
+    "region": "大阪",
+    "desc": "大阪知名和牛燒肉名店，招牌「厚切蔥鹽牛舌」在牛舌中夾滿翠綠蔥花，烤後多汁爽脆，是必點夢幻逸品。",
+    "photoUrl": "M095.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_096",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Neel Cafe",
+    "region": "大阪",
+    "desc": "中崎町人氣文青咖啡店，招牌法式可麗餅外皮微酥帶有焦糖香，搭配冰涼拿鐵與復古木質空間超愜意。",
+    "photoUrl": "M096.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_097",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "SAKImoto Bakery",
+    "region": "大阪",
+    "desc": "大阪發源的高級生吐司專門店，嚴選小麥與北海道奶油烘焙出鬆軟香甜的生吐司，內用還可搭配多款手工果醬。",
+    "photoUrl": "M097.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_098",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "香住 北よし",
+    "region": "大阪",
+    "desc": "主打兵庫縣香住漁港直送紅楚蟹與新鮮海產的居酒屋，能以實惠價格品嚐鮮甜螃蟹料理與日本清酒。",
+    "photoUrl": "M098.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_099",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Indian Asian Restaurant & Bar MILAN",
+    "region": "大阪",
+    "desc": "道地印度與亞洲風味料理餐廳，現烤香Q印度烤餅（Naan）搭配濃郁香料咖哩，口味豐富多元。",
+    "photoUrl": "M099.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_100",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "M Casse 咖喱",
+    "region": "大阪",
+    "desc": "大阪口碑極佳的創意香料咖哩專門店，將多種辛香料與高湯完美融合，擺盤繽紛精緻，咖哩控必訪。",
+    "photoUrl": "M100.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_101",
+    "cat": "other",
+    "catLabel": "✨ 其他推薦",
+    "name": "C-pla 難波CITY店",
+    "region": "大阪",
+    "desc": "直通難波車站的大型扭蛋專門店，擁有上千台最新動漫、可愛動物與搞怪造型扭蛋機，扭蛋迷天堂。",
+    "photoUrl": "M101.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
+  },
+  {
+    "id": "m_102",
+    "cat": "other",
+    "catLabel": "✨ 其他推薦",
+    "name": "C-pla+ 大阪心齋橋筋店",
+    "region": "大阪",
+    "desc": "位於心齋橋筋商店街內的超大型扭蛋樂園，機台種類齊全且更新速度極快，逛街順路就能開心轉扭蛋。",
+    "photoUrl": "M102.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
+  },
+  {
+    "id": "m_103",
+    "cat": "other",
+    "catLabel": "✨ 其他推薦",
+    "name": "Gachagacha之森 梅田茶屋町店",
+    "region": "大阪",
+    "desc": "梅田茶屋町人氣扭蛋森林，數百台扭蛋機整齊排列，從人氣角色到精緻微縮模型應有盡有，超好殺時間。",
+    "photoUrl": "M103.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
+  },
+  {
+    "id": "m_104",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "ダテダチ 燒鳥",
+    "region": "大阪",
+    "desc": "大阪時尚質感炭火燒鳥居酒屋，嚴選新鮮雞肉部位以備長炭精準燒烤，外皮焦香、肉汁飽滿，搭配清酒超享受。",
+    "photoUrl": "M104.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_105",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "La Barcaccia",
+    "region": "大阪",
+    "desc": "道頓堀河畔老字號正宗義大利餐廳，由義大利主廚掌勺，提供窯烤拿坡里披薩與道地手工義大利麵。",
+    "photoUrl": "M105.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_106",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "東洋亭",
+    "region": "大阪/京都",
+    "desc": "京都創業超過百年的洋食老店，招牌「百年洋食漢堡排」用鋁箔紙包裹烘烤，切開瞬間熱氣與濃郁肉汁四溢。",
+    "photoUrl": "M106.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_107",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "BOSTON Hamburg",
+    "region": "大阪",
+    "desc": "大阪老字號手工漢堡排專賣店，厚實多汁的現煎漢堡排搭配香濃多蜜醬汁，充滿懷舊昭和洋食魅力。",
+    "photoUrl": "M107.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_108",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "南一園燒肉",
+    "region": "大阪",
+    "desc": "大阪難波在地人激推的高CP值老牌燒肉店，厚切牛舌、橫膈膜與秘製醃肉份量實在，價格親民。",
+    "photoUrl": "M108.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_109",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "板前燒肉一斗",
+    "region": "大阪",
+    "desc": "肉舖直營的高品質黑毛和牛燒肉名店，嚴選稀有部位與頂級油花和牛，以合理價格享受入口即化的美味。",
+    "photoUrl": "M109.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_110",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "鴨尽",
+    "region": "大阪",
+    "desc": "專攻頂級鴨肉料理的創意餐廳，從鴨肉刺身、炭烤鴨胸到鴨肉壽喜燒一應俱全，展現鴨肉鮮嫩多汁的極致風味。",
+    "photoUrl": "M110.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_111",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Tokoha 炭火燒鳥",
+    "region": "大阪",
+    "desc": "大阪高評價炭火燒鳥專門店，師傅精準掌控火候，串燒香氣四溢、肉質鮮嫩，環境舒適適合悠閒小酌。",
+    "photoUrl": "M111.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_112",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "情熱ホルモン",
+    "region": "大阪",
+    "desc": "日本知名炭火燒肉與新鮮內臟（荷爾蒙）連鎖名店，提供多樣化牛肉與內臟部位，平價美味、氣氛熱鬧。",
+    "photoUrl": "M112.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_113",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "カヌレ堂 CANELÉ du JAPON",
+    "region": "大阪",
+    "desc": "大阪超人氣日式可麗露專賣店，將法式傳統甜點結合抹茶、焙茶、黑糖核桃等和風口味，小巧精緻超適合當伴手禮。",
+    "photoUrl": "M113.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_114",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "飯糰 おにぎりごりちゃん",
+    "region": "大阪",
+    "desc": "大阪排隊爆紅的現捏日式飯糰專門店，使用頂級越光米現點現握，鬆軟米飯包入滿滿鮭魚卵、明太子與蛋黃醬油漬。",
+    "photoUrl": "M114.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_115",
+    "cat": "food",
+    "catLabel": "🍜 美食店家",
+    "name": "Le Croissant可頌",
+    "region": "大阪",
+    "desc": "心齋橋人氣平價可頌烘焙坊，剛出爐的迷你可頌外層酥脆香甜、奶香四溢，散步時買一袋邊走邊吃超幸福。",
+    "photoUrl": "M115.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><path d=\"M2,7 H14 L12,13 H4 Z\" fill=\"#18181b\"/><rect x=\"3\" y=\"6\" width=\"10\" height=\"2\" fill=\"#fde047\"/><circle cx=\"8\" cy=\"6\" r=\"1.5\" fill=\"#dc2626\"/></svg>"
+  },
+  {
+    "id": "m_116",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "蠟筆小新專賣店",
+    "region": "大阪-心齋橋PARCO 6F",
+    "desc": "心齋橋PARCO 6樓官方專賣店，集結野原一家限定玩偶、文具、服飾與大阪限定周邊，小新粉絲必逛。",
+    "photoUrl": "M116.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_117",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "哥吉拉專賣店",
+    "region": "大阪-心齋橋PARCO 6F",
+    "desc": "心齋橋PARCO 6樓怪獸之王官方商店，店內有震撼哥吉拉巨像打卡點，販售豐富模型、服飾與限定紀念品。",
+    "photoUrl": "M117.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_118",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "JUMP SHOP",
+    "region": "大阪-大丸心齋橋店 9F",
+    "desc": "位於大丸心齋橋店9樓的集英社官方周邊店，海賊王、咒術迴戰、排球少年、鬼滅之刃等人氣動漫周邊一網打盡。",
+    "photoUrl": "M118.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_119",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "吉伊卡哇 專賣店",
+    "region": "大阪/京都",
+    "desc": "超人氣療癒角色「吉伊卡哇（Chiikawa）」官方專賣店，從絨毛玩偶、吊飾到生活雜貨應有盡有，粉絲必衝掃貨。",
+    "photoUrl": "M119.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  },
+  {
+    "id": "m_120",
+    "cat": "shop",
+    "catLabel": "🛍️ 必逛店家",
+    "name": "橡子共和國",
+    "region": "大阪/京都",
+    "desc": "吉卜力工作室官方周邊專賣店，龍貓、神隱少女、魔女宅急便等經典角色雜貨與公仔齊全，充滿童話魔法氛圍。",
+    "photoUrl": "M120.jpg",
+    "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><rect x=\"3\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f59e0b\"/><rect x=\"5\" y=\"3\" width=\"6\" height=\"2\" fill=\"#78350f\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"3\" fill=\"#fef08a\"/></svg>"
+  }
+];
+
+var atlasMustGoMap = {};
+var atlasVisitedMap = {};
+var currentAtlasCatFilter = 'all';
+var currentAtlasRegionFilter = 'all';
+var currentAtlasSearch = '';
+
+function loadAtlasState() {
+  var pid = getActivePlayerKey();
+  atlasMustGoMap = {};
+  atlasVisitedMap = {};
+  try {
+    var mg = localStorage.getItem('kansai2027_atlas_mustgo_' + pid);
+    if (mg) atlasMustGoMap = JSON.parse(mg) || {};
+  } catch (e) {}
+  try {
+    var vs = localStorage.getItem('kansai2027_atlas_visited_' + pid);
+    if (vs) atlasVisitedMap = JSON.parse(vs) || {};
+  } catch (e) {}
+}
+
+function saveAtlasState() {
+  var pid = getActivePlayerKey();
+  try { localStorage.setItem('kansai2027_atlas_mustgo_' + pid, JSON.stringify(atlasMustGoMap)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_atlas_visited_' + pid, JSON.stringify(atlasVisitedMap)); } catch (e) {}
+}
+
+function filterAtlasCat(cat, btnEl) {
+  currentAtlasCatFilter = cat;
+  var chips = document.querySelectorAll('#atlas-cat-filter .filter-chip');
+  for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+  if (btnEl) btnEl.classList.add('active');
+  renderAtlasList();
+}
+
+function filterAtlasRegion(region, btnEl) {
+  currentAtlasRegionFilter = region;
+  var chips = document.querySelectorAll('#atlas-region-filter .filter-chip');
+  for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+  if (btnEl) btnEl.classList.add('active');
+  renderAtlasList();
+}
+
+function onAtlasSearchInput() {
+  var inp = document.getElementById('atlas-search-input');
+  currentAtlasSearch = inp ? inp.value.trim().toLowerCase() : '';
+  renderAtlasList();
+}
+
+function toggleAtlasMustGo(id) {
+  atlasMustGoMap[id] = !atlasMustGoMap[id];
+  saveAtlasState();
+  renderAtlasList();
+  showToast(atlasMustGoMap[id] ? '❤️ 已加入我的必逛清單！' : '已從必逛清單移除');
+}
+
+function toggleAtlasVisited(id) {
+  atlasVisitedMap[id] = !atlasVisitedMap[id];
+  saveAtlasState();
+  renderAtlasList();
+  showToast(atlasVisitedMap[id] ? '✅ 踩點成功！已標記為已逛' : '已取消「已逛」標記');
+}
+
+function buildAtlasMapUrl(item) {
+  var regionHint = '';
+  if (item.region) {
+    if (item.region.indexOf('京都') !== -1 && item.region.indexOf('大阪') === -1) {
+      regionHint = ' 京都';
+    } else if (item.region.indexOf('大阪') !== -1 && item.region.indexOf('京都') === -1) {
+      regionHint = ' 大阪';
+    } else if (item.region.indexOf('關西機場') !== -1 && item.region.indexOf('京都') === -1) {
+      regionHint = ' 關西機場';
+    }
+  }
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.name + regionHint);
+}
+
+function renderAtlasList() {
+  var banner = document.getElementById('atlas-owner-banner');
+  if (banner) {
+    var pName = getMemberNameById(getActivePlayerKey());
+    banner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬地圖圖鑑（必逛與已逛紀錄僅存於此裝置本機，切換其他角色不會共用）';
+  }
+  var container = document.getElementById('atlas-list-container');
+  var countBar = document.getElementById('atlas-count-bar');
+  if (!container) return;
+
+  var list = ATLAS_ITEMS.filter(function(item) {
+    if (currentAtlasCatFilter === 'mustgo' && !atlasMustGoMap[item.id]) return false;
+    if (currentAtlasCatFilter === 'visited' && !atlasVisitedMap[item.id]) return false;
+    if (currentAtlasCatFilter !== 'all' && currentAtlasCatFilter !== 'mustgo' && currentAtlasCatFilter !== 'visited') {
+      if (item.cat !== currentAtlasCatFilter) return false;
+    }
+
+    if (currentAtlasRegionFilter === 'osaka' && item.region.indexOf('大阪') === -1) return false;
+    if (currentAtlasRegionFilter === 'kyoto' && item.region.indexOf('京都') === -1) return false;
+    if (currentAtlasRegionFilter === 'airport' && item.region.indexOf('關西機場') === -1) return false;
+
+    if (currentAtlasSearch) {
+      var hay = (item.name + ' ' + item.region + ' ' + item.desc + ' ' + item.catLabel).toLowerCase();
+      if (hay.indexOf(currentAtlasSearch) === -1) return false;
+    }
+    return true;
+  });
+
+  if (countBar) {
+    var mustCount = 0;
+    var visCount = 0;
+    for (var k = 0; k < ATLAS_ITEMS.length; k++) {
+      if (atlasMustGoMap[ATLAS_ITEMS[k].id]) mustCount++;
+      if (atlasVisitedMap[ATLAS_ITEMS[k].id]) visCount++;
+    }
+    countBar.textContent = '📋 顯示 ' + list.length + ' / ' + ATLAS_ITEMS.length + ' 筆 ｜ ❤️ 必逛 ' + mustCount + ' 處 ｜ ✅ 已逛 ' + visCount + ' 處';
+  }
+
+  container.innerHTML = '';
+
+  if (list.length === 0) {
+    var emptyMsg = currentAtlasCatFilter === 'visited'
+      ? '目前還沒有標記「✅ 已逛」的景點店家喔！踩點後點擊按鈕即可記錄。'
+      : (currentAtlasCatFilter === 'mustgo'
+          ? '目前還沒有加入「❤️ 必逛」的景點店家喔！點擊卡片上的按鈕即可收藏。'
+          : '找不到符合條件的景點或店家，試試切換篩選條件或關鍵字吧！');
+    container.innerHTML = '<div style="text-align:center; padding: 24px 12px; color: var(--text-muted); background: var(--bg-card); border: 2px dashed var(--border-dim);">' + emptyMsg + '</div>';
+    return;
+  }
+
+  list.forEach(function(item) {
+    var isMustGo = !!atlasMustGoMap[item.id];
+    var isVisited = !!atlasVisitedMap[item.id];
+    var mapUrl = buildAtlasMapUrl(item);
+
+    var card = document.createElement('div');
+    card.className = 'shop-card' + (isVisited ? ' purchased' : '');
+
+    card.innerHTML =
+      '<div class="shop-img-box">' + item.iconSvg + '</div>' +
+      '<div class="shop-info">' +
+        '<div class="shop-header-row">' +
+          '<span class="shop-name">' + (isVisited ? '【已逛】' : '') + escapeHtml(item.name) + '</span>' +
+          '<span class="shop-cat-tag">' + item.catLabel + '</span>' +
+        '</div>' +
+        '<div class="shop-desc">' + escapeHtml(item.desc) + '</div>' +
+        '<div class="shop-stores">📍 <strong>地區位置：</strong>' + escapeHtml(item.region) + '</div>' +
+        '<div class="shop-actions">' +
+          '<button class="bought-btn' + (isVisited ? ' bought' : '') + '" onclick="toggleAtlasVisited(\'' + item.id + '\')">' + (isVisited ? '✅ 已逛 (VISITED!)' : '⬜ 標記已逛') + '</button>' +
+          '<button class="wish-btn' + (isMustGo ? ' wished' : '') + '" onclick="toggleAtlasMustGo(\'' + item.id + '\')">' + (isMustGo ? '❤️ 已加入必逛' : '🤍 加入必逛') + '</button>' +
+          (item.photoUrl ? '<button class="px-btn px-btn-gold px-btn-sm" onclick="openPhotoLightbox(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px;">🖼️ 看圖片</button>' : '') +
+          '<a class="px-btn px-btn-blue px-btn-sm" href="' + mapUrl + '" target="_blank" rel="noopener" style="padding: 3px 8px; font-size: 12px;">🧭 導航</a>' +
+        '</div>' +
+      '</div>';
+    container.appendChild(card);
+  });
+}
 
 var currentPlayerId = null;
 
@@ -5111,9 +6513,11 @@ function loadSavedPlayerId() {
 function selectPlayer(id) {
   savePlayerId(id);
   loadItemsState();
+  loadAtlasState();
   loadPrivateExpensesForPlayer();
   renderPackingList();
   renderShopList(currentShopFilter);
+  renderAtlasList();
   renderLobby(id);
   updateRpgCountdown();
   renderDungeonTower();
@@ -6703,7 +8107,7 @@ document.addEventListener('keydown', function(e) {
       closeFlashcard();
       return;
     }
-    var modals = ['confirm-del-pub-modal', 'confirm-del-priv-modal', 'edit-priv-modal', 'guild-modal', 'base-modal', 'currency-modal', 'translate-modal', 'items-modal', 'quest-modal', 'vault-modal', 'edit-pub-modal', 'wip-modal'];
+    var modals = ['confirm-del-pub-modal', 'confirm-del-priv-modal', 'edit-priv-modal', 'guild-modal', 'base-modal', 'currency-modal', 'translate-modal', 'items-modal', 'atlas-modal', 'quest-modal', 'vault-modal', 'edit-pub-modal', 'wip-modal'];
     for (var i = 0; i < modals.length; i++) closeModal(modals[i]);
   }
 });
@@ -6765,6 +8169,8 @@ function updateRpgCountdown() {
   loadItemsState();
   renderPackingList();
   renderShopList('all');
+  loadAtlasState();
+  renderAtlasList();
 
   loadDungeonState();
   renderDungeonTower();
