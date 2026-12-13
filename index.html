@@ -2589,6 +2589,41 @@
         🔒 個人專屬地圖圖鑑：此頁面的「❤️ 必逛」與「✅ 已逛」紀錄僅儲存在本機並依角色獨立分開！
       </div>
 
+      <!-- Custom atlas item quick add -->
+      <div style="background: var(--bg-card); border: 2px solid var(--border-dim); padding: 10px; margin-bottom: 12px;">
+        <div style="font-size: 13px; font-weight: bold; color: var(--accent-gold); margin-bottom: 6px;">➕ 個人新增景點 / 店家</div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
+          <input type="text" class="px-input" id="custom-atlas-name" placeholder="輸入景點或店家名稱（如：嵐山渡月橋、道頓堀燒肉）" style="font-size: 15px; padding: 6px 8px; flex: 1; min-width: 160px;" onkeydown="if(event.key==='Enter') addCustomAtlasItem()">
+          <select id="custom-atlas-cat" style="background:#fff; border:2px solid var(--border-dark); font-family:inherit; font-size:14px; padding:6px;">
+            <option value="spot" selected>🏯 旅遊景點</option>
+            <option value="food">🍜 美食店家</option>
+            <option value="shop">🛍️ 必逛店家</option>
+            <option value="other">✨ 其他推薦</option>
+          </select>
+          <select id="custom-atlas-region" style="background:#fff; border:2px solid var(--border-dark); font-family:inherit; font-size:14px; padding:6px;">
+            <option value="大阪" selected>🏯 大阪</option>
+            <option value="京都">⛩️ 京都</option>
+            <option value="大阪/京都">🌏 大阪/京都</option>
+            <option value="關西機場">✈️ 關西機場</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
+          <input type="text" class="px-input" id="custom-atlas-desc" placeholder="景點或店家備註（選填，如：想吃招牌甜點、晚上去逛）" style="font-size: 14px; padding: 6px 8px; flex: 1; min-width: 180px;" onkeydown="if(event.key==='Enter') addCustomAtlasItem()">
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+          <label class="px-btn px-btn-sm" style="background:#fff; cursor:pointer; font-size:13px; padding:5px 8px;">
+            📷 上傳景點照片（選填）
+            <input type="file" id="custom-atlas-photo" accept="image/*" style="display:none;" onchange="handleCustomAtlasPhotoSelect(this)">
+          </label>
+          <div id="custom-atlas-photo-preview" style="display:none; align-items:center; gap:6px; background:#fff; border:1px solid var(--border-dim); padding:2px 6px;">
+            <img id="custom-atlas-photo-thumb" src="" alt="預覽" style="width:28px; height:28px; object-fit:cover; border:1px solid var(--border-dark);">
+            <span style="font-size:11px; color:var(--accent-green); font-weight:bold;">已選照片</span>
+            <button type="button" onclick="clearCustomAtlasPhoto()" style="background:#fee2e2; border:1px solid #dc2626; color:#b91c1c; font-size:11px; cursor:pointer; padding:0 4px;">✕</button>
+          </div>
+          <button class="px-btn px-btn-gold px-btn-sm" onclick="addCustomAtlasItem()" style="margin-left:auto;">新增</button>
+        </div>
+      </div>
+
       <div style="margin-bottom: 10px;">
         <input type="text" class="px-input" id="atlas-search-input" placeholder="🔍 搜尋景點、店家或地區（如：黑門、京都、拉麵）..." style="font-size: 15px; padding: 7px 10px;" oninput="onAtlasSearchInput()">
       </div>
@@ -3201,6 +3236,74 @@
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="px-btn px-btn-sm" onclick="closeModal('confirm-del-shop-modal')">取消保留</button>
         <button type="button" class="px-btn px-btn-sm" onclick="executeDeleteCustomShopItem()" style="background:#dc2626; color:#fff; border-color:var(--border-dark);">🗑️ 確定刪除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EDIT CUSTOM ATLAS ITEM MODAL ================= -->
+<div class="modal-overlay" id="edit-atlas-modal" onclick="closeOnBackdrop(event, 'edit-atlas-modal')" style="z-index: 1100;">
+  <div class="modal-window edit-modal-box">
+    <div class="modal-header">
+      <h3><span>✏️</span> 編輯個人新增景點</h3>
+      <button class="close-btn" onclick="closeModal('edit-atlas-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-atlas-id">
+      <div class="vault-form-row" style="gap:6px;">
+        <select class="vault-input-sm" id="edit-atlas-cat" style="flex:1;">
+          <option value="spot">🏯 旅遊景點</option>
+          <option value="food">🍜 美食店家</option>
+          <option value="shop">🛍️ 必逛店家</option>
+          <option value="other">✨ 其他推薦</option>
+        </select>
+        <select class="vault-input-sm" id="edit-atlas-region" style="flex:1;">
+          <option value="大阪">🏯 大阪</option>
+          <option value="京都">⛩️ 京都</option>
+          <option value="大阪/京都">🌏 大阪/京都</option>
+          <option value="關西機場">✈️ 關西機場</option>
+        </select>
+      </div>
+      <div class="vault-form-row">
+        <input type="text" class="vault-input-sm" id="edit-atlas-name" placeholder="景點或店家名稱" style="flex:1;">
+      </div>
+      <div class="vault-form-row">
+        <input type="text" class="vault-input-sm" id="edit-atlas-desc" placeholder="備註或介紹（選填）" style="flex:1;">
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+        <label class="px-btn px-btn-sm" style="background:#fff; cursor:pointer; font-size:13px; padding:5px 8px;">
+          📷 更換 / 上傳照片
+          <input type="file" id="edit-atlas-photo" accept="image/*" style="display:none;" onchange="handleEditAtlasPhotoSelect(this)">
+        </label>
+        <div id="edit-atlas-photo-preview" style="display:none; align-items:center; gap:6px; background:#fff; border:1px solid var(--border-dim); padding:2px 6px;">
+          <img id="edit-atlas-photo-thumb" src="" alt="預覽" style="width:32px; height:32px; object-fit:cover; border:1px solid var(--border-dark);">
+          <span style="font-size:11px; color:var(--accent-green); font-weight:bold;">已選照片</span>
+          <button type="button" onclick="clearEditAtlasPhoto()" style="background:#fee2e2; border:1px solid #dc2626; color:#b91c1c; font-size:11px; cursor:pointer; padding:0 4px;">✕</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-sm" onclick="closeModal('edit-atlas-modal')">取消</button>
+        <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="saveEditedCustomAtlasItem()">💾 儲存修改</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DELETE CONFIRMATION MODAL FOR CUSTOM ATLAS ITEM ================= -->
+<div class="modal-overlay" id="confirm-del-atlas-modal" onclick="closeOnBackdrop(event, 'confirm-del-atlas-modal')" style="z-index: 1100;">
+  <div class="modal-window edit-modal-box" style="border-color: #dc2626;">
+    <div class="modal-header" style="background: #fee2e2; border-bottom-color: #dc2626;">
+      <h3 style="color: #991b1b;"><span>⚠️</span> 確認刪除此筆個人新增景點？</h3>
+      <button class="close-btn" onclick="closeModal('confirm-del-atlas-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:14px; color:var(--text-main); margin-bottom:10px;">
+        刪除後將無法復原，請確認以下個人新增景點是否無誤：
+      </div>
+      <div id="confirm-del-atlas-info" style="background:var(--bg-card); border:2px solid var(--border-dark); padding:12px; margin-bottom:14px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-sm" onclick="closeModal('confirm-del-atlas-modal')">取消保留</button>
+        <button type="button" class="px-btn px-btn-sm" onclick="executeDeleteCustomAtlasItem()" style="background:#dc2626; color:#fff; border-color:var(--border-dark);">🗑️ 確定刪除</button>
       </div>
     </div>
   </div>
@@ -5097,6 +5200,9 @@ function renderShopList(filterCat) {
 function openPhotoLightbox(itemId) {
   var allShopItems = customShopItems.concat(SHOP_ITEMS);
   var item = allShopItems.filter(function(i) { return i.id === itemId; })[0];
+  if (!item && typeof customAtlasItems !== 'undefined') {
+    item = customAtlasItems.filter(function(i) { return i.id === itemId; })[0];
+  }
   if (!item && typeof ATLAS_ITEMS !== 'undefined') {
     item = ATLAS_ITEMS.filter(function(i) { return i.id === itemId; })[0];
   }
@@ -6023,9 +6129,9 @@ var ATLAS_ITEMS = [
     "id": "m_090",
     "cat": "other",
     "catLabel": "✨ 其他推薦",
-    "name": "飛田新地料理組合",
+    "name": "飛田新地",
     "region": "大阪",
-    "desc": "大阪西成區保留大正昭和時代木造建築風貌的歷史街區，夜幕低垂時燈籠亮起展現獨特時代氛圍（記得檢查韋任有幾支棒棒糖🍭）。",
+    "desc": "大阪西成區保留大正昭和時代木造建築風貌的歷史街區，夜幕低垂時燈籠亮起展現獨特時代氛圍（請注意當地禁止攝影規定）。",
     "photoUrl": "M090.jpg",
     "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
   },
@@ -6331,16 +6437,41 @@ var ATLAS_ITEMS = [
   }
 ];
 
+var customAtlasItems = [];
 var atlasMustGoMap = {};
 var atlasVisitedMap = {};
 var currentAtlasCatFilter = 'all';
 var currentAtlasRegionFilter = 'all';
 var currentAtlasSearch = '';
 
+var ATLAS_CAT_META = {
+  spot: {
+    label: '🏯 旅遊景點',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="2" fill="#dc2626"/><rect x="3" y="6" width="10" height="1" fill="#dc2626"/><rect x="4" y="5" width="2" height="9" fill="#b91c1c"/><rect x="10" y="5" width="2" height="9" fill="#b91c1c"/></svg>'
+  },
+  food: {
+    label: '🍜 美食店家',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><path d="M2,7 H14 L12,13 H4 Z" fill="#18181b"/><rect x="3" y="6" width="10" height="2" fill="#fde047"/><circle cx="8" cy="6" r="1.5" fill="#dc2626"/></svg>'
+  },
+  shop: {
+    label: '🛍️ 必逛店家',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><rect x="3" y="5" width="10" height="8" fill="#f59e0b"/><rect x="5" y="3" width="6" height="2" fill="#78350f"/><rect x="6" y="7" width="4" height="3" fill="#fef08a"/></svg>'
+  },
+  other: {
+    label: '✨ 其他推薦',
+    iconSvg: '<svg class="pixel-svg" width="48" height="48" viewBox="0 0 16 16"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6" fill="#facc15"/><rect x="6" y="6" width="1" height="2" fill="#111827"/><rect x="9" y="6" width="1" height="2" fill="#111827"/></svg>'
+  }
+};
+
 function loadAtlasState() {
   var pid = getActivePlayerKey();
+  customAtlasItems = [];
   atlasMustGoMap = {};
   atlasVisitedMap = {};
+  try {
+    var ac = localStorage.getItem('kansai2027_atlas_custom_' + pid);
+    if (ac) customAtlasItems = JSON.parse(ac) || [];
+  } catch (e) {}
   try {
     var mg = localStorage.getItem('kansai2027_atlas_mustgo_' + pid);
     if (mg) atlasMustGoMap = JSON.parse(mg) || {};
@@ -6353,8 +6484,217 @@ function loadAtlasState() {
 
 function saveAtlasState() {
   var pid = getActivePlayerKey();
+  try {
+    localStorage.setItem('kansai2027_atlas_custom_' + pid, JSON.stringify(customAtlasItems));
+  } catch (e) {
+    showToast('⚠️ 本機儲存空間已滿，建議刪除部分舊照片後再新增！');
+  }
   try { localStorage.setItem('kansai2027_atlas_mustgo_' + pid, JSON.stringify(atlasMustGoMap)); } catch (e) {}
   try { localStorage.setItem('kansai2027_atlas_visited_' + pid, JSON.stringify(atlasVisitedMap)); } catch (e) {}
+}
+
+var pendingCustomAtlasPhotoDataUrl = '';
+
+function handleCustomAtlasPhotoSelect(inputEl) {
+  if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+  var file = inputEl.files[0];
+  showToast('⏳ 正在壓縮處理照片...');
+  compressImageToDataUrl(file, 720, 0.72, function(dataUrl) {
+    if (!dataUrl) {
+      showToast('⚠️ 圖片讀取失敗，請換一張試試');
+      return;
+    }
+    pendingCustomAtlasPhotoDataUrl = dataUrl;
+    var previewWrap = document.getElementById('custom-atlas-photo-preview');
+    var thumbImg = document.getElementById('custom-atlas-photo-thumb');
+    if (thumbImg) thumbImg.src = dataUrl;
+    if (previewWrap) previewWrap.style.display = 'inline-flex';
+    showToast('✅ 景點照片已準備好！');
+  });
+}
+
+function clearCustomAtlasPhoto() {
+  pendingCustomAtlasPhotoDataUrl = '';
+  var fileInp = document.getElementById('custom-atlas-photo');
+  if (fileInp) fileInp.value = '';
+  var previewWrap = document.getElementById('custom-atlas-photo-preview');
+  var thumbImg = document.getElementById('custom-atlas-photo-thumb');
+  if (thumbImg) thumbImg.src = '';
+  if (previewWrap) previewWrap.style.display = 'none';
+}
+
+function addCustomAtlasItem() {
+  var nameInput = document.getElementById('custom-atlas-name');
+  var catSelect = document.getElementById('custom-atlas-cat');
+  var regionSelect = document.getElementById('custom-atlas-region');
+  var descInput = document.getElementById('custom-atlas-desc');
+
+  var name = nameInput ? nameInput.value.trim() : '';
+  if (!name) {
+    showToast('請先輸入景點或店家名稱！');
+    return;
+  }
+  var cat = (catSelect && catSelect.value) ? catSelect.value : 'spot';
+  var meta = ATLAS_CAT_META[cat] || ATLAS_CAT_META.spot;
+  var region = (regionSelect && regionSelect.value) ? regionSelect.value : '大阪';
+  var desc = (descInput && descInput.value.trim()) ? descInput.value.trim() : '個人自訂新增景點 / 店家';
+  var newId = 'mcust_' + Date.now();
+  var photoData = pendingCustomAtlasPhotoDataUrl || '';
+
+  customAtlasItems.unshift({
+    id: newId,
+    cat: cat,
+    catLabel: meta.label,
+    name: name,
+    region: region,
+    desc: desc,
+    photoUrl: photoData,
+    iconSvg: meta.iconSvg,
+    isCustom: true
+  });
+
+  atlasMustGoMap[newId] = true;
+
+  nameInput.value = '';
+  if (descInput) descInput.value = '';
+  clearCustomAtlasPhoto();
+  saveAtlasState();
+  renderAtlasList();
+  showToast('❤️ 已新增景點並加入個人必逛清單！');
+}
+
+var pendingEditAtlasPhotoDataUrl = '';
+
+function handleEditAtlasPhotoSelect(inputEl) {
+  if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+  var file = inputEl.files[0];
+  showToast('⏳ 正在壓縮處理照片...');
+  compressImageToDataUrl(file, 720, 0.72, function(dataUrl) {
+    if (!dataUrl) {
+      showToast('⚠️ 圖片讀取失敗，請換一張試試');
+      return;
+    }
+    pendingEditAtlasPhotoDataUrl = dataUrl;
+    var previewWrap = document.getElementById('edit-atlas-photo-preview');
+    var thumbImg = document.getElementById('edit-atlas-photo-thumb');
+    if (thumbImg) thumbImg.src = dataUrl;
+    if (previewWrap) previewWrap.style.display = 'inline-flex';
+    showToast('✅ 新照片已準備好！');
+  });
+}
+
+function clearEditAtlasPhoto() {
+  pendingEditAtlasPhotoDataUrl = '';
+  var fileInp = document.getElementById('edit-atlas-photo');
+  if (fileInp) fileInp.value = '';
+  var previewWrap = document.getElementById('edit-atlas-photo-preview');
+  var thumbImg = document.getElementById('edit-atlas-photo-thumb');
+  if (thumbImg) thumbImg.src = '';
+  if (previewWrap) previewWrap.style.display = 'none';
+}
+
+function openEditCustomAtlasItem(id) {
+  var target = customAtlasItems.filter(function(i) { return i.id === id; })[0];
+  if (!target) return;
+
+  document.getElementById('edit-atlas-id').value = target.id;
+  document.getElementById('edit-atlas-cat').value = target.cat || 'spot';
+  var regSel = document.getElementById('edit-atlas-region');
+  if (regSel) {
+    var hasReg = false;
+    for (var i = 0; i < regSel.options.length; i++) {
+      if (regSel.options[i].value === target.region) { hasReg = true; break; }
+    }
+    if (!hasReg && target.region) {
+      var opt = document.createElement('option');
+      opt.value = target.region;
+      opt.textContent = target.region;
+      regSel.appendChild(opt);
+    }
+    regSel.value = target.region || '大阪';
+  }
+  document.getElementById('edit-atlas-name').value = target.name || '';
+  document.getElementById('edit-atlas-desc').value = target.desc || '';
+
+  var fileInp = document.getElementById('edit-atlas-photo');
+  if (fileInp) fileInp.value = '';
+
+  pendingEditAtlasPhotoDataUrl = target.photoUrl || '';
+  var previewWrap = document.getElementById('edit-atlas-photo-preview');
+  var thumbImg = document.getElementById('edit-atlas-photo-thumb');
+  if (pendingEditAtlasPhotoDataUrl) {
+    if (thumbImg) thumbImg.src = pendingEditAtlasPhotoDataUrl;
+    if (previewWrap) previewWrap.style.display = 'inline-flex';
+  } else {
+    if (thumbImg) thumbImg.src = '';
+    if (previewWrap) previewWrap.style.display = 'none';
+  }
+
+  openModal('edit-atlas-modal');
+}
+
+function saveEditedCustomAtlasItem() {
+  var id = document.getElementById('edit-atlas-id').value;
+  var cat = document.getElementById('edit-atlas-cat').value || 'spot';
+  var region = document.getElementById('edit-atlas-region').value || '大阪';
+  var name = document.getElementById('edit-atlas-name').value.trim();
+  var desc = document.getElementById('edit-atlas-desc').value.trim() || '個人自訂新增景點 / 店家';
+
+  if (!name) {
+    showToast('請輸入景點或店家名稱！');
+    return;
+  }
+
+  var idx = -1;
+  for (var i = 0; i < customAtlasItems.length; i++) {
+    if (customAtlasItems[i].id === id) { idx = i; break; }
+  }
+  if (idx === -1) return;
+
+  var meta = ATLAS_CAT_META[cat] || ATLAS_CAT_META.spot;
+  customAtlasItems[idx].cat = cat;
+  customAtlasItems[idx].catLabel = meta.label;
+  customAtlasItems[idx].iconSvg = meta.iconSvg;
+  customAtlasItems[idx].region = region;
+  customAtlasItems[idx].name = name;
+  customAtlasItems[idx].desc = desc;
+  customAtlasItems[idx].photoUrl = pendingEditAtlasPhotoDataUrl || '';
+
+  saveAtlasState();
+  renderAtlasList();
+  closeModal('edit-atlas-modal');
+  showToast('✏️ 已更新個人新增景點！');
+}
+
+var pendingDeleteAtlasId = null;
+
+function deleteCustomAtlasItem(id) {
+  var target = customAtlasItems.filter(function(i) { return i.id === id; })[0];
+  if (!target) return;
+
+  pendingDeleteAtlasId = id;
+  var infoBox = document.getElementById('confirm-del-atlas-info');
+  if (infoBox) {
+    infoBox.innerHTML =
+      '<div style="font-size:17px; font-weight:bold; color:var(--text-main); margin-bottom:6px;">📍 ' + escapeHtml(target.name) + '</div>' +
+      '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold; margin-bottom:6px;">🏷️ 分類：' + escapeHtml(target.catLabel || '🏯 旅遊景點') + ' ｜ 🌏 地區：' + escapeHtml(target.region || '大阪') + '</div>' +
+      (target.desc ? '<div style="font-size:13px; color:var(--text-muted); line-height:1.45;">📝 備註：' + escapeHtml(target.desc) + '</div>' : '');
+  }
+  openModal('confirm-del-atlas-modal');
+}
+
+function executeDeleteCustomAtlasItem() {
+  var id = pendingDeleteAtlasId;
+  pendingDeleteAtlasId = null;
+  closeModal('confirm-del-atlas-modal');
+  if (!id) return;
+
+  customAtlasItems = customAtlasItems.filter(function(i) { return i.id !== id; });
+  delete atlasMustGoMap[id];
+  delete atlasVisitedMap[id];
+  saveAtlasState();
+  renderAtlasList();
+  showToast('已刪除個人新增景點');
 }
 
 function filterAtlasCat(cat, btnEl) {
@@ -6411,13 +6751,15 @@ function renderAtlasList() {
   var banner = document.getElementById('atlas-owner-banner');
   if (banner) {
     var pName = getMemberNameById(getActivePlayerKey());
-    banner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬地圖圖鑑（必逛與已逛紀錄僅存於此裝置本機，切換其他角色不會共用）';
+    banner.textContent = '🔒 【' + (pName === 'default' ? '目前角色' : pName) + '】專屬地圖圖鑑（個人新增景點、必逛與已逛紀錄僅存於此裝置本機，切換其他角色不會共用）';
   }
   var container = document.getElementById('atlas-list-container');
   var countBar = document.getElementById('atlas-count-bar');
   if (!container) return;
 
-  var list = ATLAS_ITEMS.filter(function(item) {
+  var allAtlasItems = customAtlasItems.concat(ATLAS_ITEMS);
+
+  var list = allAtlasItems.filter(function(item) {
     if (currentAtlasCatFilter === 'mustgo' && !atlasMustGoMap[item.id]) return false;
     if (currentAtlasCatFilter === 'visited' && !atlasVisitedMap[item.id]) return false;
     if (currentAtlasCatFilter !== 'all' && currentAtlasCatFilter !== 'mustgo' && currentAtlasCatFilter !== 'visited') {
@@ -6438,11 +6780,11 @@ function renderAtlasList() {
   if (countBar) {
     var mustCount = 0;
     var visCount = 0;
-    for (var k = 0; k < ATLAS_ITEMS.length; k++) {
-      if (atlasMustGoMap[ATLAS_ITEMS[k].id]) mustCount++;
-      if (atlasVisitedMap[ATLAS_ITEMS[k].id]) visCount++;
+    for (var k = 0; k < allAtlasItems.length; k++) {
+      if (atlasMustGoMap[allAtlasItems[k].id]) mustCount++;
+      if (atlasVisitedMap[allAtlasItems[k].id]) visCount++;
     }
-    countBar.textContent = '📋 顯示 ' + list.length + ' / ' + ATLAS_ITEMS.length + ' 筆 ｜ ❤️ 必逛 ' + mustCount + ' 處 ｜ ✅ 已逛 ' + visCount + ' 處';
+    countBar.textContent = '📋 顯示 ' + list.length + ' / ' + allAtlasItems.length + ' 筆（含個人新增 ' + customAtlasItems.length + ' 處）｜ ❤️ 必逛 ' + mustCount + ' 處 ｜ ✅ 已逛 ' + visCount + ' 處';
   }
 
   container.innerHTML = '';
@@ -6462,23 +6804,38 @@ function renderAtlasList() {
     var isVisited = !!atlasVisitedMap[item.id];
     var mapUrl = buildAtlasMapUrl(item);
 
+    var safeName = escapeHtml(item.name);
+    var safeDesc = escapeHtml(item.desc);
+    var safeRegion = escapeHtml(item.region);
+    var customBadge = item.isCustom
+      ? '<span style="font-size:11px; font-weight:bold; padding:1px 5px; background:#dbeafe; color:#1d4ed8; border:1px solid #2563eb; margin-right:4px;">⭐ 個人新增</span>'
+      : '';
+    var customActionsHtml = item.isCustom
+      ? '<button class="px-btn px-btn-blue px-btn-sm" onclick="openEditCustomAtlasItem(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px;">✏️ 編輯</button>' +
+        '<button class="px-btn px-btn-sm" onclick="deleteCustomAtlasItem(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px; background:#fee2e2; color:#b91c1c;">🗑️ 刪除</button>'
+      : '';
+    var thumbHtml = (item.isCustom && item.photoUrl)
+      ? '<img src="' + item.photoUrl + '" alt="' + safeName + '" onclick="openPhotoLightbox(\'' + item.id + '\')" style="width:100%; height:100%; object-fit:cover; cursor:pointer;" title="點擊放大查看">'
+      : item.iconSvg;
+
     var card = document.createElement('div');
     card.className = 'shop-card' + (isVisited ? ' purchased' : '');
 
     card.innerHTML =
-      '<div class="shop-img-box">' + item.iconSvg + '</div>' +
+      '<div class="shop-img-box">' + thumbHtml + '</div>' +
       '<div class="shop-info">' +
         '<div class="shop-header-row">' +
-          '<span class="shop-name">' + (isVisited ? '【已逛】' : '') + escapeHtml(item.name) + '</span>' +
+          '<span class="shop-name">' + customBadge + (isVisited ? '【已逛】' : '') + safeName + '</span>' +
           '<span class="shop-cat-tag">' + item.catLabel + '</span>' +
         '</div>' +
-        '<div class="shop-desc">' + escapeHtml(item.desc) + '</div>' +
-        '<div class="shop-stores">📍 <strong>地區位置：</strong>' + escapeHtml(item.region) + '</div>' +
+        '<div class="shop-desc">' + safeDesc + '</div>' +
+        '<div class="shop-stores">📍 <strong>地區位置：</strong>' + safeRegion + '</div>' +
         '<div class="shop-actions">' +
           '<button class="bought-btn' + (isVisited ? ' bought' : '') + '" onclick="toggleAtlasVisited(\'' + item.id + '\')">' + (isVisited ? '✅ 已逛 (VISITED!)' : '⬜ 標記已逛') + '</button>' +
           '<button class="wish-btn' + (isMustGo ? ' wished' : '') + '" onclick="toggleAtlasMustGo(\'' + item.id + '\')">' + (isMustGo ? '❤️ 已加入必逛' : '🤍 加入必逛') + '</button>' +
           (item.photoUrl ? '<button class="px-btn px-btn-gold px-btn-sm" onclick="openPhotoLightbox(\'' + item.id + '\')" style="padding: 3px 8px; font-size: 12px;">🖼️ 看圖片</button>' : '') +
           '<a class="px-btn px-btn-blue px-btn-sm" href="' + mapUrl + '" target="_blank" rel="noopener" style="padding: 3px 8px; font-size: 12px;">🧭 導航</a>' +
+          customActionsHtml +
         '</div>' +
       '</div>';
     container.appendChild(card);
@@ -6511,24 +6868,23 @@ function loadSavedPlayerId() {
 }
 
 function selectPlayer(id) {
-  savePlayerId(id);
-  loadItemsState();
-  loadAtlasState();
-  loadPrivateExpensesForPlayer();
-  renderPackingList();
-  renderShopList(currentShopFilter);
-  renderAtlasList();
-  renderLobby(id);
-  updateRpgCountdown();
-  renderDungeonTower();
-  initVaultFormMembers();
-  renderPublicVault();
-  renderPrivateVault();
+  try { savePlayerId(id); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { loadItemsState(); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { loadAtlasState(); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { loadPrivateExpensesForPlayer(); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { renderPackingList(); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { renderShopList(currentShopFilter); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { renderAtlasList(); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { renderLobby(id); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { updateRpgCountdown(); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { renderDungeonTower(); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { initVaultFormMembers(); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { renderPublicVault(); } catch (e) { console.error('selectPlayer step error:', e); }
+  try { renderPrivateVault(); } catch (e) { console.error('selectPlayer step error:', e); }
   document.getElementById('select-screen').style.display = 'none';
   document.getElementById('lobby-screen').style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 function switchCharacter() {
   currentPlayerId = null;
   try { localStorage.removeItem('osaka2027_player'); } catch (e) {}
@@ -8107,7 +8463,7 @@ document.addEventListener('keydown', function(e) {
       closeFlashcard();
       return;
     }
-    var modals = ['confirm-del-pub-modal', 'confirm-del-priv-modal', 'edit-priv-modal', 'guild-modal', 'base-modal', 'currency-modal', 'translate-modal', 'items-modal', 'atlas-modal', 'quest-modal', 'vault-modal', 'edit-pub-modal', 'wip-modal'];
+    var modals = ['confirm-del-atlas-modal', 'edit-atlas-modal', 'confirm-del-shop-modal', 'edit-shop-modal', 'confirm-del-pub-modal', 'confirm-del-priv-modal', 'edit-priv-modal', 'guild-modal', 'base-modal', 'currency-modal', 'translate-modal', 'items-modal', 'atlas-modal', 'quest-modal', 'vault-modal', 'edit-pub-modal', 'wip-modal'];
     for (var i = 0; i < modals.length; i++) closeModal(modals[i]);
   }
 });
