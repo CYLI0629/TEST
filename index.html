@@ -398,13 +398,13 @@
     border-color: #f59e0b;
     border-style: solid;
     z-index: 1;
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .start-gate-overlay.is-reverse .gate-shutter-top,
   .start-gate-overlay.is-reverse .gate-shutter-bottom {
     background: #1a1423;
     border-color: #d97706;
-    transition: transform 0.21s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .gate-shutter-top {
     top: 0;
@@ -436,14 +436,14 @@
     background: #291509;
     border: 4px solid #f59e0b;
     box-shadow: 0 0 0 4px #111827, 6px 6px 0 #000;
-    transform: scale(0.7);
+    transform: scale(0.72);
     opacity: 0;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
   }
   .start-gate-overlay.is-reverse .gate-emblem-box {
-    padding: 14px 20px;
+    padding: 16px 22px;
     transform: scale(1.12);
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
   }
   .start-gate-overlay.is-closing .gate-emblem-box {
     transform: scale(1);
@@ -462,7 +462,7 @@
     100% { opacity: 0; transform: scale(0.95) translateY(8px); }
   }
   .screen-reverse-exit {
-    animation: screenReverseOut 0.2s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+    animation: screenReverseOut 0.45s cubic-bezier(0.4, 0, 1, 1) forwards !important;
     pointer-events: none;
   }
 
@@ -472,7 +472,7 @@
   }
   #select-screen.select-screen-enter,
   #start-screen.start-screen-enter {
-    animation: selectScreenReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: selectScreenReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   /* ================= PLAYER SELECT SCREEN ================= */
@@ -988,13 +988,13 @@
 
   .modal-overlay.active {
     display: flex;
-    animation: rpgBackdropFadeIn 0.16s ease-out forwards;
+    animation: rpgBackdropFadeIn 0.3s ease-out forwards;
   }
 
   .modal-overlay.is-closing {
     display: flex;
     pointer-events: none;
-    animation: rpgBackdropFadeOut 0.14s ease-in forwards;
+    animation: rpgBackdropFadeOut 0.3s ease-in forwards;
   }
 
   .modal-window {
@@ -1009,11 +1009,11 @@
   }
 
   .modal-overlay.active .modal-window {
-    animation: rpgModalWinOpen 0.17s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: rpgModalWinOpen 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .modal-overlay.is-closing .modal-window {
-    animation: rpgModalWinClose 0.14s cubic-bezier(0.4, 0, 1, 1) forwards;
+    animation: rpgModalWinClose 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
 
   .modal-header {
@@ -1410,12 +1410,12 @@
   }
   .photo-lightbox-overlay.active {
     display: flex;
-    animation: rpgBackdropFadeIn 0.17s ease-out forwards;
+    animation: rpgBackdropFadeIn 0.3s ease-out forwards;
   }
   .photo-lightbox-overlay.is-closing {
     display: flex;
     pointer-events: none;
-    animation: rpgBackdropFadeOut 0.14s ease-in forwards;
+    animation: rpgBackdropFadeOut 0.3s ease-in forwards;
   }
   .photo-lightbox-box {
     max-width: 92vw;
@@ -1428,10 +1428,10 @@
     will-change: transform, opacity;
   }
   .photo-lightbox-overlay.active .photo-lightbox-box {
-    animation: lightboxBoxIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: lightboxBoxIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .photo-lightbox-overlay.is-closing .photo-lightbox-box {
-    animation: lightboxBoxOut 0.14s cubic-bezier(0.4, 0, 1, 1) forwards;
+    animation: lightboxBoxOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
   .photo-lightbox-box img {
     max-width: 100%;
@@ -1493,14 +1493,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: rpgBackdropFadeIn 0.17s ease-out forwards;
+    animation: rpgBackdropFadeIn 0.3s ease-out forwards;
   }
   .flashcard-overlay.is-closing {
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    animation: rpgBackdropFadeOut 0.14s ease-in forwards;
+    animation: rpgBackdropFadeOut 0.3s ease-in forwards;
   }
   .flashcard-rotator {
     width: 100dvh;
@@ -1519,10 +1519,10 @@
     will-change: transform, opacity;
   }
   .flashcard-overlay.active .flashcard-rotator {
-    animation: flashcardPopPortraitIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: flashcardPopPortraitIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .flashcard-overlay.is-closing .flashcard-rotator {
-    animation: flashcardPopPortraitOut 0.14s cubic-bezier(0.4, 0, 1, 1) forwards;
+    animation: flashcardPopPortraitOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
   @media (orientation: landscape), (min-width: 768px) {
     .flashcard-rotator {
@@ -1534,10 +1534,10 @@
       box-shadow: inset 0 0 0 4px #f59e0b, 8px 8px 0 #000;
     }
     .flashcard-overlay.active .flashcard-rotator {
-      animation: flashcardPopLandscapeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: flashcardPopLandscapeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .flashcard-overlay.is-closing .flashcard-rotator {
-      animation: flashcardPopLandscapeOut 0.14s cubic-bezier(0.4, 0, 1, 1) forwards;
+      animation: flashcardPopLandscapeOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
     }
   }
   .flashcard-hint-top {
@@ -2289,10 +2289,10 @@
     opacity: 0;
   }
   .rpg-zoom-overlay.is-zooming-in .rpg-zoom-backdrop-ring {
-    animation: rpgBoxZoomIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: rpgBoxZoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .rpg-zoom-overlay.is-zooming-out .rpg-zoom-backdrop-ring {
-    animation: rpgBoxZoomOut 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
+    animation: rpgBoxZoomOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
 
   .rpg-zoom-stage {
@@ -2307,10 +2307,10 @@
     opacity: 0;
   }
   .rpg-zoom-overlay.is-zooming-in .rpg-zoom-stage {
-    animation: rpgHeroZoomIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: rpgHeroZoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .rpg-zoom-overlay.is-zooming-out .rpg-zoom-stage {
-    animation: rpgHeroZoomOut 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
+    animation: rpgHeroZoomOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
 
   .rpg-zoom-avatar {
@@ -2376,7 +2376,7 @@
     100% { transform: scale(1); opacity: 1; }
   }
   #lobby-screen.lobby-zoom-enter {
-    animation: lobbyZoomEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: lobbyZoomEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
 </style>
@@ -2385,7 +2385,7 @@
 
 <div class="app-wrapper">
   <header class="title-banner">
-    <span class="sub en-pixel">• KANSAI QUEST 2027 • </span>
+    <span class="sub en-pixel">KANSAI QUEST 2027 • 02.18 - 02.24</span>
     <h1>⚔️ 關西大冒險</h1>
   </header>
 
@@ -2589,8 +2589,8 @@
 
       <div class="start-cta-area">
         <div class="start-tagline">
-          🏰 集結 7 位冒險夥伴・攻略充滿驚喜的關西大陸！<br>
-          準備好踏上 2027 關西大冒險了嗎？
+          🏰 集結 7 位冒險夥伴・攻略大阪環球影城與京都古都！<br>
+          準備好踏上 2027 關西 7 日大冒險了嗎？
         </div>
 
         <button type="button" class="start-enter-btn" onclick="enterCharacterSelect()">
@@ -6181,7 +6181,7 @@ function closePhotoLightbox() {
     overlay.classList.remove('active', 'is-closing');
     document.getElementById('photo-lightbox-img').src = '';
     _lightboxCloseTimer = null;
-  }, 145);
+  }, 300);
 }
 
 function toggleWish(id) {
@@ -7096,9 +7096,9 @@ var ATLAS_ITEMS = [
     "id": "m_090",
     "cat": "other",
     "catLabel": "✨ 其他推薦",
-    "name": "飛田新地料理組合",
+    "name": "飛田新地",
     "region": "大阪",
-    "desc": "大阪西成區保留大正昭和時代木造建築風貌的歷史街區，夜幕低垂時燈籠亮起展現獨特時代氛圍（記得看看韋任有幾支棒棒糖🍭）。",
+    "desc": "大阪西成區保留大正昭和時代木造建築風貌的歷史街區，夜幕低垂時燈籠亮起展現獨特時代氛圍（請注意當地禁止攝影規定）。",
     "photoUrl": "M090.jpg",
     "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
   },
@@ -7913,9 +7913,11 @@ function _showStartScreenImmediate(withReveal) {
 function _runGateTransition(subText, titleText, onMidpointSwap, onFallbackInstant, options) {
   var opts = options || {};
   var isReverse = !!opts.isReverse;
-  var halfMs = isReverse ? 210 : 340;
-  var totalMs = halfMs * 2;
-  var watchdogMs = totalMs + 350;
+  var halfMs = 450;
+  var holdMs = 150;
+  var openStartMs = halfMs + holdMs;
+  var totalMs = openStartMs + halfMs;
+  var watchdogMs = totalMs + 450;
 
   if (_isStartTransitioning && _startTransitionTimers.length === 0) {
     _isStartTransitioning = false;
@@ -7953,10 +7955,19 @@ function _runGateTransition(subText, titleText, onMidpointSwap, onFallbackInstan
   void gate.offsetWidth;
   gate.classList.add('is-closing');
 
-  // Phase 2: Swap underlying screen & open shutters
-  var t1 = setTimeout(function() {
+  // Phase 2a: At halfMs when shutters are fully closed, swap underlying screen cleanly
+  var tSwap = setTimeout(function() {
     try {
       onMidpointSwap();
+    } catch (err) {
+      _clearStartTransition();
+      onFallbackInstant();
+    }
+  }, halfMs);
+
+  // Phase 2b: After brief dramatic hold, open RPG dungeon gate shutters
+  var t1 = setTimeout(function() {
+    try {
       gate.classList.remove('is-closing');
       void gate.offsetWidth;
       gate.classList.add('is-opening');
@@ -7964,7 +7975,7 @@ function _runGateTransition(subText, titleText, onMidpointSwap, onFallbackInstan
       _clearStartTransition();
       onFallbackInstant();
     }
-  }, halfMs);
+  }, openStartMs);
 
   // Phase 3: Clean up gate overlay completely
   var t2 = setTimeout(function() {
@@ -7979,7 +7990,7 @@ function _runGateTransition(subText, titleText, onMidpointSwap, onFallbackInstan
     }
   }, watchdogMs);
 
-  _startTransitionTimers.push(t1, t2, tWatchdog);
+  _startTransitionTimers.push(tSwap, t1, t2, tWatchdog);
 }
 
 function enterCharacterSelect() {
@@ -8108,13 +8119,13 @@ function selectPlayer(id, skipTransition) {
   if (badgeEl) badgeEl.textContent = member.role + ' • READY!';
   if (subEl) subEl.textContent = '▶ 傳送至大阪・天下茶屋基地...';
 
-  // Phase 1: Zoom-In reveal of selected character (0ms -> 520ms)
+  // Phase 1: Zoom-In reveal of selected character (0ms -> 300ms)
   overlay.classList.remove('is-zooming-out');
   overlay.classList.add('active');
   void overlay.offsetWidth;
   overlay.classList.add('is-zooming-in');
 
-  // Phase 2: Switch underlying screen to Lobby & Zoom-Out into the Lobby (520ms -> 840ms)
+  // Phase 2: Switch underlying screen to Lobby & Zoom-Out into the Lobby (300ms -> 600ms)
   var t1 = setTimeout(function() {
     try {
       _applyPlayerDataAndShowLobby(member.id, true);
@@ -8126,12 +8137,12 @@ function selectPlayer(id, skipTransition) {
       _clearPlayerTransition();
       _applyPlayerDataAndShowLobby(member.id, false);
     }
-  }, 520);
+  }, 300);
 
-  // Phase 3: Clean up overlay completely so lobby is 100% interactive (840ms)
+  // Phase 3: Clean up overlay completely so lobby is 100% interactive (600ms)
   var t2 = setTimeout(function() {
     _clearPlayerTransition();
-  }, 840);
+  }, 600);
 
   // Hard safety watchdog: guarantee user can NEVER be stuck on character select or overlay
   var tWatchdog = setTimeout(function() {
@@ -8139,7 +8150,7 @@ function selectPlayer(id, skipTransition) {
       _clearPlayerTransition();
       _applyPlayerDataAndShowLobby(member.id, false);
     }
-  }, 1200);
+  }, 950);
 
   _transitionTimers.push(t1, t2, tWatchdog);
 }
@@ -8189,14 +8200,29 @@ function renderLobby(id) {
 
 function renderGuildList(filterGroup) {
   var container = document.getElementById('guild-list');
+  if (!container) return;
   container.innerHTML = '';
 
   var filtered = filterGroup === 'all'
-    ? PARTY_MEMBERS
+    ? PARTY_MEMBERS.slice()
     : PARTY_MEMBERS.filter(function(m) { return m.group === filterGroup; });
 
+  var activeId = currentPlayerId || loadSavedPlayerId();
+  if (activeId && filtered.length > 1) {
+    var meList = [];
+    var othersList = [];
+    for (var i = 0; i < filtered.length; i++) {
+      if (filtered[i].id === activeId) {
+        meList.push(filtered[i]);
+      } else {
+        othersList.push(filtered[i]);
+      }
+    }
+    filtered = meList.concat(othersList);
+  }
+
   filtered.forEach(function(member) {
-    var isMe = member.id === currentPlayerId;
+    var isMe = member.id === activeId;
     var badgeClass = 'badge-osaka';
     if (member.group === 'tokyo') badgeClass = 'badge-tokyo';
     if (member.group === 'kobe') badgeClass = 'badge-kobe';
@@ -8219,9 +8245,10 @@ function renderGuildList(filterGroup) {
 }
 
 function filterGuild(group, btnEl) {
-  var chips = document.querySelectorAll('.filter-chip');
+  var filterRoot = document.getElementById('guild-filter');
+  var chips = filterRoot ? filterRoot.querySelectorAll('.filter-chip') : document.querySelectorAll('#guild-modal .filter-chip');
   for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
-  btnEl.classList.add('active');
+  if (btnEl) btnEl.classList.add('active');
   renderGuildList(group);
 }
 
@@ -8434,7 +8461,7 @@ function closeFlashcard() {
   _flashcardCloseTimer = setTimeout(function() {
     overlay.classList.remove('active', 'is-closing');
     _flashcardCloseTimer = null;
-  }, 145);
+  }, 300);
 }
 
 function translateCustomText() {
@@ -8446,6 +8473,13 @@ function translateCustomText() {
 var _modalCloseTimers = {};
 
 function openModal(id) {
+  if (id === 'guild-modal') {
+    var gChips = document.querySelectorAll('#guild-filter .filter-chip');
+    for (var gi = 0; gi < gChips.length; gi++) {
+      gChips[gi].classList.toggle('active', gi === 0);
+    }
+    renderGuildList('all');
+  }
   if (id === 'currency-modal') {
     clearCurrencyInputs(true);
   }
@@ -8460,7 +8494,13 @@ function openModal(id) {
   }
   overlay.classList.remove('is-closing');
   overlay.classList.add('active');
+  // Always reset scroll position to top when entering any feature modal
+  overlay.scrollTop = 0;
   var win = overlay.querySelector('.modal-window');
+  var bodyEl = overlay.querySelector('.modal-body');
+  if (bodyEl) {
+    bodyEl.scrollTop = 0;
+  }
   if (win && typeof win._updateBackTopBtn === 'function') {
     win._updateBackTopBtn();
   }
@@ -8471,6 +8511,8 @@ function openModal(id) {
     renderPublicVault();
     renderPrivateVault();
     syncPublicExpenses(false);
+    if (bodyEl) bodyEl.scrollTop = 0;
+    if (win && typeof win._updateBackTopBtn === 'function') win._updateBackTopBtn();
   }
 }
 function closeModal(id) {
@@ -8483,8 +8525,15 @@ function closeModal(id) {
   overlay.classList.add('is-closing');
   _modalCloseTimers[id] = setTimeout(function() {
     overlay.classList.remove('active', 'is-closing');
+    overlay.scrollTop = 0;
+    var bodyEl = overlay.querySelector('.modal-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
+    var win = overlay.querySelector('.modal-window');
+    if (win && typeof win._updateBackTopBtn === 'function') {
+      win._updateBackTopBtn();
+    }
     delete _modalCloseTimers[id];
-  }, 145);
+  }, 300);
 }
 function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
