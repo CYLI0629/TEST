@@ -193,6 +193,288 @@
     animation: catTailWagGrey 1.1s steps(2, end) infinite;
   }
 
+  /* ================= GAME START SCREEN (TITLE SCENE) ================= */
+  #start-screen {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 12px;
+  }
+
+  .start-stage-card {
+    background: var(--bg-panel);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow), inset 0 0 0 3px #f59e0b;
+    padding: clamp(16px, 3.2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    flex: 1;
+    min-height: clamp(500px, 74dvh, 780px);
+  }
+
+  .start-diorama-frame {
+    width: 100%;
+    max-width: 960px;
+    border: 4px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow), inset 0 0 0 2px #3b82f6;
+    background: #172554;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: clamp(18px, 3vh, 26px);
+  }
+
+  .start-diorama-svg {
+    width: 100%;
+    height: auto;
+    min-height: clamp(230px, 38dvh, 430px);
+    object-fit: cover;
+    display: block;
+    shape-rendering: crispEdges;
+  }
+
+  @keyframes startCloudDrift {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(12px); }
+  }
+  @keyframes startDragonHover {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes startWingFlap {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.68); }
+  }
+  @keyframes startFirePulse {
+    0%, 100% { opacity: 0.92; transform: scaleX(1); }
+    50% { opacity: 1; transform: scaleX(1.16); }
+  }
+  @keyframes startHeroMarch {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+  @keyframes startSwordGleam {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+  }
+  @keyframes startStarTwinkle {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  @keyframes startBtnPulse {
+    0%, 100% { transform: translateY(0px); box-shadow: 4px 4px 0px var(--border-dark); }
+    50% { transform: translateY(-2px); box-shadow: 4px 6px 0px var(--border-dark); }
+  }
+
+  .start-cloud-anim { animation: startCloudDrift 4.2s steps(6, end) infinite; }
+  .start-cloud-anim-slow { animation: startCloudDrift 5.6s steps(6, end) infinite reverse; }
+  .start-dragon-anim { animation: startDragonHover 1.4s steps(2, end) infinite; }
+  .start-wing-anim { transform-origin: 238px 34px; animation: startWingFlap 0.7s steps(2, end) infinite; }
+  .start-fire-anim { transform-origin: 222px 39px; animation: startFirePulse 0.45s steps(2, end) infinite; }
+  .start-hero-anim { animation: startHeroMarch 0.8s steps(2, end) infinite; }
+  .start-sword-anim { animation: startSwordGleam 0.9s steps(2, end) infinite; }
+  .start-star-anim { animation: startStarTwinkle 1.3s steps(2, end) infinite; }
+
+  .start-cta-area {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(6px, 1.5vh, 14px) 4px;
+    margin: auto 0;
+  }
+
+  .start-tagline {
+    font-size: clamp(16px, 3.8vw, 20px);
+    color: var(--text-main);
+    font-weight: bold;
+    margin-bottom: clamp(18px, 3vh, 26px);
+    line-height: 1.65;
+  }
+
+  .start-enter-btn {
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+    color: #1f160d;
+    border: 4px solid var(--border-dark);
+    box-shadow: 5px 5px 0px var(--border-dark), inset 0 0 0 2px #fef08a;
+    padding: clamp(18px, 3.5vw, 24px) clamp(38px, 8vw, 64px);
+    width: min(100%, 420px);
+    font-family: inherit;
+    font-size: clamp(22px, 5.2vw, 28px);
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    animation: startBtnPulse 1.6s steps(2, end) infinite;
+    transition: background 0.12s, transform 0.08s;
+  }
+  .start-enter-btn:hover {
+    background: linear-gradient(180deg, #fde047 0%, #fbbf24 100%);
+  }
+  .start-enter-btn:active {
+    animation: none;
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px 0px var(--border-dark);
+  }
+
+  .start-footer-hint {
+    margin-top: clamp(14px, 2.4vh, 20px);
+    font-size: clamp(12px, 2.6vw, 14px);
+    color: var(--accent-gold);
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  /* Select Screen Top Header Row (Back to Start Left + Prompt Truly Centered) */
+  .select-header-bar {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .select-header-bar .select-back-btn {
+    grid-column: 1;
+    justify-self: start;
+    white-space: nowrap;
+  }
+  .select-header-bar .select-prompt {
+    grid-column: 2;
+    margin-bottom: 0;
+    text-align: center;
+    width: 100%;
+  }
+  .select-header-spacer {
+    grid-column: 3;
+  }
+  @media (max-width: 560px) {
+    .select-header-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .select-header-bar .select-back-btn {
+      align-self: flex-start;
+    }
+    .select-header-bar .select-prompt {
+      font-size: 15px;
+    }
+    .select-header-spacer {
+      display: none;
+    }
+  }
+
+  /* ================= START -> CHARACTER SELECT TRANSITION OVERLAY ================= */
+  .start-gate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 4600;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #14101d;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+  .start-gate-overlay.active {
+    display: flex;
+  }
+  .gate-shutter-top,
+  .gate-shutter-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: #1e162b;
+    border-color: #f59e0b;
+    border-style: solid;
+    z-index: 1;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .start-gate-overlay.is-reverse .gate-shutter-top,
+  .start-gate-overlay.is-reverse .gate-shutter-bottom {
+    background: #1a1423;
+    border-color: #d97706;
+    transition: transform 0.21s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gate-shutter-top {
+    top: 0;
+    border-width: 0 0 4px 0;
+    transform: translateY(-100%);
+  }
+  .gate-shutter-bottom {
+    bottom: 0;
+    border-width: 4px 0 0 0;
+    transform: translateY(100%);
+  }
+  .start-gate-overlay.is-closing .gate-shutter-top,
+  .start-gate-overlay.is-closing .gate-shutter-bottom {
+    transform: translateY(0%);
+  }
+  .start-gate-overlay.is-opening .gate-shutter-top {
+    transform: translateY(-100%);
+  }
+  .start-gate-overlay.is-opening .gate-shutter-bottom {
+    transform: translateY(100%);
+  }
+
+  .gate-emblem-box {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fef3c7;
+    padding: 18px 24px;
+    background: #291509;
+    border: 4px solid #f59e0b;
+    box-shadow: 0 0 0 4px #111827, 6px 6px 0 #000;
+    transform: scale(0.7);
+    opacity: 0;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  }
+  .start-gate-overlay.is-reverse .gate-emblem-box {
+    padding: 14px 20px;
+    transform: scale(1.12);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+  }
+  .start-gate-overlay.is-closing .gate-emblem-box {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .start-gate-overlay.is-opening .gate-emblem-box {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  .start-gate-overlay.is-reverse.is-opening .gate-emblem-box {
+    transform: scale(0.84);
+    opacity: 0;
+  }
+  @keyframes screenReverseOut {
+    0%   { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(0.95) translateY(8px); }
+  }
+  .screen-reverse-exit {
+    animation: screenReverseOut 0.2s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+    pointer-events: none;
+  }
+
+  @keyframes selectScreenReveal {
+    0%   { opacity: 0; transform: translateY(10px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  #select-screen.select-screen-enter,
+  #start-screen.start-screen-enter {
+    animation: selectScreenReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
   /* ================= PLAYER SELECT SCREEN ================= */
   .select-prompt {
     text-align: center;
@@ -675,6 +957,23 @@
   .menu-desc { font-size: 12px; color: var(--text-muted); }
 
   /* ================= MODAL SYSTEM ================= */
+  @keyframes rpgBackdropFadeIn {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes rpgBackdropFadeOut {
+    0%   { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes rpgModalWinOpen {
+    0%   { opacity: 0; transform: scale(0.96) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes rpgModalWinClose {
+    0%   { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(0.96) translateY(6px); }
+  }
+
   .modal-overlay {
     display: none;
     position: fixed;
@@ -687,7 +986,16 @@
     justify-content: center;
   }
 
-  .modal-overlay.active { display: flex; }
+  .modal-overlay.active {
+    display: flex;
+    animation: rpgBackdropFadeIn 0.16s ease-out forwards;
+  }
+
+  .modal-overlay.is-closing {
+    display: flex;
+    pointer-events: none;
+    animation: rpgBackdropFadeOut 0.14s ease-in forwards;
+  }
 
   .modal-window {
     width: 100%;
@@ -697,6 +1005,15 @@
     box-shadow: 6px 6px 0 var(--border-dark);
     margin: auto;
     overflow: hidden;
+    will-change: transform, opacity;
+  }
+
+  .modal-overlay.active .modal-window {
+    animation: rpgModalWinOpen 0.17s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .modal-overlay.is-closing .modal-window {
+    animation: rpgModalWinClose 0.14s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
 
   .modal-header {
@@ -1071,6 +1388,14 @@
   }
 
   /* Photo Lightbox Modal */
+  @keyframes lightboxBoxIn {
+    0%   { opacity: 0; transform: scale(0.92) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes lightboxBoxOut {
+    0%   { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(0.94) translateY(6px); }
+  }
   .photo-lightbox-overlay {
     display: none;
     position: fixed;
@@ -1085,6 +1410,12 @@
   }
   .photo-lightbox-overlay.active {
     display: flex;
+    animation: rpgBackdropFadeIn 0.17s ease-out forwards;
+  }
+  .photo-lightbox-overlay.is-closing {
+    display: flex;
+    pointer-events: none;
+    animation: rpgBackdropFadeOut 0.14s ease-in forwards;
   }
   .photo-lightbox-box {
     max-width: 92vw;
@@ -1094,6 +1425,13 @@
     box-shadow: 0 0 0 3px #f59e0b, 6px 6px 0 #000;
     padding: 10px;
     text-align: center;
+    will-change: transform, opacity;
+  }
+  .photo-lightbox-overlay.active .photo-lightbox-box {
+    animation: lightboxBoxIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .photo-lightbox-overlay.is-closing .photo-lightbox-box {
+    animation: lightboxBoxOut 0.14s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
   .photo-lightbox-box img {
     max-width: 100%;
@@ -1125,6 +1463,23 @@
   .phrase-expand-tag { font-size: 12px; font-weight: bold; background: var(--accent-gold-bg); color: #92400e; border: 1px solid #d97706; padding: 3px 6px; white-space: nowrap; flex-shrink: 0; }
 
   /* Fullscreen Flashcard Overlay */
+  @keyframes flashcardPopPortraitIn {
+    0%   { opacity: 0; transform: rotate(90deg) scale(0.92); }
+    100% { opacity: 1; transform: rotate(90deg) scale(1); }
+  }
+  @keyframes flashcardPopPortraitOut {
+    0%   { opacity: 1; transform: rotate(90deg) scale(1); }
+    100% { opacity: 0; transform: rotate(90deg) scale(0.94); }
+  }
+  @keyframes flashcardPopLandscapeIn {
+    0%   { opacity: 0; transform: scale(0.92) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes flashcardPopLandscapeOut {
+    0%   { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(0.94) translateY(6px); }
+  }
+
   .flashcard-overlay {
     display: none;
     position: fixed;
@@ -1138,6 +1493,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    animation: rpgBackdropFadeIn 0.17s ease-out forwards;
+  }
+  .flashcard-overlay.is-closing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    animation: rpgBackdropFadeOut 0.14s ease-in forwards;
   }
   .flashcard-rotator {
     width: 100dvh;
@@ -1153,6 +1516,13 @@
     box-shadow: inset 0 0 0 4px #f59e0b;
     background: #fffbeb;
     position: relative;
+    will-change: transform, opacity;
+  }
+  .flashcard-overlay.active .flashcard-rotator {
+    animation: flashcardPopPortraitIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .flashcard-overlay.is-closing .flashcard-rotator {
+    animation: flashcardPopPortraitOut 0.14s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
   @media (orientation: landscape), (min-width: 768px) {
     .flashcard-rotator {
@@ -1162,6 +1532,12 @@
       max-height: 540px;
       transform: none;
       box-shadow: inset 0 0 0 4px #f59e0b, 8px 8px 0 #000;
+    }
+    .flashcard-overlay.active .flashcard-rotator {
+      animation: flashcardPopLandscapeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .flashcard-overlay.is-closing .flashcard-rotator {
+      animation: flashcardPopLandscapeOut 0.14s cubic-bezier(0.4, 0, 1, 1) forwards;
     }
   }
   .flashcard-hint-top {
@@ -1874,6 +2250,135 @@
     box-shadow: 0px 0px 0px var(--border-dark);
   }
 
+
+  /* ================= RPG CHARACTER SELECT ZOOM TRANSITION ================= */
+  .char-card.is-picking {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px #f59e0b, 6px 6px 0px var(--border-dark);
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background-color 0.16s;
+  }
+
+  .rpg-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 4500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245, 239, 230, 0.94);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    overflow: hidden;
+    pointer-events: auto;
+  }
+  .rpg-zoom-overlay.active {
+    display: flex;
+  }
+
+  /* Retro radial speed-lines / pixel frame flash */
+  .rpg-zoom-backdrop-ring {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 6px solid #f59e0b;
+    box-shadow: 0 0 0 6px var(--border-dark), inset 0 0 0 4px #fef3c7;
+    background: var(--bg-panel);
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  .rpg-zoom-overlay.is-zooming-in .rpg-zoom-backdrop-ring {
+    animation: rpgBoxZoomIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .rpg-zoom-overlay.is-zooming-out .rpg-zoom-backdrop-ring {
+    animation: rpgBoxZoomOut 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .rpg-zoom-stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 24px;
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  .rpg-zoom-overlay.is-zooming-in .rpg-zoom-stage {
+    animation: rpgHeroZoomIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .rpg-zoom-overlay.is-zooming-out .rpg-zoom-stage {
+    animation: rpgHeroZoomOut 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .rpg-zoom-avatar {
+    width: 108px;
+    height: 128px;
+    background: var(--avatar-bg);
+    border: 4px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow), inset 0 0 0 3px #f6efe2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .rpg-zoom-avatar svg {
+    width: 82px;
+    height: 112px;
+  }
+  .rpg-zoom-badge {
+    font-size: 11px;
+    background: #f59e0b;
+    color: #1f160d;
+    border: 2px solid var(--border-dark);
+    padding: 3px 10px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    box-shadow: var(--pixel-shadow-sm);
+  }
+  .rpg-zoom-name {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--text-main);
+    text-shadow: 2px 2px 0 #e6d5b8;
+    margin-bottom: 4px;
+  }
+  .rpg-zoom-sub {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--accent-gold);
+  }
+
+  @keyframes rpgBoxZoomIn {
+    0%   { transform: scale(0.35); opacity: 0; }
+    65%  { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rpgBoxZoomOut {
+    0%   { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+
+  @keyframes rpgHeroZoomIn {
+    0%   { transform: scale(0.45); opacity: 0; }
+    65%  { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rpgHeroZoomOut {
+    0%   { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+
+  @keyframes lobbyZoomEnter {
+    0%   { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  #lobby-screen.lobby-zoom-enter {
+    animation: lobbyZoomEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
 </style>
 </head>
 <body>
@@ -1890,9 +2395,222 @@
     請確認你是使用 Safari、Chrome 等標準瀏覽器直接開啟此 HTML 檔案，而非純文字或檔案預覽器。
   </div>
 
+  <!-- ================= 0. GAME START SCREEN ================= -->
+  <section id="start-screen">
+    <div class="start-stage-card">
+      <div class="start-diorama-frame">
+        <svg class="start-diorama-svg" viewBox="0 0 320 156" xmlns="http://www.w3.org/2000/svg">
+          <!-- Twilight RPG Adventure Sky -->
+          <rect x="0" y="0" width="320" height="36" fill="#172554"/>
+          <rect x="0" y="36" width="320" height="34" fill="#1e3a8a"/>
+          <rect x="0" y="70" width="320" height="32" fill="#2563eb"/>
+          <rect x="0" y="102" width="320" height="22" fill="#60a5fa"/>
+
+          <!-- Pixel Stars & Crescent Moon -->
+          <g class="start-star-anim">
+            <rect x="22" y="12" width="2" height="2" fill="#fef08a"/>
+            <rect x="64" y="22" width="2" height="2" fill="#ffffff"/>
+            <rect x="118" y="10" width="2" height="2" fill="#fef08a"/>
+            <rect x="176" y="18" width="2" height="2" fill="#bae6fd"/>
+            <rect x="288" y="14" width="2" height="2" fill="#fef08a"/>
+          </g>
+          <!-- Moon -->
+          <rect x="34" y="14" width="12" height="12" fill="#fef08a"/>
+          <rect x="38" y="14" width="8" height="8" fill="#172554"/>
+
+          <!-- Drifting Pixel Clouds -->
+          <g class="start-cloud-anim">
+            <rect x="76" y="28" width="24" height="4" fill="#e0f2fe"/>
+            <rect x="72" y="32" width="34" height="5" fill="#ffffff"/>
+            <rect x="80" y="25" width="14" height="3" fill="#ffffff"/>
+          </g>
+          <g class="start-cloud-anim-slow">
+            <rect x="150" y="42" width="22" height="4" fill="#e0f2fe"/>
+            <rect x="146" y="46" width="30" height="5" fill="#ffffff"/>
+          </g>
+
+          <!-- Far Mountain Range (Mt. Fuji / Kansai Peaks) -->
+          <polygon points="10,124 58,64 106,124" fill="#1e40af"/>
+          <polygon points="58,64 46,80 54,78 58,83 63,78 70,80" fill="#f8fafc"/>
+          <polygon points="78,124 134,56 190,124" fill="#1d4ed8"/>
+          <polygon points="134,56 120,74 128,72 134,77 140,72 148,74" fill="#ffffff"/>
+
+          <!-- Grand Osaka/Kansai Pixel Castle on Central-Right Hill -->
+          <g transform="translate(152, 46)">
+            <!-- Castle Stone Base -->
+            <polygon points="10,78 18,54 78,54 86,78" fill="#64748b"/>
+            <rect x="18" y="54" width="60" height="4" fill="#94a3b8"/>
+            <!-- Main Keep Tier 1 -->
+            <rect x="24" y="38" width="48" height="16" fill="#f8fafc"/>
+            <rect x="24" y="38" width="4" height="16" fill="#cbd5e1"/>
+            <rect x="68" y="38" width="4" height="16" fill="#cbd5e1"/>
+            <!-- Tier 1 Roof -->
+            <polygon points="16,38 80,38 74,31 22,31" fill="#0f766e"/>
+            <rect x="16" y="37" width="64" height="2" fill="#facc15"/>
+            <!-- Main Keep Tier 2 -->
+            <rect x="30" y="20" width="36" height="11" fill="#f8fafc"/>
+            <rect x="36" y="23" width="6" height="5" fill="#1e293b"/>
+            <rect x="54" y="23" width="6" height="5" fill="#1e293b"/>
+            <!-- Tier 2 Roof -->
+            <polygon points="22,20 74,20 68,14 28,14" fill="#0f766e"/>
+            <rect x="22" y="19" width="52" height="2" fill="#facc15"/>
+            <!-- Top Watchtower -->
+            <rect x="36" y="6" width="24" height="8" fill="#fef3c7"/>
+            <rect x="44" y="8" width="8" height="4" fill="#b45309"/>
+            <!-- Top Roof & Golden Shachihoko -->
+            <polygon points="30,6 66,6 58,0 38,0" fill="#0f766e"/>
+            <rect x="36" y="-3" width="3" height="3" fill="#facc15"/>
+            <rect x="57" y="-3" width="3" height="3" fill="#facc15"/>
+            <!-- Side Turret -->
+            <rect x="6" y="44" width="16" height="12" fill="#f8fafc"/>
+            <polygon points="2,44 24,44 20,39 6,39" fill="#0f766e"/>
+            <!-- Castle Gate -->
+            <rect x="42" y="62" width="12" height="16" fill="#451a03"/>
+            <rect x="44" y="64" width="8" height="14" fill="#78350f"/>
+          </g>
+
+          <!-- Animated Pixel Fire Dragon Hovering Above Right -->
+          <g class="start-dragon-anim">
+            <!-- Dragon Wings -->
+            <g class="start-wing-anim">
+              <polygon points="244,32 264,14 274,28 256,38" fill="#991b1b"/>
+              <polygon points="248,30 262,19 268,27" fill="#f97316"/>
+              <polygon points="234,32 218,16 212,28 228,38" fill="#7f1d1d"/>
+            </g>
+            <!-- Dragon Tail -->
+            <polygon points="258,48 278,42 284,48 274,54 256,54" fill="#dc2626"/>
+            <polygon points="282,43 290,40 286,49" fill="#facc15"/>
+            <!-- Dragon Body & Belly -->
+            <rect x="234" y="34" width="24" height="20" fill="#dc2626"/>
+            <rect x="236" y="38" width="12" height="14" fill="#fde047"/>
+            <rect x="236" y="42" width="12" height="2" fill="#f59e0b"/>
+            <rect x="236" y="46" width="12" height="2" fill="#f59e0b"/>
+            <!-- Dragon Head, Horns & Glowing Eye -->
+            <rect x="220" y="24" width="18" height="14" fill="#ef4444"/>
+            <polygon points="232,24 238,16 238,24" fill="#facc15"/>
+            <polygon points="224,24 228,17 229,24" fill="#facc15"/>
+            <rect x="224" y="28" width="3" height="3" fill="#fef08a"/>
+            <rect x="224" y="29" width="1" height="2" fill="#111827"/>
+            <!-- Dragon Claws -->
+            <rect x="232" y="54" width="6" height="4" fill="#b91c1c"/>
+            <rect x="248" y="54" width="6" height="4" fill="#b91c1c"/>
+            <!-- Animated Dragon Fire Breath -->
+            <g class="start-fire-anim">
+              <polygon points="220,34 196,30 202,36 188,39 204,42 198,46 220,41" fill="#f97316"/>
+              <polygon points="220,36 204,35 208,39 202,42 220,40" fill="#fef08a"/>
+            </g>
+          </g>
+
+          <!-- Foreground Meadow & Stone Path -->
+          <rect x="0" y="124" width="320" height="6" fill="#4ade80"/>
+          <rect x="0" y="130" width="320" height="14" fill="#22c55e"/>
+          <rect x="0" y="144" width="320" height="12" fill="#15803d"/>
+          <!-- Adventure Road -->
+          <polygon points="48,156 96,124 218,124 268,156" fill="#e5c17b"/>
+          <polygon points="62,156 104,124 210,124 252,156" fill="#f3d99b"/>
+
+          <!-- Pixel Torii Gate on Left Path -->
+          <g transform="translate(24, 92)">
+            <rect x="0" y="2" width="32" height="3" fill="#dc2626"/>
+            <rect x="2" y="0" width="28" height="2" fill="#1e293b"/>
+            <rect x="4" y="9" width="24" height="3" fill="#dc2626"/>
+            <rect x="6" y="5" width="4" height="27" fill="#b91c1c"/>
+            <rect x="22" y="5" width="4" height="27" fill="#b91c1c"/>
+            <rect x="14" y="5" width="4" height="4" fill="#facc15"/>
+          </g>
+
+          <!-- Hero & Companions Standing Ready on Foreground Road -->
+          <g class="start-hero-anim">
+            <!-- Hero Knight (Left-Center) -->
+            <g transform="translate(86, 98)">
+              <!-- Red Cape -->
+              <polygon points="4,13 0,24 6,24 8,14" fill="#dc2626"/>
+              <!-- Hair & Head -->
+              <rect x="6" y="2" width="10" height="3" fill="#1e1b18"/>
+              <rect x="5" y="4" width="12" height="2" fill="#1e1b18"/>
+              <rect x="6" y="6" width="10" height="7" fill="#fed7aa"/>
+              <rect x="12" y="8" width="2" height="2" fill="#111827"/>
+              <!-- Armor Tunic -->
+              <rect x="6" y="13" width="10" height="7" fill="#2563eb"/>
+              <rect x="8" y="14" width="6" height="4" fill="#facc15"/>
+              <!-- Pants & Boots -->
+              <rect x="6" y="20" width="4" height="4" fill="#1e293b"/>
+              <rect x="12" y="20" width="4" height="4" fill="#1e293b"/>
+              <rect x="6" y="24" width="5" height="2" fill="#78350f"/>
+              <rect x="12" y="24" width="5" height="2" fill="#78350f"/>
+              <!-- Shield -->
+              <rect x="2" y="14" width="5" height="7" fill="#f59e0b"/>
+              <rect x="3" y="15" width="3" height="5" fill="#fef08a"/>
+              <!-- Raised Shining Broadsword -->
+              <g class="start-sword-anim">
+                <rect x="17" y="14" width="4" height="2" fill="#facc15"/>
+                <rect x="18" y="2" width="2" height="12" fill="#e0f2fe"/>
+                <rect x="18" y="0" width="2" height="2" fill="#ffffff"/>
+              </g>
+            </g>
+
+            <!-- Companion Mage (Yellow Dress) -->
+            <g transform="translate(116, 102)">
+              <rect x="4" y="2" width="10" height="10" fill="#2b1e16"/>
+              <rect x="5" y="4" width="8" height="6" fill="#fed7aa"/>
+              <rect x="7" y="6" width="1" height="1" fill="#111827"/>
+              <rect x="10" y="6" width="1" height="1" fill="#111827"/>
+              <rect x="4" y="10" width="10" height="8" fill="#facc15"/>
+              <rect x="5" y="18" width="3" height="3" fill="#ffffff"/>
+              <rect x="10" y="18" width="3" height="3" fill="#ffffff"/>
+              <!-- Magic Staff -->
+              <rect x="15" y="6" width="2" height="15" fill="#92400e"/>
+              <rect x="14" y="4" width="4" height="3" fill="#38bdf8"/>
+            </g>
+
+            <!-- Cute Pixel Slime Mascot -->
+            <g transform="translate(142, 112)">
+              <rect x="5" y="0" width="2" height="2" fill="#38bdf8"/>
+              <rect x="3" y="2" width="6" height="2" fill="#38bdf8"/>
+              <rect x="1" y="4" width="10" height="6" fill="#0284c7"/>
+              <rect x="2" y="4" width="8" height="5" fill="#38bdf8"/>
+              <rect x="3" y="6" width="2" height="2" fill="#ffffff"/>
+              <rect x="7" y="6" width="2" height="2" fill="#ffffff"/>
+              <rect x="4" y="7" width="1" height="1" fill="#111827"/>
+              <rect x="8" y="7" width="1" height="1" fill="#111827"/>
+              <rect x="4" y="9" width="4" height="1" fill="#dc2626"/>
+            </g>
+          </g>
+
+          <!-- Pixel Cherry Blossom / Pine Trees on Right Foreground -->
+          <g transform="translate(274, 96)">
+            <rect x="10" y="18" width="4" height="12" fill="#78350f"/>
+            <rect x="4" y="8" width="16" height="10" fill="#f472b6"/>
+            <rect x="6" y="4" width="12" height="5" fill="#f9a8d4"/>
+            <rect x="2" y="11" width="20" height="5" fill="#ec4899"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="start-cta-area">
+        <div class="start-tagline">
+          🏰 集結 7 位冒險夥伴・攻略大阪環球影城與京都古都！<br>
+          準備好踏上 2027 關西 7 日大冒險了嗎？
+        </div>
+
+        <button type="button" class="start-enter-btn" onclick="enterCharacterSelect()">
+          <span style="font-size:1.15em;">⚔️</span>
+          <span>進入遊戲</span>
+          <span class="en-pixel" style="font-size:14px;">START</span>
+        </button>
+
+        <div class="start-footer-hint en-pixel">PRESS START TO SELECT YOUR HERO</div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 1. PLAYER SELECT SCREEN ================= -->
-  <section id="select-screen">
-    <div class="select-prompt">▼ PLAYER SELECT：請選擇你的冒險者角色 ▼</div>
+  <section id="select-screen" style="display:none;">
+    <div class="select-header-bar">
+      <button type="button" class="px-btn px-btn-sm select-back-btn" onclick="backToStartScreen()">◀ 返回起始畫面</button>
+      <div class="select-prompt">▼ PLAYER SELECT：請選擇你的冒險者角色 ▼</div>
+      <div class="select-header-spacer" aria-hidden="true"></div>
+    </div>
     <div class="char-grid" id="char-grid">
 
       <!-- 1. 俊諺 -->
@@ -3499,6 +4217,28 @@
     <button class="px-btn px-btn-gold px-btn-sm" id="battle-close-btn" style="display:none; width:100%;" onclick="closeBossBattle()">
       🏆 收下戰利品並凱旋歸國！(OK)
     </button>
+  </div>
+</div>
+
+
+<!-- ================= START -> CHARACTER SELECT GATE TRANSITION OVERLAY ================= -->
+<div class="start-gate-overlay" id="start-gate-overlay" aria-hidden="true">
+  <div class="gate-shutter-top"></div>
+  <div class="gate-shutter-bottom"></div>
+  <div class="gate-emblem-box">
+    <div class="en-pixel" id="gate-emblem-sub" style="font-size:11px; color:#facc15; margin-bottom:6px;">QUEST START!</div>
+    <div id="gate-emblem-title" style="font-size:20px; font-weight:bold;">⚔️ 開啟冒險者名冊...</div>
+  </div>
+</div>
+
+<!-- ================= RPG CHARACTER SELECT ZOOM TRANSITION OVERLAY ================= -->
+<div class="rpg-zoom-overlay" id="rpg-zoom-overlay" aria-hidden="true">
+  <div class="rpg-zoom-backdrop-ring"></div>
+  <div class="rpg-zoom-stage">
+    <div class="rpg-zoom-badge en-pixel" id="rpg-zoom-badge">PLAYER READY!</div>
+    <div class="rpg-zoom-avatar" id="rpg-zoom-avatar"></div>
+    <div class="rpg-zoom-name" id="rpg-zoom-name"></div>
+    <div class="rpg-zoom-sub" id="rpg-zoom-sub">▶ 正在進入關西大冒險大廳...</div>
   </div>
 </div>
 
@@ -5405,6 +6145,8 @@ function renderShopList(filterCat) {
 }
 
 
+var _lightboxCloseTimer = null;
+
 function openPhotoLightbox(itemId) {
   var allShopItems = customShopItems.concat(SHOP_ITEMS);
   var item = allShopItems.filter(function(i) { return i.id === itemId; })[0];
@@ -5415,14 +6157,31 @@ function openPhotoLightbox(itemId) {
     item = ATLAS_ITEMS.filter(function(i) { return i.id === itemId; })[0];
   }
   if (!item || !item.photoUrl) return;
+  var overlay = document.getElementById('photo-lightbox');
+  if (!overlay) return;
+  if (_lightboxCloseTimer) {
+    clearTimeout(_lightboxCloseTimer);
+    _lightboxCloseTimer = null;
+  }
   document.getElementById('photo-lightbox-img').src = item.photoUrl;
   document.getElementById('photo-lightbox-caption').textContent = item.name + (item.region ? '（' + item.region + '）' : '');
-  document.getElementById('photo-lightbox').classList.add('active');
+  overlay.classList.remove('is-closing');
+  overlay.classList.add('active');
 }
 
 function closePhotoLightbox() {
-  document.getElementById('photo-lightbox').classList.remove('active');
-  document.getElementById('photo-lightbox-img').src = '';
+  var overlay = document.getElementById('photo-lightbox');
+  if (!overlay || !overlay.classList.contains('active')) return;
+  if (_lightboxCloseTimer) {
+    clearTimeout(_lightboxCloseTimer);
+    _lightboxCloseTimer = null;
+  }
+  overlay.classList.add('is-closing');
+  _lightboxCloseTimer = setTimeout(function() {
+    overlay.classList.remove('active', 'is-closing');
+    document.getElementById('photo-lightbox-img').src = '';
+    _lightboxCloseTimer = null;
+  }, 145);
 }
 
 function toggleWish(id) {
@@ -6337,9 +7096,9 @@ var ATLAS_ITEMS = [
     "id": "m_090",
     "cat": "other",
     "catLabel": "✨ 其他推薦",
-    "name": "飛田新地料理組合",
+    "name": "飛田新地",
     "region": "大阪",
-    "desc": "大阪西成區保留大正昭和時代木造建築風貌的歷史街區，夜幕低垂時燈籠亮起展現獨特時代氛圍（記得檢查韋任有幾支棒棒糖🍭）。",
+    "desc": "大阪西成區保留大正昭和時代木造建築風貌的歷史街區，夜幕低垂時燈籠亮起展現獨特時代氛圍（請注意當地禁止攝影規定）。",
     "photoUrl": "M090.jpg",
     "iconSvg": "<svg class=\"pixel-svg\" width=\"48\" height=\"48\" viewBox=\"0 0 16 16\"><polygon points=\"8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6\" fill=\"#facc15\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"2\" fill=\"#111827\"/></svg>"
   },
@@ -7081,7 +7840,190 @@ function loadSavedPlayerId() {
   return null;
 }
 
-function selectPlayer(id) {
+var _isStartTransitioning = false;
+var _startTransitionTimers = [];
+
+function _clearStartTransition() {
+  for (var i = 0; i < _startTransitionTimers.length; i++) {
+    clearTimeout(_startTransitionTimers[i]);
+  }
+  _startTransitionTimers = [];
+  _isStartTransitioning = false;
+  var gate = document.getElementById('start-gate-overlay');
+  if (gate) {
+    gate.classList.remove('active', 'is-closing', 'is-opening', 'is-reverse');
+  }
+  var screens = ['start-screen', 'select-screen', 'lobby-screen'];
+  for (var j = 0; j < screens.length; j++) {
+    var sc = document.getElementById(screens[j]);
+    if (sc) sc.classList.remove('screen-reverse-exit');
+  }
+}
+
+function _showSelectScreenImmediate(withReveal) {
+  var startScreen = document.getElementById('start-screen');
+  var lobbyScreen = document.getElementById('lobby-screen');
+  var selectScreen = document.getElementById('select-screen');
+  if (startScreen) {
+    startScreen.classList.remove('start-screen-enter', 'screen-reverse-exit');
+    startScreen.style.display = 'none';
+  }
+  if (lobbyScreen) {
+    lobbyScreen.classList.remove('lobby-zoom-enter', 'screen-reverse-exit');
+    lobbyScreen.style.display = 'none';
+  }
+  if (selectScreen) {
+    selectScreen.classList.remove('select-screen-enter', 'screen-reverse-exit');
+    selectScreen.style.display = 'block';
+    if (withReveal) {
+      try {
+        void selectScreen.offsetWidth;
+        selectScreen.classList.add('select-screen-enter');
+      } catch (e) {}
+    }
+  }
+  try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function _showStartScreenImmediate(withReveal) {
+  var lobbyScreen = document.getElementById('lobby-screen');
+  var selectScreen = document.getElementById('select-screen');
+  var startScreen = document.getElementById('start-screen');
+  if (lobbyScreen) {
+    lobbyScreen.classList.remove('lobby-zoom-enter', 'screen-reverse-exit');
+    lobbyScreen.style.display = 'none';
+  }
+  if (selectScreen) {
+    selectScreen.classList.remove('select-screen-enter', 'screen-reverse-exit');
+    selectScreen.style.display = 'none';
+  }
+  if (startScreen) {
+    startScreen.classList.remove('start-screen-enter', 'screen-reverse-exit');
+    startScreen.style.display = 'flex';
+    if (withReveal) {
+      try {
+        void startScreen.offsetWidth;
+        startScreen.classList.add('start-screen-enter');
+      } catch (e) {}
+    }
+  }
+  try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function _runGateTransition(subText, titleText, onMidpointSwap, onFallbackInstant, options) {
+  var opts = options || {};
+  var isReverse = !!opts.isReverse;
+  var halfMs = isReverse ? 210 : 340;
+  var totalMs = halfMs * 2;
+  var watchdogMs = totalMs + 350;
+
+  if (_isStartTransitioning && _startTransitionTimers.length === 0) {
+    _isStartTransitioning = false;
+  }
+  if (_isStartTransitioning) return;
+  _isStartTransitioning = true;
+
+  var gate = document.getElementById('start-gate-overlay');
+  var subEl = document.getElementById('gate-emblem-sub');
+  var titleEl = document.getElementById('gate-emblem-title');
+
+  if (!gate) {
+    _clearStartTransition();
+    onFallbackInstant();
+    return;
+  }
+
+  if (subEl) subEl.textContent = subText;
+  if (titleEl) titleEl.textContent = titleText;
+
+  // Optional crisp exit scale/fade on the outgoing screen for reverse transitions
+  if (isReverse && opts.exitScreenId) {
+    var exitEl = document.getElementById(opts.exitScreenId);
+    if (exitEl) {
+      exitEl.classList.remove('select-screen-enter', 'lobby-zoom-enter', 'start-screen-enter', 'screen-reverse-exit');
+      void exitEl.offsetWidth;
+      exitEl.classList.add('screen-reverse-exit');
+    }
+  }
+
+  // Phase 1: Close RPG dungeon gate shutters
+  gate.classList.remove('is-opening', 'is-reverse');
+  if (isReverse) gate.classList.add('is-reverse');
+  gate.classList.add('active');
+  void gate.offsetWidth;
+  gate.classList.add('is-closing');
+
+  // Phase 2: Swap underlying screen & open shutters
+  var t1 = setTimeout(function() {
+    try {
+      onMidpointSwap();
+      gate.classList.remove('is-closing');
+      void gate.offsetWidth;
+      gate.classList.add('is-opening');
+    } catch (err) {
+      _clearStartTransition();
+      onFallbackInstant();
+    }
+  }, halfMs);
+
+  // Phase 3: Clean up gate overlay completely
+  var t2 = setTimeout(function() {
+    _clearStartTransition();
+  }, totalMs);
+
+  // Hard safety watchdog: guarantee overlay never lingers or blocks clicks
+  var tWatchdog = setTimeout(function() {
+    if (_isStartTransitioning) {
+      _clearStartTransition();
+      onFallbackInstant();
+    }
+  }, watchdogMs);
+
+  _startTransitionTimers.push(t1, t2, tWatchdog);
+}
+
+function enterCharacterSelect() {
+  _clearPlayerTransition();
+  _runGateTransition(
+    'QUEST START!',
+    '⚔️ 開啟冒險者名冊...',
+    function() { _showSelectScreenImmediate(true); },
+    function() { _showSelectScreenImmediate(false); },
+    { isReverse: false }
+  );
+}
+
+function backToStartScreen() {
+  _clearPlayerTransition();
+  _runGateTransition(
+    'TITLE SCREEN',
+    '🏰 返回冒險起始畫面...',
+    function() { _showStartScreenImmediate(true); },
+    function() { _showStartScreenImmediate(false); },
+    { isReverse: true, exitScreenId: 'select-screen' }
+  );
+}
+
+var _isPlayerTransitioning = false;
+var _transitionTimers = [];
+
+function _clearPlayerTransition() {
+  for (var i = 0; i < _transitionTimers.length; i++) {
+    clearTimeout(_transitionTimers[i]);
+  }
+  _transitionTimers = [];
+  _isPlayerTransitioning = false;
+  var overlay = document.getElementById('rpg-zoom-overlay');
+  if (overlay) {
+    overlay.classList.remove('active', 'is-zooming-in', 'is-zooming-out');
+  }
+  var cards = document.querySelectorAll('.char-card.is-picking');
+  for (var j = 0; j < cards.length; j++) {
+    cards[j].classList.remove('is-picking');
+  }
+}
+
+function _applyPlayerDataAndShowLobby(id, withLobbyZoom) {
   try { savePlayerId(id); } catch (e) { console.error('selectPlayer step error:', e); }
   try { loadItemsState(); } catch (e) { console.error('selectPlayer step error:', e); }
   try { loadAtlasState(); } catch (e) { console.error('selectPlayer step error:', e); }
@@ -7095,11 +8037,115 @@ function selectPlayer(id) {
   try { initVaultFormMembers(); } catch (e) { console.error('selectPlayer step error:', e); }
   try { renderPublicVault(); } catch (e) { console.error('selectPlayer step error:', e); }
   try { renderPrivateVault(); } catch (e) { console.error('selectPlayer step error:', e); }
-  document.getElementById('select-screen').style.display = 'none';
-  document.getElementById('lobby-screen').style.display = 'block';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  var startScreen = document.getElementById('start-screen');
+  var selectScreen = document.getElementById('select-screen');
+  var lobbyScreen = document.getElementById('lobby-screen');
+  if (startScreen) startScreen.style.display = 'none';
+  if (selectScreen) selectScreen.style.display = 'none';
+  if (lobbyScreen) {
+    lobbyScreen.classList.remove('lobby-zoom-enter');
+    lobbyScreen.style.display = 'block';
+    if (withLobbyZoom) {
+      void lobbyScreen.offsetWidth;
+      lobbyScreen.classList.add('lobby-zoom-enter');
+    }
+  }
+  try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
 }
+
+function selectPlayer(id, skipTransition) {
+  // Always ensure valid id fallback so it can never get stuck
+  var member = PARTY_MEMBERS.filter(function(m) { return m.id === id; })[0];
+  if (!member) {
+    _clearPlayerTransition();
+    _applyPlayerDataAndShowLobby(id || 'junyan', false);
+    return;
+  }
+
+  // Direct jump when auto-restoring saved character on page reload or skipTransition=true
+  if (skipTransition) {
+    _clearPlayerTransition();
+    _applyPlayerDataAndShowLobby(member.id, false);
+    return;
+  }
+
+  // If a previous transition ever lingered past safety window, reset it cleanly first
+  if (_isPlayerTransitioning && _transitionTimers.length === 0) {
+    _isPlayerTransitioning = false;
+  }
+  // Prevent double-tap re-trigger during active transition
+  if (_isPlayerTransitioning) return;
+  _isPlayerTransitioning = true;
+
+  var overlay = document.getElementById('rpg-zoom-overlay');
+  var avatarBox = document.getElementById('rpg-zoom-avatar');
+  var nameEl = document.getElementById('rpg-zoom-name');
+  var badgeEl = document.getElementById('rpg-zoom-badge');
+  var subEl = document.getElementById('rpg-zoom-sub');
+
+  // Fallback immediately if overlay DOM is missing for any reason
+  if (!overlay || !avatarBox || !nameEl) {
+    _clearPlayerTransition();
+    _applyPlayerDataAndShowLobby(member.id, false);
+    return;
+  }
+
+  // Highlight tapped character card briefly
+  try {
+    var allCards = document.querySelectorAll('#char-grid .char-card');
+    for (var i = 0; i < allCards.length; i++) {
+      var oc = allCards[i].getAttribute('onclick') || '';
+      if (oc.indexOf("'" + member.id + "'") !== -1) {
+        allCards[i].classList.add('is-picking');
+      }
+    }
+  } catch (e) {}
+
+  // Populate zoom stage with chosen adventurer's pixel avatar & title
+  avatarBox.innerHTML = AVATAR_SVG_MAP[member.id] || '';
+  nameEl.textContent = member.name + '（LV.' + (member.lv || 27) + '）';
+  if (badgeEl) badgeEl.textContent = member.role + ' • READY!';
+  if (subEl) subEl.textContent = '▶ 傳送至大阪・天下茶屋基地...';
+
+  // Phase 1: Zoom-In reveal of selected character (0ms -> 520ms)
+  overlay.classList.remove('is-zooming-out');
+  overlay.classList.add('active');
+  void overlay.offsetWidth;
+  overlay.classList.add('is-zooming-in');
+
+  // Phase 2: Switch underlying screen to Lobby & Zoom-Out into the Lobby (520ms -> 840ms)
+  var t1 = setTimeout(function() {
+    try {
+      _applyPlayerDataAndShowLobby(member.id, true);
+      overlay.classList.remove('is-zooming-in');
+      void overlay.offsetWidth;
+      overlay.classList.add('is-zooming-out');
+    } catch (err) {
+      console.error('Transition phase 2 error:', err);
+      _clearPlayerTransition();
+      _applyPlayerDataAndShowLobby(member.id, false);
+    }
+  }, 520);
+
+  // Phase 3: Clean up overlay completely so lobby is 100% interactive (840ms)
+  var t2 = setTimeout(function() {
+    _clearPlayerTransition();
+  }, 840);
+
+  // Hard safety watchdog: guarantee user can NEVER be stuck on character select or overlay
+  var tWatchdog = setTimeout(function() {
+    if (_isPlayerTransitioning) {
+      _clearPlayerTransition();
+      _applyPlayerDataAndShowLobby(member.id, false);
+    }
+  }, 1200);
+
+  _transitionTimers.push(t1, t2, tWatchdog);
+}
+
 function switchCharacter() {
+  _clearPlayerTransition();
   currentPlayerId = null;
   try { localStorage.removeItem('osaka2027_player'); } catch (e) {}
   try {
@@ -7107,8 +8153,13 @@ function switchCharacter() {
     url.searchParams.delete('p');
     window.history.replaceState({}, '', url);
   } catch (e) {}
-  document.getElementById('lobby-screen').style.display = 'none';
-  document.getElementById('select-screen').style.display = 'block';
+  _runGateTransition(
+    'CHANGE HERO',
+    '🔄 返回冒險者角色選擇...',
+    function() { _showSelectScreenImmediate(true); },
+    function() { _showSelectScreenImmediate(false); },
+    { isReverse: true, exitScreenId: 'lobby-screen' }
+  );
 }
 
 function renderLobby(id) {
@@ -7356,15 +8407,34 @@ function renderPhrases() {
   });
 }
 
+var _flashcardCloseTimer = null;
+
 function openFlashcard(item) {
+  var overlay = document.getElementById('flashcard-overlay');
+  if (!overlay) return;
+  if (_flashcardCloseTimer) {
+    clearTimeout(_flashcardCloseTimer);
+    _flashcardCloseTimer = null;
+  }
   document.getElementById('fc-jp').textContent = item.jp;
   document.getElementById('fc-zh').textContent = item.zh;
   document.getElementById('fc-romaji').textContent = item.romaji;
-  document.getElementById('flashcard-overlay').classList.add('active');
+  overlay.classList.remove('is-closing');
+  overlay.classList.add('active');
 }
 
 function closeFlashcard() {
-  document.getElementById('flashcard-overlay').classList.remove('active');
+  var overlay = document.getElementById('flashcard-overlay');
+  if (!overlay || !overlay.classList.contains('active')) return;
+  if (_flashcardCloseTimer) {
+    clearTimeout(_flashcardCloseTimer);
+    _flashcardCloseTimer = null;
+  }
+  overlay.classList.add('is-closing');
+  _flashcardCloseTimer = setTimeout(function() {
+    overlay.classList.remove('active', 'is-closing');
+    _flashcardCloseTimer = null;
+  }, 145);
 }
 
 function translateCustomText() {
@@ -7372,6 +8442,8 @@ function translateCustomText() {
   var encoded = encodeURIComponent(text || '');
   window.open('https://translate.google.com/?sl=zh-TW&tl=ja&text=' + encoded + '&op=translate', '_blank', 'noopener');
 }
+
+var _modalCloseTimers = {};
 
 function openModal(id) {
   if (id === 'currency-modal') {
@@ -7381,6 +8453,12 @@ function openModal(id) {
     updateStorageMeters(false);
   }
   var overlay = document.getElementById(id);
+  if (!overlay) return;
+  if (_modalCloseTimers[id]) {
+    clearTimeout(_modalCloseTimers[id]);
+    delete _modalCloseTimers[id];
+  }
+  overlay.classList.remove('is-closing');
   overlay.classList.add('active');
   var win = overlay.querySelector('.modal-window');
   if (win && typeof win._updateBackTopBtn === 'function') {
@@ -7395,7 +8473,19 @@ function openModal(id) {
     syncPublicExpenses(false);
   }
 }
-function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function closeModal(id) {
+  var overlay = document.getElementById(id);
+  if (!overlay || !overlay.classList.contains('active')) return;
+  if (_modalCloseTimers[id]) {
+    clearTimeout(_modalCloseTimers[id]);
+    delete _modalCloseTimers[id];
+  }
+  overlay.classList.add('is-closing');
+  _modalCloseTimers[id] = setTimeout(function() {
+    overlay.classList.remove('active', 'is-closing');
+    delete _modalCloseTimers[id];
+  }, 145);
+}
 function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
 function openWip(featureName) {
@@ -8973,7 +10063,7 @@ function copyBasePassField(field) {
 
   var savedId = loadSavedPlayerId();
   if (savedId) {
-    selectPlayer(savedId);
+    selectPlayer(savedId, true);
   }
 })();
 
