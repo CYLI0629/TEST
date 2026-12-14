@@ -3322,35 +3322,11 @@
           🔒 個人專屬清單：此頁面的「❤️ 必買」與「✅ 已購入」紀錄僅儲存在本機並依角色獨立分開！
         </div>
         <div id="shop-storage-meter" class="storage-meter-box" style="background:var(--bg-card); border:2px solid var(--border-dark); padding:7px 10px; margin-bottom:10px;"></div>
-        <!-- Custom shopping item quick add -->
-        <div style="background: var(--bg-card); border: 2px solid var(--border-dim); padding: 10px; margin-bottom: 12px;">
-          <div style="font-size: 13px; font-weight: bold; color: var(--accent-gold); margin-bottom: 6px;">➕ 新增個人自訂必買項目</div>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
-            <input type="text" class="px-input" id="custom-shop-name" placeholder="輸入想買的商品（如：Uniqlo 發熱衣）" style="font-size: 15px; padding: 6px 8px; flex: 1; min-width: 150px;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
-            <select id="custom-shop-cat" style="background:#fff; border:2px solid var(--border-dark); font-family:inherit; font-size:14px; padding:6px;">
-              <option value="snack">🍘 零食伴手禮</option>
-              <option value="drug">💊 藥妝美妝</option>
-              <option value="souvenir">🎁 紀念品雜貨</option>
-              <option value="food">🍜 美食名產</option>
-              <option value="other" selected>⚡ 其他好物</option>
-            </select>
-          </div>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
-            <input type="text" class="px-input" id="custom-shop-stores" placeholder="購買地點（選填，如：心齋橋、Donki）" style="font-size: 14px; padding: 6px 8px; flex: 1; min-width: 140px;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
-            <input type="text" class="px-input" id="custom-shop-desc" placeholder="備註（選填，如：幫家人代購）" style="font-size: 14px; padding: 6px 8px; flex: 1; min-width: 140px;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
-          </div>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-            <label class="px-btn px-btn-sm" style="background:#fff; cursor:pointer; font-size:13px; padding:5px 8px;">
-              📷 上傳商品照片（選填）
-              <input type="file" id="custom-shop-photo" accept="image/*" style="display:none;" onchange="handleCustomShopPhotoSelect(this)">
-            </label>
-            <div id="custom-shop-photo-preview" style="display:none; align-items:center; gap:6px; background:#fff; border:1px solid var(--border-dim); padding:2px 6px;">
-              <img id="custom-shop-photo-thumb" src="" alt="預覽" style="width:28px; height:28px; object-fit:cover; border:1px solid var(--border-dark);">
-              <span style="font-size:11px; color:var(--accent-green); font-weight:bold;">已選照片</span>
-              <button type="button" onclick="clearCustomShopPhoto()" style="background:#fee2e2; border:1px solid #dc2626; color:#b91c1c; font-size:11px; cursor:pointer; padding:0 4px;">✕</button>
-            </div>
-            <button class="px-btn px-btn-gold px-btn-sm" onclick="addCustomShopItem()" style="margin-left:auto;">新增</button>
-          </div>
+        <!-- Custom shopping item quick add (Compact Button -> Modal) -->
+        <div style="margin-bottom: 12px;">
+          <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="openAddCustomShopModal()" style="width: 100%; padding: 9px 12px; font-size: 15px;">
+            ➕ 新增個人自訂必買項目
+          </button>
         </div>
 
         <div class="shop-cat-filter" id="shop-cat-filter">
@@ -3384,40 +3360,11 @@
       </div>
       <div id="atlas-storage-meter" class="storage-meter-box" style="background:var(--bg-card); border:2px solid var(--border-dark); padding:7px 10px; margin-bottom:10px;"></div>
 
-      <!-- Custom atlas item quick add -->
-      <div style="background: var(--bg-card); border: 2px solid var(--border-dim); padding: 10px; margin-bottom: 12px;">
-        <div style="font-size: 13px; font-weight: bold; color: var(--accent-gold); margin-bottom: 6px;">➕ 個人新增景點 / 店家</div>
-        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
-          <input type="text" class="px-input" id="custom-atlas-name" placeholder="輸入景點或店家名稱（如：嵐山渡月橋、道頓堀燒肉）" style="font-size: 15px; padding: 6px 8px; flex: 1; min-width: 160px;" onkeydown="if(event.key==='Enter') addCustomAtlasItem()">
-          <select id="custom-atlas-cat" style="background:#fff; border:2px solid var(--border-dark); font-family:inherit; font-size:14px; padding:6px;">
-            <option value="spot" selected>🏯 旅遊景點</option>
-            <option value="food">🍜 美食店家</option>
-            <option value="shop">🛍️ 必逛店家</option>
-            <option value="other">✨ 其他推薦</option>
-          </select>
-          <select id="custom-atlas-region" style="background:#fff; border:2px solid var(--border-dark); font-family:inherit; font-size:14px; padding:6px;">
-            <option value="大阪" selected>🏯 大阪</option>
-            <option value="京都">⛩️ 京都</option>
-            <option value="大阪/京都">🌏 大阪/京都</option>
-            <option value="關西機場">✈️ 關西機場</option>
-            <option value="其他">📍 其他</option>
-          </select>
-        </div>
-        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
-          <input type="text" class="px-input" id="custom-atlas-desc" placeholder="景點或店家備註（選填，如：想吃招牌甜點、晚上去逛）" style="font-size: 14px; padding: 6px 8px; flex: 1; min-width: 180px;" onkeydown="if(event.key==='Enter') addCustomAtlasItem()">
-        </div>
-        <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-          <label class="px-btn px-btn-sm" style="background:#fff; cursor:pointer; font-size:13px; padding:5px 8px;">
-            📷 上傳景點照片（選填）
-            <input type="file" id="custom-atlas-photo" accept="image/*" style="display:none;" onchange="handleCustomAtlasPhotoSelect(this)">
-          </label>
-          <div id="custom-atlas-photo-preview" style="display:none; align-items:center; gap:6px; background:#fff; border:1px solid var(--border-dim); padding:2px 6px;">
-            <img id="custom-atlas-photo-thumb" src="" alt="預覽" style="width:28px; height:28px; object-fit:cover; border:1px solid var(--border-dark);">
-            <span style="font-size:11px; color:var(--accent-green); font-weight:bold;">已選照片</span>
-            <button type="button" onclick="clearCustomAtlasPhoto()" style="background:#fee2e2; border:1px solid #dc2626; color:#b91c1c; font-size:11px; cursor:pointer; padding:0 4px;">✕</button>
-          </div>
-          <button class="px-btn px-btn-gold px-btn-sm" onclick="addCustomAtlasItem()" style="margin-left:auto;">新增</button>
-        </div>
+      <!-- Custom atlas item quick add (Compact Button -> Modal) -->
+      <div style="margin-bottom: 12px;">
+        <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="openAddCustomAtlasModal()" style="width: 100%; padding: 9px 12px; font-size: 15px;">
+          ➕ 個人新增景點 / 店家
+        </button>
       </div>
 
       <div style="margin-bottom: 10px;">
@@ -4109,6 +4056,99 @@
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="px-btn px-btn-sm" onclick="closeModal('confirm-del-atlas-modal')">取消保留</button>
         <button type="button" class="px-btn px-btn-sm" onclick="executeDeleteCustomAtlasItem()" style="background:#dc2626; color:#fff; border-color:var(--border-dark);">🗑️ 確定刪除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADD CUSTOM SHOP ITEM POPUP MODAL ================= -->
+<div class="modal-overlay" id="add-shop-modal" onclick="closeOnBackdrop(event, 'add-shop-modal')" style="z-index: 1100;">
+  <div class="modal-window edit-modal-box">
+    <div class="modal-header">
+      <h3><span>➕</span> 新增個人自訂必買項目</h3>
+      <button class="close-btn" onclick="closeModal('add-shop-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="vault-form-row">
+        <input type="text" class="px-input" id="custom-shop-name" placeholder="輸入想買的商品（如：Uniqlo 發熱衣）" style="font-size: 15px; padding: 7px 9px; flex: 1;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
+      </div>
+      <div class="vault-form-row">
+        <select id="custom-shop-cat" class="vault-input-sm" style="flex: 1;">
+          <option value="snack">🍘 零食伴手禮</option>
+          <option value="drug">💊 藥妝美妝</option>
+          <option value="souvenir">🎁 紀念品雜貨</option>
+          <option value="food">🍜 美食名產</option>
+          <option value="other" selected>⚡ 其他好物</option>
+        </select>
+      </div>
+      <div class="vault-form-row">
+        <input type="text" class="px-input" id="custom-shop-stores" placeholder="購買地點（選填，如：心齋橋、Donki）" style="font-size: 14px; padding: 7px 9px; flex: 1;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
+      </div>
+      <div class="vault-form-row">
+        <input type="text" class="px-input" id="custom-shop-desc" placeholder="備註（選填，如：幫家人代購）" style="font-size: 14px; padding: 7px 9px; flex: 1;" onkeydown="if(event.key==='Enter') addCustomShopItem()">
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;">
+        <label class="px-btn px-btn-sm" style="background:#fff; cursor:pointer; font-size:13px; padding:6px 10px;">
+          📷 上傳商品照片（選填）
+          <input type="file" id="custom-shop-photo" accept="image/*" style="display:none;" onchange="handleCustomShopPhotoSelect(this)">
+        </label>
+        <div id="custom-shop-photo-preview" style="display:none; align-items:center; gap:6px; background:#fff; border:1px solid var(--border-dim); padding:2px 6px;">
+          <img id="custom-shop-photo-thumb" src="" alt="預覽" style="width:30px; height:30px; object-fit:cover; border:1px solid var(--border-dark);">
+          <span style="font-size:11px; color:var(--accent-green); font-weight:bold;">已選照片</span>
+          <button type="button" onclick="clearCustomShopPhoto()" style="background:#fee2e2; border:1px solid #dc2626; color:#b91c1c; font-size:11px; cursor:pointer; padding:0 4px;">✕</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-sm" onclick="closeModal('add-shop-modal')">取消</button>
+        <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="addCustomShopItem()">💾 確認新增</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADD CUSTOM ATLAS ITEM POPUP MODAL ================= -->
+<div class="modal-overlay" id="add-atlas-modal" onclick="closeOnBackdrop(event, 'add-atlas-modal')" style="z-index: 1100;">
+  <div class="modal-window edit-modal-box">
+    <div class="modal-header">
+      <h3><span>➕</span> 個人新增景點 / 店家</h3>
+      <button class="close-btn" onclick="closeModal('add-atlas-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="vault-form-row">
+        <input type="text" class="px-input" id="custom-atlas-name" placeholder="輸入景點或店家名稱（如：嵐山渡月橋、道頓堀燒肉）" style="font-size: 15px; padding: 7px 9px; flex: 1;" onkeydown="if(event.key==='Enter') addCustomAtlasItem()">
+      </div>
+      <div class="vault-form-row" style="gap: 6px;">
+        <select id="custom-atlas-cat" class="vault-input-sm" style="flex: 1;">
+          <option value="spot" selected>🏯 旅遊景點</option>
+          <option value="food">🍜 美食店家</option>
+          <option value="shop">🛍️ 必逛店家</option>
+          <option value="other">✨ 其他推薦</option>
+        </select>
+        <select id="custom-atlas-region" class="vault-input-sm" style="flex: 1;">
+          <option value="大阪" selected>🏯 大阪</option>
+          <option value="京都">⛩️ 京都</option>
+          <option value="大阪/京都">🌏 大阪/京都</option>
+          <option value="關西機場">✈️ 關西機場</option>
+          <option value="其他">📍 其他</option>
+        </select>
+      </div>
+      <div class="vault-form-row">
+        <input type="text" class="px-input" id="custom-atlas-desc" placeholder="景點或店家備註（選填，如：想吃招牌甜點、晚上去逛）" style="font-size: 14px; padding: 7px 9px; flex: 1;" onkeydown="if(event.key==='Enter') addCustomAtlasItem()">
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;">
+        <label class="px-btn px-btn-sm" style="background:#fff; cursor:pointer; font-size:13px; padding:6px 10px;">
+          📷 上傳景點照片（選填）
+          <input type="file" id="custom-atlas-photo" accept="image/*" style="display:none;" onchange="handleCustomAtlasPhotoSelect(this)">
+        </label>
+        <div id="custom-atlas-photo-preview" style="display:none; align-items:center; gap:6px; background:#fff; border:1px solid var(--border-dim); padding:2px 6px;">
+          <img id="custom-atlas-photo-thumb" src="" alt="預覽" style="width:30px; height:30px; object-fit:cover; border:1px solid var(--border-dark);">
+          <span style="font-size:11px; color:var(--accent-green); font-weight:bold;">已選照片</span>
+          <button type="button" onclick="clearCustomAtlasPhoto()" style="background:#fee2e2; border:1px solid #dc2626; color:#b91c1c; font-size:11px; cursor:pointer; padding:0 4px;">✕</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="px-btn px-btn-sm" onclick="closeModal('add-atlas-modal')">取消</button>
+        <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="addCustomAtlasItem()">💾 確認新增</button>
       </div>
     </div>
   </div>
@@ -5910,6 +5950,22 @@ function clearCustomShopPhoto() {
   if (previewWrap) previewWrap.style.display = 'none';
 }
 
+function openAddCustomShopModal() {
+  var nameInput = document.getElementById('custom-shop-name');
+  if (nameInput) nameInput.value = '';
+  var storesInput = document.getElementById('custom-shop-stores');
+  if (storesInput) storesInput.value = '';
+  var descInput = document.getElementById('custom-shop-desc');
+  if (descInput) descInput.value = '';
+  var catSelect = document.getElementById('custom-shop-cat');
+  if (catSelect) catSelect.value = 'other';
+  clearCustomShopPhoto();
+  openModal('add-shop-modal');
+  setTimeout(function() {
+    if (nameInput) nameInput.focus();
+  }, 60);
+}
+
 function addCustomShopItem() {
   var nameInput = document.getElementById('custom-shop-name');
   var catSelect = document.getElementById('custom-shop-cat');
@@ -5949,6 +6005,7 @@ function addCustomShopItem() {
   clearCustomShopPhoto();
   saveItemsState();
   renderShopList(currentShopFilter);
+  closeModal('add-shop-modal');
   showToast('❤️ 已新增並加入個人必買清單！');
 }
 
@@ -7491,6 +7548,22 @@ function clearCustomAtlasPhoto() {
   if (previewWrap) previewWrap.style.display = 'none';
 }
 
+function openAddCustomAtlasModal() {
+  var nameInput = document.getElementById('custom-atlas-name');
+  if (nameInput) nameInput.value = '';
+  var descInput = document.getElementById('custom-atlas-desc');
+  if (descInput) descInput.value = '';
+  var catSelect = document.getElementById('custom-atlas-cat');
+  if (catSelect) catSelect.value = 'spot';
+  var regionSelect = document.getElementById('custom-atlas-region');
+  if (regionSelect) regionSelect.value = '大阪';
+  clearCustomAtlasPhoto();
+  openModal('add-atlas-modal');
+  setTimeout(function() {
+    if (nameInput) nameInput.focus();
+  }, 60);
+}
+
 function addCustomAtlasItem() {
   var nameInput = document.getElementById('custom-atlas-name');
   var catSelect = document.getElementById('custom-atlas-cat');
@@ -7528,6 +7601,7 @@ function addCustomAtlasItem() {
   clearCustomAtlasPhoto();
   saveAtlasState();
   renderAtlasList();
+  closeModal('add-atlas-modal');
   showToast('❤️ 已新增景點並加入個人必逛清單！');
 }
 
