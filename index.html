@@ -3250,7 +3250,11 @@
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <a class="px-btn px-btn-blue px-btn-sm" href="https://translate.google.com/?sl=ja&tl=zh-TW&op=images" target="_blank" rel="noopener">🖼️ 開啟圖片翻譯網頁</a>
+          <a class="px-btn px-btn-gold px-btn-sm" id="google-lens-btn" href="https://lens.google.com/" target="_blank" rel="noopener" onclick="return launchGoogleLensSmart(event, this);">🔍 Google 智慧鏡頭</a>
           <a class="px-btn px-btn-sm" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" target="_blank" rel="noopener">🌐 開啟中日雙向翻譯</a>
+        </div>
+        <div style="font-size: 11px; color: #3b82f6; margin-top: 8px;">
+          💡 提示：若在 iPhone 上點擊「Google 智慧鏡頭」開啟網頁版，也可直接開啟 iPhone 內建「Google」App 或「翻譯」App 的相機即時翻譯功能更快！
         </div>
       </div>
 
@@ -4165,6 +4169,27 @@
       <div id="storage-warn-body" style="font-size:14px; color:var(--text-main); line-height:1.55; margin-bottom:14px;"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="closeModal('storage-warn-modal')">我知道了 (OK)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NETWORK WARNING MODAL FOR PUBLIC EXPENSE ================= -->
+<div class="modal-overlay" id="net-warn-pub-modal" onclick="closeOnBackdrop(event, 'net-warn-pub-modal')" style="z-index: 1150;">
+  <div class="modal-window edit-modal-box" style="border-color: #d97706; box-shadow: 0 0 0 3px #f59e0b, 6px 6px 0 #3d2c1e;">
+    <div class="modal-header" style="background: #fef3c7; border-bottom-color: #d97706;">
+      <h3 style="color: #92400e;"><span>📡</span> 網路連線提醒</h3>
+      <button class="close-btn" onclick="closeModal('net-warn-pub-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div style="background: var(--bg-card); border: 2px solid var(--border-dark); padding: 14px; margin-bottom: 14px; font-size: 16px; font-weight: bold; color: var(--text-main); text-align: center; line-height: 1.6;">
+        目前網路連線狀況不佳，請稍後在做公帳新增
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px; text-align: center;">
+        此次公帳支出尚未寫入，請於網路恢復穩定後再重新操作新增。
+      </div>
+      <div style="display:flex; justify-content:center;">
+        <button type="button" class="px-btn px-btn-gold px-btn-sm" onclick="closeModal('net-warn-pub-modal')">確定 (OK)</button>
       </div>
     </div>
   </div>
@@ -9177,7 +9202,71 @@ function getMemberNameById(id) {
   return m ? m.name : id;
 }
 
+function checkPublicExpenseNetworkGood() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return Promise.resolve(false);
+  }
+  var conn = (typeof navigator !== 'undefined')
+    ? (navigator.connection || navigator.mozConnection || navigator.webkitConnection)
+    : null;
+  if (conn) {
+    if (conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g') {
+      return Promise.resolve(false);
+    }
+    if (typeof conn.rtt === 'number' && conn.rtt > 0 && conn.rtt >= 2000) {
+      return Promise.resolve(false);
+    }
+    if (typeof conn.downlink === 'number' && conn.downlink > 0 && conn.downlink < 0.08) {
+      return Promise.resolve(false);
+    }
+  }
+
+  var probeUrl = (typeof gasWebAppUrl === 'string' && gasWebAppUrl)
+    ? (gasWebAppUrl + (gasWebAppUrl.indexOf('?') === -1 ? '?' : '&') + '_netcheck=' + Date.now())
+    : ('https://www.google.com/favicon.ico?_netcheck=' + Date.now());
+
+  return new Promise(function(resolve) {
+    var settled = false;
+    var timer = setTimeout(function() {
+      if (!settled) {
+        settled = true;
+        resolve(false);
+      }
+    }, 3500);
+
+    try {
+      fetch(probeUrl, {
+        method: 'GET',
+        mode: 'no-cors',
+        cache: 'no-store'
+      }).then(function() {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(true);
+        }
+      }).catch(function() {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(false);
+        }
+      });
+    } catch (e) {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        resolve(false);
+      }
+    }
+  });
+}
+
+var _isCheckingPubNet = false;
+
 function addPublicExpense() {
+  if (_isCheckingPubNet) return;
+
   var title = document.getElementById('pub-title').value.trim();
   var currency = document.getElementById('pub-currency').value;
   var amount = parseFloat(document.getElementById('pub-amount').value);
@@ -9186,17 +9275,8 @@ function addPublicExpense() {
   if (!title) { showToast('請輸入項目名稱！'); return; }
   if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
 
-  var item = {
-    id: 'pub_' + Date.now(),
-    title: title,
-    currency: currency,
-    amount: amount,
-    payer: payer,
-    splitMode: pubSplitMode,
-    splitBetween: selectedSplitIds.slice(),
-    exactSplits: null,
-    createdAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
-  };
+  var preparedExactMap = null;
+  var preparedSplitBetween = selectedSplitIds.slice();
 
   if (pubSplitMode === 'exact') {
     var exactMap = {};
@@ -9219,43 +9299,63 @@ function addPublicExpense() {
       showToast('各成員金額總和 (' + sum + ') 與總金額 (' + amount + ') 不符！');
       return;
     }
-    item.exactSplits = exactMap;
-    item.splitBetween = activeIds;
+    preparedExactMap = exactMap;
+    preparedSplitBetween = activeIds;
   }
 
-  publicExpenses.unshift(item);
-  saveVaultState();
-  renderPublicVault();
+  _isCheckingPubNet = true;
+  checkPublicExpenseNetworkGood().then(function(isGood) {
+    _isCheckingPubNet = false;
+    if (!isGood) {
+      openModal('net-warn-pub-modal');
+      return;
+    }
 
-  document.getElementById('pub-title').value = '';
-  document.getElementById('pub-amount').value = '';
-  PARTY_MEMBERS.forEach(function(m) {
-    var inp = document.getElementById('pub-exact-' + m.id);
-    if (inp) inp.value = '';
-  });
-  updatePubExactSum();
+    var item = {
+      id: 'pub_' + Date.now(),
+      title: title,
+      currency: currency,
+      amount: amount,
+      payer: payer,
+      splitMode: pubSplitMode,
+      splitBetween: preparedSplitBetween,
+      exactSplits: preparedExactMap,
+      createdAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    };
 
-  if (gasWebAppUrl) {
-    var statusEl = document.getElementById('vault-sync-status');
-    if (statusEl) statusEl.textContent = '⏳ 正在寫入 Google 試算表...';
-    fetch(gasWebAppUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'add', item: item })
-    })
-    .then(function() {
-      showToast('已送出至雲端公帳！');
-      setTimeout(function() { syncPublicExpenses(false); }, 1000);
-    })
-    .catch(function() {
-      showToast('已存本機，但雲端連線失敗');
+    publicExpenses.unshift(item);
+    saveVaultState();
+    renderPublicVault();
+
+    document.getElementById('pub-title').value = '';
+    document.getElementById('pub-amount').value = '';
+    PARTY_MEMBERS.forEach(function(m) {
+      var inp = document.getElementById('pub-exact-' + m.id);
+      if (inp) inp.value = '';
     });
-  } else {
-    showToast('已記錄公帳（僅暫存本機）');
-  }
-}
+    updatePubExactSum();
 
+    if (gasWebAppUrl) {
+      var statusEl = document.getElementById('vault-sync-status');
+      if (statusEl) statusEl.textContent = '⏳ 正在寫入 Google 試算表...';
+      fetch(gasWebAppUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'add', item: item })
+      })
+      .then(function() {
+        showToast('已送出至雲端公帳！');
+        setTimeout(function() { syncPublicExpenses(false); }, 1000);
+      })
+      .catch(function() {
+        showToast('已存本機，但雲端連線失敗');
+      });
+    } else {
+      showToast('已記錄公帳（僅暫存本機）');
+    }
+  });
+}
 var pendingDeletePubId = null;
 
 function deletePublicExpense(id) {
@@ -10153,6 +10253,75 @@ function copyBasePassField(field) {
     return;
   }
   copyText(val);
+}
+
+
+// Smart launcher for "Google 智慧鏡頭": attempts Google Translate / Google App camera translation
+// when installed on mobile, while gracefully falling back to lens.google.com without touching
+// character selection or existing app state.
+function launchGoogleLensSmart(evt, linkEl) {
+  try {
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (!isAndroid && !isIOS) {
+      return true; // Desktop: open https://lens.google.com/ normally
+    }
+
+    if (evt && typeof evt.preventDefault === 'function') {
+      evt.preventDefault();
+    }
+
+    var fallbackUrl = (linkEl && linkEl.href) ? linkEl.href : 'https://lens.google.com/';
+    var fellBack = false;
+
+    function goFallback() {
+      if (fellBack) return;
+      fellBack = true;
+      try {
+        var win = window.open(fallbackUrl, '_blank', 'noopener');
+        if (!win) {
+          window.location.href = fallbackUrl;
+        }
+      } catch (e) {
+        window.location.href = fallbackUrl;
+      }
+    }
+
+    var timer = setTimeout(goFallback, 900);
+    function onVisChange() {
+      if (document.hidden) {
+        fellBack = true;
+        clearTimeout(timer);
+        document.removeEventListener('visibilitychange', onVisChange);
+      }
+    }
+    document.addEventListener('visibilitychange', onVisChange);
+
+    if (isAndroid) {
+      // Android Intent targeting Google Translate App first, with browser fallback to lens.google.com
+      var intentUrl =
+        'intent://translate.google.com/?sl=ja&tl=zh-TW&op=images' +
+        '#Intent;scheme=https;package=com.google.android.apps.translate;' +
+        'S.browser_fallback_url=' + encodeURIComponent(fallbackUrl) + ';end';
+      window.location.href = intentUrl;
+    } else if (isIOS) {
+      // iOS custom URL scheme for Google Translate App (camera/translate flow), falling back if not installed
+      var iosTranslateScheme = 'googletranslate://?sl=ja&tl=zh-TW';
+      window.location.href = iosTranslateScheme;
+      setTimeout(function() {
+        if (!fellBack) {
+          // Secondary attempt via Google App scheme before web fallback
+          window.location.href = 'googleapp://';
+        }
+      }, 450);
+    }
+
+    return false;
+  } catch (err) {
+    return true;
+  }
 }
 
 (function init() {
