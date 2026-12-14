@@ -3250,11 +3250,7 @@
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <a class="px-btn px-btn-blue px-btn-sm" href="https://translate.google.com/?sl=ja&tl=zh-TW&op=images" target="_blank" rel="noopener">🖼️ 開啟圖片翻譯網頁</a>
-          <a class="px-btn px-btn-gold px-btn-sm" id="google-lens-btn" href="https://lens.google.com/" target="_blank" rel="noopener" onclick="return launchGoogleLensSmart(event, this);">🔍 Google 智慧鏡頭</a>
           <a class="px-btn px-btn-sm" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" target="_blank" rel="noopener">🌐 開啟中日雙向翻譯</a>
-        </div>
-        <div style="font-size: 11px; color: #3b82f6; margin-top: 8px;">
-          💡 提示：若在 iPhone 上點擊「Google 智慧鏡頭」開啟網頁版，也可直接開啟 iPhone 內建「Google」App 或「翻譯」App 的相機即時翻譯功能更快！
         </div>
       </div>
 
@@ -10157,75 +10153,6 @@ function copyBasePassField(field) {
     return;
   }
   copyText(val);
-}
-
-
-// Smart launcher for "Google 智慧鏡頭": attempts Google Translate / Google App camera translation
-// when installed on mobile, while gracefully falling back to lens.google.com without touching
-// character selection or existing app state.
-function launchGoogleLensSmart(evt, linkEl) {
-  try {
-    var ua = navigator.userAgent || '';
-    var isAndroid = /Android/i.test(ua);
-    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-    if (!isAndroid && !isIOS) {
-      return true; // Desktop: open https://lens.google.com/ normally
-    }
-
-    if (evt && typeof evt.preventDefault === 'function') {
-      evt.preventDefault();
-    }
-
-    var fallbackUrl = (linkEl && linkEl.href) ? linkEl.href : 'https://lens.google.com/';
-    var fellBack = false;
-
-    function goFallback() {
-      if (fellBack) return;
-      fellBack = true;
-      try {
-        var win = window.open(fallbackUrl, '_blank', 'noopener');
-        if (!win) {
-          window.location.href = fallbackUrl;
-        }
-      } catch (e) {
-        window.location.href = fallbackUrl;
-      }
-    }
-
-    var timer = setTimeout(goFallback, 900);
-    function onVisChange() {
-      if (document.hidden) {
-        fellBack = true;
-        clearTimeout(timer);
-        document.removeEventListener('visibilitychange', onVisChange);
-      }
-    }
-    document.addEventListener('visibilitychange', onVisChange);
-
-    if (isAndroid) {
-      // Android Intent targeting Google Translate App first, with browser fallback to lens.google.com
-      var intentUrl =
-        'intent://translate.google.com/?sl=ja&tl=zh-TW&op=images' +
-        '#Intent;scheme=https;package=com.google.android.apps.translate;' +
-        'S.browser_fallback_url=' + encodeURIComponent(fallbackUrl) + ';end';
-      window.location.href = intentUrl;
-    } else if (isIOS) {
-      // iOS custom URL scheme for Google Translate App (camera/translate flow), falling back if not installed
-      var iosTranslateScheme = 'googletranslate://?sl=ja&tl=zh-TW';
-      window.location.href = iosTranslateScheme;
-      setTimeout(function() {
-        if (!fellBack) {
-          // Secondary attempt via Google App scheme before web fallback
-          window.location.href = 'googleapp://';
-        }
-      }, 450);
-    }
-
-    return false;
-  } catch (err) {
-    return true;
-  }
 }
 
 (function init() {
