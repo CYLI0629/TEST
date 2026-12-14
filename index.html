@@ -838,8 +838,8 @@
     border: 1px solid var(--border-dark);
   }
 
-  .bar-fill-hp { width: 100%; height: 100%; background: #16a34a; }
-  .bar-fill-mp { width: 88%; height: 100%; background: #2563eb; }
+  .bar-fill-hp { width: 100%; height: 100%; background: #16a34a; transition: width 0.35s steps(8, end), background-color 0.25s ease; }
+  .bar-fill-mp { width: 100%; height: 100%; background: #2563eb; transition: width 0.35s steps(8, end), background-color 0.25s ease; }
 
   .flight-ticket {
     background: var(--bg-card);
@@ -8272,9 +8272,124 @@ function switchCharacter() {
   );
 }
 
+// ================= DYNAMIC HP / MP VITAL SYSTEM =================
+// HP decreases as accumulated private expenses (折合台幣) grow, floored at 15% (never hits 0 / bottom).
+// MP decreases as completed trip days (主線任務通關天數 0~7) grow, floored at 20% (never hits 0 / bottom).
+function computePlayerVitalStats() {
+  var rate = 0.205;
+  try {
+    if (typeof getEffectiveVaultRate === 'function') {
+      rate = getEffectiveVaultRate() || 0.205;
+    }
+  } catch (e) {}
+
+  var privTwd = 0;
+  try {
+    if (Array.isArray(privateExpenses)) {
+      privateExpenses.forEach(function(item) {
+        var amt = parseFloat(item && item.amount) || 0;
+        if (amt <= 0) return;
+        if (item.currency === 'JPY') {
+          privTwd += amt * rate;
+        } else {
+          privTwd += amt;
+        }
+      });
+    }
+  } catch (e) {}
+
+  // Linear decay from 100% (NT$ 0) down to 15% at NT$ 30,000, floored at 15% thereafter
+  // Formula: HP% = 100 - 85 * min(1, privTwd / 30000)
+  var safePrivTwd = Math.max(0, privTwd);
+  var hpRatio = Math.min(1, safePrivTwd / 30000);
+  var hpPct = Math.round(100 - 85 * hpRatio);
+  hpPct = Math.max(15, Math.min(100, hpPct));
+
+  var hpColor = '#16a34a';
+  var hpLabelColor = 'var(--accent-green)';
+  if (hpPct <= 35) {
+    hpColor = '#dc2626';
+    hpLabelColor = '#dc2626';
+  } else if (hpPct <= 65) {
+    hpColor = '#d97706';
+    hpLabelColor = '#b45309';
+  }
+
+  // Completed days out of 7 (1F..7F)
+  var clearedDays = 0;
+  var totalDays = (Array.isArray(DUNGEON_FLOORS) && DUNGEON_FLOORS.length > 0) ? DUNGEON_FLOORS.length : 7;
+  try {
+    if (typeof dungeonClearedMap === 'object' && dungeonClearedMap) {
+      if (Array.isArray(DUNGEON_FLOORS)) {
+        DUNGEON_FLOORS.forEach(function(f) {
+          if (dungeonClearedMap[f.floor]) clearedDays++;
+        });
+      } else {
+        Object.keys(dungeonClearedMap).forEach(function(k) {
+          if (dungeonClearedMap[k]) clearedDays++;
+        });
+      }
+    }
+  } catch (e) {}
+
+  // MP starts at 100% (0 days done) and drops smoothly toward a 20% floor (even if all 7 days cleared)
+  var dayProgress = Math.max(0, Math.min(1, clearedDays / totalDays));
+  var mpPct = Math.round(100 - 80 * Math.pow(dayProgress, 1.15));
+  mpPct = Math.max(20, Math.min(100, mpPct));
+
+  var mpColor = '#2563eb';
+  var mpLabelColor = 'var(--accent-blue)';
+  if (mpPct <= 35) {
+    mpColor = '#7c3aed';
+    mpLabelColor = '#6d28d9';
+  } else if (mpPct <= 65) {
+    mpColor = '#0284c7';
+    mpLabelColor = '#0369a1';
+  }
+
+  return {
+    hpPct: hpPct,
+    hpColor: hpColor,
+    hpLabelColor: hpLabelColor,
+    privTwdRounded: Math.round(safePrivTwd),
+    mpPct: mpPct,
+    mpColor: mpColor,
+    mpLabelColor: mpLabelColor,
+    clearedDays: clearedDays,
+    totalDays: totalDays
+  };
+}
+
+function updatePlayerVitalBars() {
+  var panel = document.getElementById('player-status-panel');
+  if (!panel) return;
+  var hpFill = panel.querySelector('.bar-fill-hp');
+  var mpFill = panel.querySelector('.bar-fill-mp');
+  var hpValEl = document.getElementById('lobby-hp-pct-text');
+  var mpValEl = document.getElementById('lobby-mp-pct-text');
+  var hpLabelEl = document.getElementById('lobby-hp-label');
+  var mpLabelEl = document.getElementById('lobby-mp-label');
+  if (!hpFill || !mpFill || !hpValEl || !mpValEl) return;
+
+  var stats = computePlayerVitalStats();
+  hpFill.style.width = stats.hpPct + '%';
+  hpFill.style.backgroundColor = stats.hpColor;
+  hpValEl.textContent = stats.hpPct + '%';
+  if (hpLabelEl) hpLabelEl.style.color = stats.hpLabelColor;
+
+  mpFill.style.width = stats.mpPct + '%';
+  mpFill.style.backgroundColor = stats.mpColor;
+  mpValEl.textContent = (stats.mpPct === 100) ? '100%' : (stats.mpPct + '%');
+  if (mpLabelEl) mpLabelEl.style.color = stats.mpLabelColor;
+
+}
+
 function renderLobby(id) {
   var member = PARTY_MEMBERS.filter(function(m) { return m.id === id; })[0] || PARTY_MEMBERS[0];
   var panel = document.getElementById('player-status-panel');
+  if (!panel) return;
+
+  var stats = computePlayerVitalStats();
 
   panel.innerHTML =
     '<div class="status-header">' +
@@ -8283,8 +8398,8 @@ function renderLobby(id) {
         '<h2>' + member.name + ' <span class="lv-badge en-pixel">LV.' + (member.lv || 27) + '</span></h2>' +
         '<div style="color: var(--accent-gold); font-weight: bold; font-size: 14px;">' + member.role + '（' + member.groupLabel + '）</div>' +
         '<div class="hp-mp-bars">' +
-          '<div class="bar-row"><span style="color: var(--accent-green); width: 24px;">HP</span><div class="bar-track"><div class="bar-fill-hp"></div></div><span>100%</span></div>' +
-          '<div class="bar-row"><span style="color: var(--accent-blue); width: 24px;">MP</span><div class="bar-track"><div class="bar-fill-mp"></div></div><span>滿載</span></div>' +
+          '<div class="bar-row"><span id="lobby-hp-label" style="color: ' + stats.hpLabelColor + '; width: 24px;">HP</span><div class="bar-track"><div class="bar-fill-hp" style="width:' + stats.hpPct + '%; background:' + stats.hpColor + ';"></div></div><span id="lobby-hp-pct-text">' + stats.hpPct + '%</span></div>' +
+          '<div class="bar-row"><span id="lobby-mp-label" style="color: ' + stats.mpLabelColor + '; width: 24px;">MP</span><div class="bar-track"><div class="bar-fill-mp" style="width:' + stats.mpPct + '%; background:' + stats.mpColor + ';"></div></div><span id="lobby-mp-pct-text">' + (stats.mpPct === 100 ? '100%' : stats.mpPct + '%') + '</span></div>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -8826,6 +8941,7 @@ function toggleFloorCleared(floorId) {
   }
 
   renderDungeonTower();
+  try { updatePlayerVitalBars(); } catch (e) {}
 
   if (floorId === '7F' && dungeonClearedMap[floorId]) {
     playBossVictoryAnimation();
@@ -9928,6 +10044,7 @@ function addPrivateExpense() {
 
   saveVaultState();
   renderPrivateVault();
+  try { updatePlayerVitalBars(); } catch (e) {}
   document.getElementById('priv-title').value = '';
   document.getElementById('priv-amount').value = '';
   showToast('已記錄到個人私帳！');
@@ -9987,6 +10104,7 @@ function saveEditedPrivateExpense() {
 
   saveVaultState();
   renderPrivateVault();
+  try { updatePlayerVitalBars(); } catch (e) {}
   closeModal('edit-priv-modal');
   showToast('已更新個人私帳項目！');
 }
@@ -10017,6 +10135,7 @@ function executeDeletePrivateExpense() {
   privateExpenses = privateExpenses.filter(function(x) { return x.id !== id; });
   saveVaultState();
   renderPrivateVault();
+  try { updatePlayerVitalBars(); } catch (e) {}
   showToast('已刪除該筆私帳');
 }
 
@@ -10357,6 +10476,7 @@ function launchGoogleLensSmart(evt, linkEl) {
   if (savedId) {
     selectPlayer(savedId, true);
   }
+  try { updatePlayerVitalBars(); } catch (e) {}
 })();
 
 // ================= MODAL BACK-TO-TOP BUTTONS =================
